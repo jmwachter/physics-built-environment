@@ -4,16 +4,107 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Units are information. Any measured value needs units.
 \end{abstract}
 \maketitle
 
-Units are information. A quantity is a number and a unit, and if you're missing one, you're incomplete! (``well of course it has to be this unit'' sure, sure. Gimli glider. Be clear. This is science.)
+When interacting with and describing the natural world, physicists are interested in \emph{physical quantities}. Here are some examples of physical quantities:
+\begin{itemize}
+  \item Mercury orbits the Sun once every eighty-eight days.
+  \item The distance from the Earth to the Moon is about three hundred and eighty-four million meters.
+  \item Iron melts at around fifteen hundred thirty-eight degrees Celsius.
+  \item The speed of sound (in dry air at room temperature) is about three hundred and forty-three meters per second.
+\end{itemize}
+Do you see the pattern? Every physical quantity has two parts: a numerical value, and a \emph{unit}. A physical quantity (hereafter, just ``quantity'') can be thought of as telling us how many of some reference amount it would take to be equal to what we observe. To take the Earth--Moon example above, if we had some way to place $384,000,000$ sticks, exactly one meter long each, end-to-end, we could reach from the Earth's surface to the Moon's!
 
-Dimensional analysis as a useful tool. Connection to estimates.
+Units are therefore information. A quantity is a number and a unit, and if one is missing, you have incomplete information! We will take this completeness very seriously in this course, especially because, as we'll see, there are many different \emph{unit systems} we can use to measure quantities. More on unit systems in a moment.
 
-Review of MKS
+In casual speech, we can get away with dropping the unit: if you're buying a coffee in downtown Boston and the cashier tells you that your total is six thirty-five, context tells you that this is ``six U.S. dollars and thirty-five cents'', rather than, say six hundred and thirty-five Japanese yen. Or, if you ask your nephew how old he is and he responds ``Five'', you're unlikely to press him to clarify if that's five minutes, five years, or five decades. But beware of assumptions! Here are two famous cases of unit system confusion causing problems:
+\begin{enumerate}
+  \item Perhaps the most famous case, according to physics textbooks, is the Mars Climate Orbiter. Meant to orbit around Mars and serve as a communications relay, among other roles, mission control lost contact with the probe on Sep. 23, 1999, likely due to it crashing into Mars' surface. An investigation found that a piece of software which calculated the probe's thruster firings reported quantities in U.S. Customary units, while the next piece of software in the control system expected inputs in SI units. (More on each of those unit systems shortly!) The difference in values was a factor about $4.45$, and so the probe's thrusters undercorrected its trajectory.
+  \item A less well-known case is that of the ``Gimli glider''. In 1983, an Air Canada flight from Montreal to Edmonton had to make an emergency landing because they ran out of fuel mid-flight. The root cause was that Air Canada was converting from (British) imperial to metric units, and a gauge reported the jet fuel density in pounds per liter, but without specifying units; the crew assumed this was in kilograms per liter. The difference of a factor of about $2.2$ meant that the plane was loaded with only $45\%$ of the fuel it needed to reach Edmonton. Fortunately, there were no series injuries during the emergency landing!
+\end{enumerate}
+In short: this is science. Be precise.
 
-Review of prefix system, ``ten to the power of''.
+%Review of MKS
+Now, let's do a little exercise. Pick a dimension of the room you're in, such as its width; if you're not in a room, pick some reference point fairly close by (say, a tree or a lamppost). Then: what is the \emph{quantity} you'd estimate for the distance in question?
+
+Take a moment to think. Get up and walk the distance if it helps you estimate.
+
+When I did this exercise in a classroom, I asked about the distance from where I was standing to the door. I got the following answers (among others):
+\begin{itemize}
+  \item About ten feet.
+  \item Maybe three meters.
+  \item Six steps.
+\end{itemize}
+All three of these are good answers! They're roughly the same distance (remember I said to estimate), and someone performing a measurement using any of these units would be in broad agreement. (My sixth step put my leading foot just shy of touching the doorjamb.) But, the reference amounts they use for distances are all different: feet, meters, and steps. Thus the numbers in their quantities are all different.
+
+A unit system is a collection of standardized reference amounts for use in measurement, plus any relations between them, such that any physical quantity can be expressed in terms of these reference amounts. The unit system we most commonly use in physics is the International System of units, called SI for short.\footnote{For ``syst\'eme international d'unit\`es'', its official French name.} In the SI system, the base units---the building blocks of our unit system---are given in Table~\ref{tbl:SI-base}.
+
+\begin{center}
+  \begin{table}[!ht]
+    \begin{tabular}{ccc}
+    \textbf{Quantity measured} & \textbf{Unit name} & \textbf{Unit symbol}\\\hline
+    Length & meter & m\\
+    Mass & kilogram & kg\\
+    Time & second & s \\
+    Temperature & kelvin & K\\
+    Electric current & ampere & A\\
+    Amount of substance & mole & mol\\
+    Luminous intensity & candela & cd
+  \end{table}
+  \caption{The base units in the International System (SI).}\label{tbl:SI-base}
+\end{center}
+
+In this course, we'll focus on the first four quantities as well as the \emph{compound units} derived from them. Compound units are units of measure formed through the multiplication and division of base units. A simple example of a compound unit in SI is the \emph{square meter}, a measure of area, which is just one meter times one meter; it has the symbol m$^2$.
+
+The SI system is sometimes called ``MKS'', after the meter, kilogram, and second. Other metric systems which are not SI use other base units; one popular altenrative is the ``CGS'' system, which uses centimeters as the base unit of distance and grams as the base unit of mass (and still seconds for time).
+
+The other commonly used unit system which you are likely to encounter in your careers is the U.S. Customary System, sometimes (incorrectly) called ``imperial units''.\footnote{The U.S. Customary System is derived from British Imperial Units, but is distinct.} We will not much discuss the U.S. Customary System in this course, but it's important to be aware of and be able to convert between the two. Table~\ref{tbl:US-SI} shows some U.S. Customary System units and their approximate SI equivalents. I recommend using a unit-aware scientific computing system for converting between quantities; a few options can be found in the Resources section of this text.
+
+\begin{center}
+  \begin{table}[!ht]
+    \begin{tabular}{cccc}
+    \textbf{Quantity measured} & \textbf{Unit name} & \textbf{Unit symbol} & \textbf{SI equivalence}\\\hline
+    Length & foot & ft & $0.3048$\,m\\
+    Mass & pound-mass & lb (or lbm) & $0.45359237$\,kg\\
+    Time & second & s & Same unit\\
+    Temperature & degrees Fahrenheit & $^\circ$F & Complicated! See \ref{sec:temperature} for details
+  \end{table}
+  \caption{Some units in the U.S. Customary System and their SI equivalence.}\label{tbl:US-SI}
+\end{center}
+
+That covers the unit part of expressing a physical quantity. What about the numerical part? Well, there are some useful shorthands and notational conveniences we use for big and small numbers which it's important to know. The first of these is the \emph{prefix system}, which extends the SI system of units to deal with a wide range of quantities.
+
+Indeed, we've already seen the prefix system at work in the kilogram. You may be aware that one kilogram is equivalent to one thousand grams. The prefix `kilo' indicates `multiply by one thousand'. I also mentioned the CGS system, with centimeters for distance---there, as you may be aware, we need one hundred centimeters to be equivalent to one meter. The prefix `centi' indicates `divide by one hundred'. Some of the most useful prefixes (for us) are given in Table~\ref{tbl:prefix-system}
+
+\begin{center}
+  \begin{table}[!ht]
+    \begin{tabular}{cccc}
+    \textbf{Prefix name} & \textbf{Prefix symbol} & \textbf{Instruction} & \textbf{Power-of-ten equivalent} \\\hline
+    tera & T & multiply by one trillion & $10^{12}$ \\
+    giga & G & multiply by one billion & $10^{9}$ \\
+    mega & M & multiply by one million & $10^{6}$ \\
+    kilo & k & multiply by one thousand & $10^{3}$ \\
+    centi & c & divide by one hundred & $10^{-2}$ \\
+    milli & m & divide by one thousand & $10^{-3}$ \\
+    micro & $\mu$ & divide by one million & $10^{-6}$ \\
+    nano & n & divide by one billion & $10^{-9}$ \\
+    pico & p & divide by one trillion & $10^{-12}$ \\
+    femto & f & divide by one trillion & $10^{-15}$
+  \end{table}
+  \caption{A subset of prefix system for modifying units.}\label{tbl:prefix-system}
+\end{center}
+
+In the last column, we've given a power-of-ten equivalent for the prefix. Recall that raising a value to a power is a shorthand for ``multiply this value by itself this many times'' (with a negative power changing `this value' to `the \emph{inverse} of this value'). So $10^3$ means ``multiply ten by ten by ten'', or multiply by one thousand, and $10^-2$ means ``multiply one-tenth by one-tenth'', or divide by one hundred. With the exception of `centi', then, the prefixes we've shown in Table~\ref{tbl:prefix-system} go in powers of one thousand. The full prefix system goes all the way up to ``quetta'', Q, $10^{30}$, and all the way down to ``quecto'', q $10^{-30}$.
+
+Note that the prefix system does not create new units, it just rescales existing ones. Typically, if we're using the prefix system, we pick a prefix that gets us as close as possible to the number in question. For example, the Earth--Moon distance might be written as 384\,Mm (``three hundred and eight-four megameters''), but it could also be $0.384$\,Gm (``point three eight four gigameters''). Or, we could skip the prefix system altogether and use power-of-ten notation directly: $3.84\cdot 10^8$\,m.
+
+For power-of-ten notation, start from the full number and keep track of how many places you move the decimal left (right); the number of moves then tells you the positive (negative) power of ten you multiply the remaining value by. Illustrations for positive and negative powers are shown below.
+
+%%%FIGURE%%%
+
+%Dimensional analysis as a useful tool. Connection to estimates.
+
 
 \end{document}
