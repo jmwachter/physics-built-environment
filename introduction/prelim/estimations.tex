@@ -4,14 +4,79 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Educated guesswork can help clarify a problem and start the problem-solving process.
 \end{abstract}
 \maketitle
 
-Revisit idea of models. ``Regime of applicability''.
+In Sec.~\ref{sec:physics-thinking}, we discussed the idea of physics as a science of model-building. An important element of a model is its \emph{regime of applicability:} the conditions under which the model makes robust and accurate predictions for (and descriptions of) the world we observe. A great example from physics is the study of gravity (which we'll touch on in Sec.~\ref{sec:forces-types}). The model of gravity developed by Isaac Newton and others in the 17th century works well for predictions near the surface of the Earth and other planets, and even for sending space probes between planets. But it fails near incredibly dense objects such as black holes, or rapidly-spinning objects such as neutron stars.
 
-Approximations aren't bad, so long as they're justified and you can understand when/where they break down.
+When I say ``fails'', what I really mean is that the predictions are no longer accurate. One way we can understand why this failure occurs is that the Newtonian theory of gravity is merely an \emph{approximation} to a more complete theory of gravity---general relativity, developed by Albert Einstein (and others...there are always others!) in the early 20th century. General relativity's regime of applicability is much greater than the Newtonian theory's regime of applicability. But it's also much more complicated, and so almost no one uses general relativity to solve for, say, the trajectory of a ball dropped near the surface of the Earth. The Newtonian ``approximation'' works well enough for our purposes!
 
-Estimations are a great ``first pass'' at a problem. You do estimations all the time! (Discuss Fermi estimates as well
+This idea---of having a simple model which works well enough for a first pass at a problem---is at the heart of a powerful practice in physics: making estimations. Physicists will make quick estimations in a number of situations: before starting a more complex calculation to get a sense of the numbers and scales involved; when reading a result to see if it matches (very broadly) with their expectations; . Estimating is an active process that engages you with the problem-solving process! 
+
+Here are some of the core ideas of estimating:
+\begin{itemize}
+  \item Your calculations should be simple---the sort of things you can do on the back of a napkin.
+  \item You should be able to easily find or reasonably approximate (from existing knowledge) all numerical values involved.
+  \item You should rely entirely on what you already know.
+  \item You should understand what assumptions and approximations you're making, as well as when and why those assumptions stop being good.
+\end{itemize}
+Estimations are sometimes called educated guesses or rough guesses, or in the context of physics, Fermi estimates. This last name comes from Enrico Fermi, an Italian-born American physicist who made many contributions to atomic and particle theory in the first half of the 20th century. He was well-known for making remarkably accurate approximations with limited information; one classic example is estimating the number of piano tuners in Chicago based just on guesswork about things such as the population of Chicago, the popularity of pianos, and the time needed to tune a piano.
+
+Something to note about estimating is that everyone makes estimates, all of the time! You probably have a pretty well-developed intuitive idea about how to estimate, such as when figuring out how much food and drink to get for a party, or when making a monthly budget. One of our tasks in this course is to make intuitive steps explicit and examine underlying assumptions to improve our estimates, all in the context of physics.
+
+Here's an example of an estimation exercise, written out in perhaps too much detail, to show you how I might approach an estimation. The question I put to myself is: how many miles do I walk per year? The steps of my thought process go like this:
+\begin{enumerate}
+  \item First off, I'm not going to count walking around the house or office in these calculations. When I say ``walk'', I mean walking as a form of commuting or exercising, not just getting from Point A to Point B. This is a definition of \emph{scope}, and it's something you should definitely consider when making estimations! What I'm interested in when doing this exercise is estimating the kind of sustained movement that doctors and other medical experts recommend for improved health.
+  \item There's some walking I do regularly, and some walking which happens much more rarely. So there are two values I'll need to estimate, then sum to find the total.
+  \item The regular walking is easier to estimate, so let's start there. I'll think about the walking I do in a typical week. Now there are three types of habitual walking I identify:
+  \begin{enumerate}
+    \item Walking as a part of my daily commute.
+    \begin{itemize}
+      \item I walk from the train station to campus and back again. It takes me 15 to 20 minutes, and I'm a fast walker, so I'll say the distance is about one mile. That's two miles per day.
+      \item I'm on campus 3 or 4 days a week, depending on the semester, so I'll average it to 3.5 days of walking per week.
+      \item But this only happens during the school year! We have two semesters of 15 weeks each per year.
+      \item So, my calculation for daily commute walking becomes:
+      \begin{equation}
+        \left(\frac{2\,\text{miles}}{\text{day}}\right)\left(\frac{3.5\,\text{days}}{\text{week}}\right)\left(\frac{15\,\text{weeks}}{\text{semester}}\right)\left(\frac{2\,\text{semesters}}{\text{year}}\right) = \frac{210\,\text{miles}}{\text{year}}\,.
+      \end{equation}
+    \end{itemize}
+    \item Morning/evening walks around my neighborhood.
+    \begin{itemize}
+      \item I like to take walks to start the work day or to wind down after dinner. These usually aren't very long walks, maybe 20 to 30 minutes at a relaxed pace, so I'll say they average one mile each.
+      \item I walk more frequently in the summer and less frequently in the winter (it's too cold and dark!). I might do two walks per (week)day in the summer, but only two post-dinner walks per week in the winter. In-between a high of ten walks per week and two walks per week, I'll estimate a yearly average of six walks per week.
+      \item So, my calculation for neighborhood walking becomes:
+      \begin{equation}
+        \left(\frac{1\,\text{mile}}{\text{walk}}\right)\left(\frac{6\,\text{walks}}{\text{week}}\right)\left(\frac{52\,\text{weeks}}{\text{year}}\right) = \frac{312\,\text{miles}}{\text{year}}\,.
+      \end{equation}
+      Interesting! Apparently my neighborhood walks add up to more than my commuting walks. But not a ton more---they're both the same \emph{order of magnitude}, meaning they're both on the scale of ``a few hundred miles''.
+    \end{itemize}
+    \item Weekend walks.
+    \begin{itemize}
+      \item My wife and I will do a long walk one weekend morning, usually to get coffee. We're usually walking for 40 to 60 minutes each way at a decent pace, so I'll estimate a total typical distance of five miles per walk.
+      \item We don't do these walks every weekend in the hottest parts of the summer or the coldest parts of the winter, but we're pretty regular otherwise. I'd estimate, over the course of the year, that we walk 2 out of every 3 weekends.
+      \item So, my calculation for weekend walking becomes:
+      \begin{equation}
+        \left(\frac{5\,\text{miles}}{\text{walk}}\right)\left(\frac{2\,\text{walks}}{3\,\text{weeks}}\right)\left(\frac{52\,\text{weeks}}{\text{year}}\right) = \frac{173\,\text{miles}}{\text{year}}\,.
+      \end{equation}
+      If you did that math yourself, you might challenge me: why not 173 and one-third? Well, I rounded down to 173, because the difference between 173 and one-third and 173 is less than 0.2\%. When making estimations, such a small percentage isn't worth worrying about!\footnote{Caveat: I can safely ignore a 0.2\% rounding if I do it once, or even maybe ten times. But if I did it, say, two hundred times, I might be making a mistake as big as 40\%. That would be too much to ignore!}
+    \end{itemize}
+    All told, then, my regular walking totals to \textbf{695 miles per year}.
+    \item Now let's turn to the rare walking events. What do I mean by this? Well, consider that I might meet a friend to hike once or twice a year, or that when visiting family we might all go to an amusement park and spend much of the day walking around. These are harder to predict compared to the habitual walking on two fronts: one, their frequency isn't as reliable; two, the distances involved can vary much more. (A hike might be a reasonable stroll through the woods, adding maybe two miles to my count, or it might be a full-day out-and-back to the peak of Mt. Marcy in New York State, adding about fourteen miles.) So I'm going to do something perhaps a bit radical: \emph{I'm not going to add any miles for these rare walking events.}\\How can I justify this? Here's my argument. Let's assume two massive hikes and two full amusement park days as an upper bound on these ``rare walking events''. Let's take the largest values I've seen in both cases: fourteen and eight miles, respectively. So that's a yearly maximum of forty-four miles for extraordinary walking. (I should note that I've never done two long hikes and two amusement park days in one year, so this is a larger number than practically I've ever done!). Comparing this 44 miles to the 695 miles I already have, I note that the first is only about six percent of the second. For an estimate, we can ignore a number on the scale of ten percent once and not seriously compromise the quality of the estimate.
+  \end{enumerate}
+  Rounding to one significant figure, I estimate that I walk seven hundred miles per year.
+\end{enumerate}
+Now, in the spirit of transparency, here are some criticisms and responses I might make of my approach above:
+\begin{itemize}
+  \item \textbf{Why not just add in the 44 miles estimated, as an upper bound, for rare walking events?} Fair enough! I could just add them in; after all, if not including a 6\%-sized number once doesn't affect the outcome much, including it once shouldn't either. Here, let's go back to my original motivation: I'm looking for an estimate of the kind of motion that a doctor might ask about. I might be doing this estimate in preparation for my yearly physical, in case the doctor asks about my activity levels. In such a case, I'm inclined towards a more conservative estimate, rather than overstating how active I am.
+  \item \textbf{This assumes I'm always at home or at work. What about if I travel, say to visit family? Do my walking habits change?}\\ Yes, and I'm usually traveling two to three weeks per year to visit family. I still take walks on those trips, though, with my family (clearly it's learned behavior!). And sometimes, these trips involve those ``rare events'' we're neglecting. So my argument is that I don't see evidence that my walking for those two to three weeks is so different as to compromise the overall answer. Am I losing out on a hundred miles during these trips? Am I adding a hundred miles during these trips? Not likely!
+\end{itemize}
+
+
+%%%EXERCISE%%%
+Now, give it a try yourself. The question I put to you is: \ldots
+
+
+Once we have some actual physics equations and laws to play around with, we'll revisit the idea of estimating to show how it can be used to forecast and check results.
 
 \end{document}
