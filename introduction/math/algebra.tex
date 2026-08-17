@@ -26,20 +26,105 @@ or we could just write
 \end{equation}
 That's a simple example, but the spirit remains the same regardless of how complicated the equation becomes! As we practice reading equations, just like with reading words, the translation from symbols to meaning will become quicker and easier. By the end of Part~\ref{part:energy}, you'll be able to look at equations like
 \begin{equation}
-  P_\text{net} = e\sigma\left(T^4-T_0^4\tight) + P_\text{sol}
+  P_\text{net} = e\sigma\left(T^4-T_0^4\right) + P_\text{sol}
 \end{equation}
 and understand what's going on with just a bit of thought.
 
 First, let's practice analyzing some equations.
 
-\ldots
+A common equation we'll encounter in physics is what I'll term a ``see-saw equation''. The most basic form looks like this:
+\begin{equation}
+  A = BC\,.
+\end{equation}
+Or, $A$ is equal to $B$ times $C$. So if $B$ increases and $C$ stays the same, $A$ increases; if $B$ decreases and $C$ stays the same, $A$ decreases. (Ditto if $C$ is changing and $B$ stays the same.) The see-saw name comes about because of the following observation: if $B$ increases and $C$ decreases \emph{by the same factor}, then $A$ doesn't change!
 
-Then, let's practice rearranging some equations (as we might do when asked to solve for a particular variable). The core idea is always the 
+As a specific example, if $B$ is doubled and $C$ is halved (changes by a factor $2$ in both cases), then $A$ remains the same---the doubling and halving cancel out. Mathematically, we can see this by replacing $B\rightarrow 2B'$ and $C\rightarrow (1/2)C'$ to represent the doubling and halving, where the $'$ indicates the \emph{original} value:
+\begin{equation}
+   A = BC\quad\rightarrow\quad A = (2B')\left(\frac12 C'\right)\quad\rightarrow\quad A = \left(2\cdot\frac12\right)B'C'\quad\rightarrow\quad A = B'C' \quad\rightarrow\quad A = A'\,.
+\end{equation}
+The last line, $A=A'$, tells us that $A$ is still equal to its original value.
 
-\ldots
+In general, the factor that $A$ changes by is the product of the factors by which $B$ and $C$ change. As another example, if both $B$ and $C$ double, then $A$ will quadruple:
+\begin{equation}
+   A = BC\quad\rightarrow\quad A = (2B')(2C')\quad\rightarrow\quad A = (2\cdot 2)B'C'\quad\rightarrow\quad A = 4B'C' \quad\rightarrow\quad A = 4A'\,.
+\end{equation}
+Or, $A$ is now four times greater than when it started.
 
-%``Seesaw equation'' idea. $a+b=c$ as well as $AB=C$.
+This is the simplest kind of see-saw equation, but it can be extended to an arbitrary number of products on either side. For example, consider a ``double see-saw'':
+\begin{equation}
+  AB = CD\,.
+\end{equation}
+Now, $A$ and $B$ are free to change, as are $C$ and $D$, but their products must remain the same. Or, consider
+\begin{equation}
+  A = BCD\,.
+\end{equation}
+Now, how the triplet $BCD$ changes in total determines how $A$ changes (if at all!).
 
-%Systems of equations.
+
+Second, let's practice rearranging some equations (as we might do when asked to solve for a particular variable). The core idea is always the same: \emph{what you do to one side of the equation, you must also do to the other side of the equation.} One way I like to think about rearranging the equations is treating each variable like a building block, then thinking about how I'd move the blocks around.
+
+Let's start with a very simple equation: $y = x + a$. Then we'll consider how each of the basic mathematics operations affects this equation, individually and then in combination.
+
+Addition by $c$:
+\begin{equation}
+  y \textcolor{blue}{+ c} = x + a \textcolor{blue}{+ c} \quad\rightarrow\quad y + c = x + a + c\,.
+\end{equation}
+(Note that subtraction works the same way.)
+
+Multiplication by $B$:
+\begin{equation}
+  \textcolor{blue}{B}y = \textcolor{blue}{B}\left(x + a\right)\quad\rightarrow\quad By = Bx + Ba\,.
+\end{equation}
+This uses the distributive rule of multiplication. It's also correct and acceptable to leave the right-hand side grouped, as $B(x+a)$.
+
+Division by $q$:
+\begin{equation}
+  \frac{y}{\textcolor{blue}{q}} = \frac{x + a}{\textcolor{blue}{q}}\quad\rightarrow\quad \frac yq = \frac xq + \frac aq\,.
+\end{equation}
+Just as with multiplication, it's correct and acceptable (indeed, more common!) to leave the right-hand side grouped, as $(x+a)/q$.
+
+Exponentiation by $s$:
+\begin{equation}
+  y^{\textcolor{blue}{s}} = \left(x+a\right)^{\textcolor{blue}{s}}\quad\rightarrow\quad y^s = (x+a)^s\,.
+\end{equation}
+If we are given a specific value for $s$, such as $2$, we could expand out the right-hand side. As is, this is as far as we can go.
+
+The order in which we apply the changes matter. Consider addition by $c$ followed by multiplication by $B$,
+\begin{equation}
+  \textcolor{red}{B}(y\textcolor{blue}{+c}) = \textcolor{red}{B}(x+a\textcolor{blue}{+c})\quad\rightarrow\quad By + Bc = Bx + Ba + Bc\,,
+\end{equation}
+Versus multiplication by $B$ followed by addition by $c$:
+\begin{equation}
+  \textcolor{blue}{B}y\textcolor{red}{+c} = \textcolor{blue}{B}(x+a)\textcolor{red}{+c})\quad\rightarrow\quad By + c = Bx + Ba + c\,.
+\end{equation}
+
+Let's use these rules, then, to solve an equation! Specifically, we want to solve the equation
+\begin{equation}
+  y = mx + b
+\end{equation}
+for the variable $x$. ``Solve for $x$'' means ``isolate $x$ on one side of the equation''. It's more natural for us to isolate $x$ on the left-hand side of the equation. So the first thing we'll do is use the symmetry property of the equals sign, which lets us swap the left- and right-hand sides freely:
+\begin{equation}
+  y = mx + b \quad \rightarrow \quad mx + b = y\,.
+\end{equation}
+There are two things we need to do: we need to move $b$ over to the right-hand side, and we need to remove the factor $m$ from the $x$. The first is accomplished by subtracting $b$ from both sides, and the second is accomplished by dividing both sides by $m$. In that order, then:
+\begin{equation}
+  \frac{mx + b\textcolor{blue}{-b}}{\textcolor{red}{m}} = \frac{y\textcolor{blue}{-b}}{\textcolor{red}{m}}\quad\rightarrow\quad \frac{mx}{\textcolor{red}{m}} = \frac{y-b}{\textcolor{red}{m}}\quad\rightarrow\quad x=\frac{y-b}{m}\,.
+\end{equation}
+Ta-da! In this case, we could also have started by dividing both sides by $m$, but then our second step would have been to subtract $b/m$ from both sides, not just $b$. See if you can work that out for yourself!
+
+%Finally, let's look briefly at systems of equations. This is when we have two or more equations and a commensurate number of variables, and we want to solve for all of those variables at once. Critically, if the system of equations is non-trivial, then at least two variables appear in every single equation! Consider the following case:
+%\begin{subequations}\begin{align}
+%  C_1 &= A_1u + B_1v\,,\\
+%  C_2 &= A_2u + B_2v\,.
+%\end{subequations}\end{align}
+%Here, the $u$ and $v$ are the variables we want to solve for, and everything else is a constant. So at the end of the process, we're looking for a pair of equations like
+%\begin{subequations}\begin{align}
+%  u &= \ldots\,,\nonumber\\
+%  v &= \dots\,,\nonumber
+%\end{subequations}\end{align}
+%where the $\ldots$ are replaced by expressions in the six constants, $A_1$, $A_2$, $B_1$, $B_2$, $C_1$, and $C_2$; that is, neither $u$ nor $v$ depends anymore on the other.
+
+%The classic way to solve these equations is to first solve one of the equations for one variable, then plug it into the other equation to ``eliminate'' that variable, then solve for the remaining variable, then plug that result back into the first equation. This is probably how you were taught to solve this sort of system of equations. It's fine enough, but it's a little tedious, and the more steps in a process, the easier it is to make a mistake.
+
 
 \end{document}
