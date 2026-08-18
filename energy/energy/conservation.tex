@@ -4,15 +4,45 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Definitions and essential equations.
 \end{abstract}
 \maketitle
 
+\section{Definitions}
 
-Conceptual definition
+Let's begin by defining energy:
+\begin{definition}\index{Energy}
+\dnf{Energy} is the capacity to change the state of a system.
+\end{definition}
+That's quite compact! And perhaps a little mysterious. Let's clarify things a bit with two additional definitions:
+\begin{definition}\index{System}
+A \dfn{system} is the collection of objects we have chosen to study.
+\end{definition}
+\begin{definition}\index{State}
+A \dfn{state} is the set of physical quantities associated to the objects in a system necessary to analyze it with some physics principles and equations.
+\end{definition}
+Remember that physical quantities should always be things we can (at least in theory) measure. So we can recast the definition of energy a bit and say: a quantity of energy may be used to change the measurable properties of physical objects. If a cup falls off a table, we can analyze it using energy; if a pan heats up on the stove, we can analyze it using energy; if a string starts to vibrate, we can analyze the sound it produces using energy!\footnote{The most relevant physical quantities for these cases are \emph{height and speed}, \emph{temperature, conductivity, and heat capacity}, and \emph{tension, amplitude, and mass per unit length}, respectively. We'll see how to solve such problems in sections \ref{sec:linear-motion}, \ref{sec:heat-transfer}, and \ref{sec:sound}, respectively.}
 
-``The capacity to change the state of a system'' (and ``system'' as an idea!)
+An important part of the definition of a system is the \emph{we have chosen}. A part of setting up a problem is choosing which objects you're going to be studying, and which objects you'll leave out. Everything outside of the system we'll term \emph{the environment}, or sometimes \emph{the surroundings}. We'll see that there can be many different ways to choose a system and still arrive at the same correct conclusion about how the objects of interest behave.
 
-Conservation of energy principle, equation
+One last definition: what units do we measure energy with in SI?
+\begin{definition}\index{Joule}
+  The joule, J, is the unit of energy. In terms of base units, one joule is equivalent to one kilogram meter-squared per second-squared, or $1\,\text{J} = 1\,\text{kg}\,\text{m}^2/\text{s}^2$.
+\end{definition}
+The joule is an example of a \emph{compound unit}; it's constructed from products and ratios of base units. It's important to be able to break compound units down into base units because it lets us perform dimensional analysis: by looking at a physical quantity's unit of measure in terms of base units, we can identify what kind of physical quantity we're dealing with. So now, we can say that any time we have a physical quantity whose numerical part is a scalar and whose unit part breaks down to $\text{kg}\,\text{m}^2/\text{s}^2$, then it \emph{must} be an energy!
+
+\section{Conservation}
+
+The conservation of energy can be expressed in words and in mathematics. In words:
+\begin{definition}\index{Conservation of Energy}
+Energy can be neither created nor destroyed, but it can change form within a system and it can be transfered between a system and the environment.
+\end{definition}
+Understanding every part of this definition is essential for mastering the use of energy to solve physics problems. We'll address each part in more detail in the coming sections.
+
+There are many different ways we can express the conservation of energy in mathematics. A very simple way, which introduces some useful notation, is
+\begin{equation}
+  E_i = E_f\,.
+\end{equation}
+This introduces $E$ as a common, generic symbol for energy. It also introduces subscripts as a way of distinguishing symbols. In this case, the $i$ subscript is short for ``initial state'', and the $f$ subscript is short for ``final state''. So we would read this equation as ``the (total) energy of the initial state is equal to the (total) energy of the final state''. The ``total'' here reminds us that we need to add up all \emph{forms} of energy from both the \emph{system and environment}, in keeping with the definition given above.
 
 \end{document}

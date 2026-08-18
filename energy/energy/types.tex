@@ -4,16 +4,73 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    A catalogue of some common types of energy.
 \end{abstract}
 \maketitle
 
-Kinetic
+In order to solve some energy problems, we need to be able to talk about specific forms of energy, both conceptually and in terms of equations. Along the way, we'll introduce physical quantities and their symbols which will be generally useful throughout this textbook.
 
-GPE
+\section{Kinetic energy}
 
+\begin{definition}\index{Kinetic energy}
+  Kinetic energy is the energy of an object in motion. If an object has mass $m$ and speed $v$, then the kinetic energy equation is
+  \begin{equation}
+    K=\frac12 mv^2\,.
+  \end{equation}
+\end{definition}
+The symbol $K$ is the most commonly used one for kinetic energy, at least at the introductory level. In some cases, you'll see authors use $T$, or even $E_K$. We'll stick with $K$ in this book.
+
+We can confirm that $K$ is indeed an energy with some dimensional analysis. We know that masses are measured in terms of kilograms, so the units on $m$ are kg. We haven't discussed speeds in a formal way yet, but we do know the units that speeds should have! Think of speed limit signs, or tachyometers in vehicles. In the U.S., these are in ``miles per hour'' (mph); in much of the rest of the world, they're in ``kilometers per hour'' (kph).\footnote{Most cars I've seen in the U.S. have tachyometers which report both mph and kph.} So speeds are measured in ``distance per time''. In base SI units, that's m/s, where the / (instruction to divide by) translates as ``per''. So the units on $v$ are m/s. All together,
+\begin{equation*}
+  \left[K\right] = \left[\frac12 mv^2\right] = \left[m\right]\left[v\right]^2\quad\rightarrow\quad \left[K\right] = \left{\text{kg}\,\text{m}^2}{\text{s}^2}\,.
+\end{equation*}
+(The square brackets, $\left[\cdot\right]$, are a shorthand for ``the units of the quantity inside''; note that $1/2$ is just a number, and has no units.) Thus we confirm that kinetic energy is indeed an energy.
+
+Let's analyze kinetic energy a bit more. We observe that kinetic energy is linear in mass, and quadratic in speed. This just means that in the expression $K=\frac12 mv^2$, $m$ is raised to the first power (linear) and $v$ is raised to the second power (quadratic). This means that if $m$ increases or decreases, $K$ increases or decreases by the same proportion. But if $v$ increases or decreases, $K$ increases or decreases like the \emph{square} of that proportion! Here's an example showing the importance of the square.
+
+\begin{example}
+  The fastest human sprinters can reach speeds of around eleven meters per second. How fast would a typical four-door passenger car have to be traveling to have the same kinetic energy as one of these sprinters?
+  \begin{explanation}
+    We're given one speed, $v_s=11\,\text{m/s}$; I'm using $s$ as a subscript to indicate ``sprinter''. We're also told that the sprinter and the car have the same kinetic energy, which we'll write as $K_s=K_c$ ($c$ indicating ``car''). Expanding this out, we get $\frac12 m_sv_s^2 = \frac12 m_cv_c^2$. We want to know $v_c$, so solving this expression, we get
+    \begin{equation}
+      \frac12 m_sv_s^2 = \frac12 m_cv_c^2 \quad\rightarrow\quad v_c^2 = \frac{m_s}{m_c}v_s^2\quad\rightarrow\quad v_c = \sqrt{\frac{m_s}{m_c}}v_s\,.
+    \end{equation}
+    So we need values for the mass of the sprinter and car (strictly speaking, we only need to know the ratio). We can estimate both of these quantities. For the sprinter, I'll take $m_s=80\,\text{kg}$ as a broad average for an adult athlete in a running sport; for the car, I'll take $m_c=1500\,\text{kg}$, which is about the curb weight of a modern Toyota Camry (a value I only know off the top of my head because I drive one). Plugging in those values, we find $v_c = 2.54\,\text{m/s}$. For reference, that's about the speed of a slow jog. So even though the car is almost twenty times more massive than the sprinter, the sprinter only needs to be going a bit over four times faster than a car to have the same kinetic energy!
+  \end{explanation}
+\end{example}
+
+A final note about regimes of applicability: the kinetic energy equation we've given here works well for ``low speeds'', meaning any speed less than about ten percent of the speed of light. Objects moving at higher speeds require special relativity to accurately calculate their kinetic energies. But since ten percent of the speed of light is still about $3,000,000\,\text{m/s}$, this ``low-speed'' formula works very well for our purposes!
+
+\section{Gravitational potential energy}
+
+\begin{definition}\index{Gravitational potential energy}
+  Gravitational potential energy is the energy contained in the interaction between two objects with mass. If one object has mass $m_1$ and the other has mass $m_2$, and they're separated by a distance $r$, then the gravitational potential energy is
+  \begin{equation}
+    U_g=\frac{Gm_1m_2}{r}\,.
+  \end{equation}
+  Here, $G=6.67430\cdot 10^{-11}\,\text{m}^3\,\text{kg}^{-1}\,\text{s}^{-2}$ is the gravitational constant, a universal physical constant.
+\end{definition}
+This is a very general definition, and it works for any pair of objects, no matter their size and no matter their separation.\footnote{As with kinetic energy, there's a regime of applicability here; for truly miniscule/massive objects or very small distances, we'd need to modify this equation. For our purposes in this textbook, it'll always apply.} A quick dimensional analysis check confirms that this is an energy (recalling that, for the units of $G$, $\text{m}^3\,\text{kg}^{-1}\,\text{s}^{-2}=\text{m}^3/(\text{kg}\,\text{s}^2)$):
+\begin{equation}
+  \left[U_g\right] = \frac{\left[G\right]\left[m_1\right]\left[m_2\right]}{\left[r\right]^2}\quad\rightarrow\quad \left[U_g\right] = \frac{\text{m}^3\,\text{kg}^2}{\text{kg}\,\text{s}^{2}\,\text{m}^2} = \frac{\text{kg}\,\text{m}^2}{\text{s}^2}\,.
+\end{equation}
+The notation for energy has changed again! For potential energies, it's most common to use $U$ (although some sources prefer $V$); now, the subscript $g$ indicates ``gravity''.
+
+A good way to conceptualize a \emph{potential} energy is as an \emph{energy due to an interaction}. Here, it's two objects with mass interacting via gravity which gives rise to an energy. The term ``potential'' arises from the idea that if we were to release these two objects, they would fall towards one another, and in the instant they collided, the sum of their kinetic energies would be equal to the starting potential energy. So ``potential'' can be read as ``potential for motion''.
+
+But I think that's a bit too narrow of a conceptualization! First off, if you were to start with the two masses and then pull them apart, you'd have to \emph{add} energy to the two-mass system, in keeping with the law of conservation of energy. That feels pretty actual, and not potential, to be. Secondly, \emph{all} energies represent the potential to change the state of a system, per our definition. So read ``potential energy'' as ``energy of an interaction'' instead.
+
+% more specific instance, U_g = mgh
+
+\ldots
+
+\section{Elastic potential energy}
 Elastic
 
+\section{Thermal energy}
+Thermal
+
+\section{Electrostatic potential energy}
 Electrical?
 
 \end{document}
