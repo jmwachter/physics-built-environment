@@ -36,6 +36,8 @@ Let's analyze kinetic energy a bit more. We observe that kinetic energy is linea
       \frac12 m_sv_s^2 = \frac12 m_cv_c^2 \quad\rightarrow\quad v_c^2 = \frac{m_s}{m_c}v_s^2\quad\rightarrow\quad v_c = \sqrt{\frac{m_s}{m_c}}v_s\,.
     \end{equation}
     So we need values for the mass of the sprinter and car (strictly speaking, we only need to know the ratio). We can estimate both of these quantities. For the sprinter, I'll take $m_s=80\,\text{kg}$ as a broad average for an adult athlete in a running sport; for the car, I'll take $m_c=1500\,\text{kg}$, which is about the curb weight of a modern Toyota Camry (a value I only know off the top of my head because I drive one). Plugging in those values, we find $v_c = 2.54\,\text{m/s}$. For reference, that's about the speed of a slow jog. So even though the car is almost twenty times more massive than the sprinter, the sprinter only needs to be going a bit over four times faster than a car to have the same kinetic energy!
+    
+    For completeness, and to give you a point of reference for kinetic energy values, we note that the kinetic energy of the sprinter here is $4840\,\text{J}$, or $4.84\,\text{kJ}$.
   \end{explanation}
 \end{example}
 
@@ -44,9 +46,9 @@ A final note about regimes of applicability: the kinetic energy equation we've g
 \section{Gravitational potential energy}
 
 \begin{definition}\index{Gravitational potential energy}
-  Gravitational potential energy is the energy contained in the interaction between two objects with mass. If one object has mass $m_1$ and the other has mass $m_2$, and they're separated by a distance $r$, then the gravitational potential energy is
-  \begin{equation}
-    U_g=\frac{Gm_1m_2}{r}\,.
+  Gravitational potential energy (GPE) is the energy contained in the interaction between two objects with mass. If one object has mass $m_1$ and the other has mass $m_2$, and their \emph{centers} are separated by a distance $r$, then the gravitational potential energy is
+  \begin{equation}\label{eqn:Ug-full}
+    U_g=-\frac{Gm_1m_2}{r}\,.
   \end{equation}
   Here, $G=6.67430\cdot 10^{-11}\,\text{m}^3\,\text{kg}^{-1}\,\text{s}^{-2}$ is the gravitational constant, a universal physical constant.
 \end{definition}
@@ -60,17 +62,103 @@ A good way to conceptualize a \emph{potential} energy is as an \emph{energy due 
 
 But I think that's a bit too narrow of a conceptualization! First off, if you were to start with the two masses and then pull them apart, you'd have to \emph{add} energy to the two-mass system, in keeping with the law of conservation of energy. That feels pretty actual, and not potential, to be. Secondly, \emph{all} energies represent the potential to change the state of a system, per our definition. So read ``potential energy'' as ``energy of an interaction'' instead.
 
-% more specific instance, U_g = mgh
+There's another form of gravitational potential energy which has a more limited regime of applicability, but a simpler form.
+\begin{definition}\index{Graviational potential energy: surfaces}
+  For an object of mass $m$ very close to the surface of a much larger (assumed spherical) celestial body, the gravitational potential energy is
+  \begin{equation}\label{eqn:Ug-simple}
+    \Delta U_g = mg\Delta h
+  \end{equation}
+  Here, \emph{very close} means that $h\ll R$, where $R$ is the radius of the celestial body, and \emph{much larger} means that $m\ll M$, where $M$ is the mass of the celestial body.
+\end{definition}
+This definition is in widespread use, particularly for our purposes, where most of the GPE calculations we'll be doing are for objects near the surface of the Earth. Note that
+\begin{equation}
+  g = \frac{GM}{R^2}\,,\qquad g_\oplus \approx 9.81\,\text{m/s}^2\,,
+\end{equation}
+although more precise values are available depending on your precise location on the Earth's surface. (The Earth isn't a perfect sphere, after all, nor is it uniformly made of the same kind of rock!) The $\oplus$ symbol is the astronomical symbol for Earth. Note as well that I've given this equation in terms of the \emph{change} in GPE. As mentioned in Sec.~\ref{sec:conservation-energy}, it's the changes in energy which matter, rather than their absolute values.
 
-\ldots
+Let's do a quick check to convince ourselves that the simpler GPE expression is near enough equivalent to the fuller expression. For this, we need to know the mass and mean radius of Earth. Using the \href{https://ssd.jpl.nasa.gov/planets/phys_par.html}{Jet Propulsion Laboratory's} reference sheet, we have $M_\oplus = 5.97217\cdot 10^{24}\,\text{kg}$ and $R_\oplus = 6.371\cdot 10^6\,\text{m}$.
+\begin{example}
+  Consider a ball of mass $m=1\,\text{kg}$ which is dropped from a moderately tall building, falling from an initial height of $h_i = 30\,\text{m}$ (about ten stories) to the ground, $h_f=0\,\text{m}$. Calculate its change in gravitational potential energy using both Eq.~\ref{eqn:Ug-full} and Eq.~\ref{eqn:Ug-simple}.
+  \begin{explanation}
+    First, let's do the calculation for the fuller expression. We'll assume a perfectly spherical Earth, and say that ``the ground'' means ``on the surface of the Earth''. Thus, $r_i = R_\oplus + h_i$, and $r_f = R_\oplus + h_f$. (Since $h_f=0\,\text{m}$, $r_f = R_\oplus$; I'm just being precise.) Then, we calculate
+    \begin{align*}
+      U_{g,i} &= \frac{GM_\oplus m}{r_i}\,,\\
+      U_{g,f} &= \frac{GM_\oplus m}{r_f}\,.
+    \end{align*}
+    These are the equations we want; I haven't evaluated their numerical values because I'm not interested in $U_{g,i}$ or $U_{g,f}$ individually, just their difference. Then,
+    \begin{equation*}
+      \Delta U_g = U_{g,f} - U_{g,i} = -GM_\oplus m\left(\frac{1}{r_f} - \frac{1}{r_i}\right) = -(6.67430\cdot 10^{-11}\,\text{m}^3\,\text{kg}^{-1}\,\text{s}^{-2})(5.97217\cdot 10^{24}\,\text{kg})(1\,\text{kg})\left(\frac{1}{6.37103\cdot 10^6\,\text{m}} - \frac{1}{6.371\cdot 10^6\,\text{m}}\right) \approx 294.6\,\text{J}\,.
+    \end{equation*}
+    Note that I factored out the common $GM_\oplus m$ term to make my calculations easier.
+    
+    Second, let's do the calculation for the simpler expression. The calculation is also simpler! We know $\Delta h = h_f - h_i = 30\,\text{m}$, and so
+    \begin{equation*}
+      \Delta U_g = mg\Delta h = (1\,\text{kg})(9.81\,\text{m/s}^2)(30\,\text{m}) = 294.3\,\text{J}\,.
+    \end{equation*}
+    
+    To evaluate the quality of the two results, lets find their \emph{averaged fractional difference}. For two quantities $x_1$ and $x_2$, the averaged fractional difference is given by $2|x_2-x_1|/(x_2+x_1)$, with $|\cdot|$ indicating the absolute value. Letting $x_1=294.6\,\text{J}$ and $x_2=294.3\,\text{J}$, we find an averaged fractional difference of $\approx 0.00104$. Or, these calculations are different by about one part in one thousand. Given that the actual value on the surface of the Earth for $g$ can vary from $9.764\,\text{m/s}^2$ to $9.834\,\text{m/s}^2$, or just over seven parts in one thousand, that's a pretty good result for a generic/``global'' calculation.
+  \end{explanation}
+\end{example}
+
 
 \section{Elastic potential energy}
-Elastic
 
-\section{Thermal energy}
-Thermal
+\begin{definition}\index{Elastic potential energy}
+  Elastic potential energy (EPE) is the energy contained in a deformable object which obeys a linear restorative law. If the size of object's displacement from its relaxed state is $\Delta x$ and its stiffness---an inherent property of the object---is $k$, then the elastic potential energy is
+  \begin{equation}\label{eqn:Usp}
+    U_\text{sp}=\frac 12 k(\Delta x)^2\,.
+  \end{equation}
+\end{definition}
+We'll discuss more what a linear restorative law is in Sec.~\ref{sec:forces-types}. For now, note that as long as the size of the displacement, $\Delta x$, is small enough, almost any deformable object follows a linear restorative law. The subscript `sp' above is short for `spring', and acknowledges that springs are commonly used to teach and illustrate this concept, as they typically obey the linear restorative law over a wide range of displacements relative to their size.
 
-\section{Electrostatic potential energy}
-Electrical?
+Note also that displacements can be positive (stretching) or negative (compressing); when the direction of the displacement is also included, we write it as $\Delta\vec x$, since the directional information means it's a vector (cf. Sec.~\ref{sec:vectors}).
+
+Here's a simple example modeling a device you might have close at hand: a ballpoint pen.
+\begin{example}
+  The spring inside of a ballpoint pen has a stiffness of about $k=50\,\text{kg/s}^2$. How much energy does it take to compress this spring enough to extend the ballpoint pen for writing?
+  \begin{explanation}
+    We're given $k$, so to use Eq.~\ref{eqn:Usp} we need a displacement. Looking at a pen I have on my desk, it looks like the clicker depresses by about a half-centimeter when the nib goes from retracted to extended. So, $\Delta x = 0.5\,\text{cm} = 0.005\,\text{m} = 5\cdot 10^{-3}\,\text{m}$, and
+    \begin{equation*}
+      U_\text{sp} = \frac12 k(\Delta x)^2 = \frac12(50\,\text{kg/s}^2)(5\cdot 10^{-3}\,\text{m})^2 = 0.000625\,\text{J}\quad\rightarrow\quad U_\text{sp} = 0.625\,\text{mJ}\,.
+    \end{equation*}
+    That's not very much energy at all, but then again, it's not much effort to click a pen.
+  \end{explanation}
+\end{example}
+
+Did you notice the units on the stiffness? I presented them without comment, but I bet you can derive them from Eq.~\ref{eqn:Usp} using dimensional analysis!
+
+\section{Internal energy}
+
+\begin{definition}\index{Internal energy}
+  Internal energy is the energy contained in an object as a result of thermodynamical processes (loosely, heating and cooling). It can be related to changes in the temperature of an object via
+  \begin{equation}\label{eqn:Uth-dT}
+    \Delta U_\text{th} = mc_m\Delta T
+  \end{equation}
+  under the assumption that the material the object is made of does not change state. Here, $m$ is the mass of the object, $c_m$ is the \emph{specific heat capacity}, and $\Delta T$ is the change in temperature.
+\end{definition}
+
+\begin{definition}\index{Specific heat capacity}
+  The specific heat capacity of a substance is a measure of the energy it takes to change the temperature of that object per unit mass. In SI, the specific heat capacity is measured in joules per kilogram per kelvin, or J/(kg\,K).
+\end{definition}
+
+\begin{warning}
+  Specific heat capacity is properly a function of both the pressure of the substance and its temperature. It is also undefined as the substance undergoes a phase change (such as melting or evaporation). When a fixed specific heat capacity is given, it's assumed to be akin to an average over the range of temperatures and/or pressures under consideration.
+\end{warning}
+
+Internal energy is sometimes called \emph{thermal energy}, although that term is somewhat ambiguous and we won't use it here. The expression we give for $\Delta U_\text{th}$ is a practical one, in that we typically know an object's mass, we can look up the specific heat capacity for the substance it's made of, and we can measure (or predict!) the change in energy. We'll see another definition for internal energy, and more detailed explanations of its origin, in Sec.~\ref{sec:internal-energy}.
+
+Let's close with an example of an internal energy calculation.
+\begin{exercise}\label{ex:internal-energy}
+  My instant ramen packet says to boil 500\,mL of water before adding the noodles and spices. How much energy is required to bring that much water from room temperature (in my apartment, about 298\,K) to boiling (about 373\,K)?
+  
+  \textit{Note:} the canonical specific heat capacity for water at room temperatures is $c_m=4184\,\text{J\,kg}^{-1}\,\text{K}^{-1}$. Also, one milliliter of water (a volume) has a mass of 500\,g.
+  \begin{explanation}
+    The initial temperature is 298\,K and the final temperature is 373\,K, so $\Delta T=T_f - T_i = 75\,\text{K}$. We can straightforwardly apply Eq.~\ref{eqn:Uth-dT}:
+    \begin{equation*}
+      \Delta U_\text{th} = mc_m\Delta T = (0.5\,\text{kg})(4184\,\text{J\,kg}^{-1}\,\text{K}^{-1})(75\,\text{K}) = 156900\,\text{J}\quad\rightarrow\quad \Delta U_\text{th} = 156.9\,\text{kJ}\,.
+    \end{equation*}
+    This is significantly higher than the other energies we've calculated so far!
+  \end{explanation}
+\end{exercise}
 
 \end{document}
