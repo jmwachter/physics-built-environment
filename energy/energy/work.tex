@@ -24,24 +24,91 @@ We will adopt the convention that when energy is transfered into a system, work 
 \end{warning}
 
 If we now define $E$ to be the total energy \emph{of a system}, then the conservation of energy equation takes the following form:
-\begin{equation}
+\begin{equation}\label{eqn:DE-W}
   \Delta E = W\,.
 \end{equation}
 Or, the change in the energy of the system between some initial and final state is equivalent to the work done as a result of processes occurring during that same span of time. Let's dig in further.
 
 \section{Isolated systems}
 
-An isolated system is one which does not meaningfully interact with its environment. Our solar system, for example, is fairly isolated: not much in the way of matter or energy enters it from beyond.
+An isolated system is one which does not meaningfully interact with its environment. Our solar system, for example, is fairly isolated: not much in the way of matter or energy enters it from beyond. Isolated systems, then, evolve entirely due to the transformation of types of energy within the system!
 
-In practice, there's always some interaction between a system and its environment. So the word \emph{meaningfully} does some heavy lifting. We can treat a system as isolated\ldots
+\begin{warning}
+In practice, there's always some interaction between a system and its environment. So the word \emph{meaningfully} does some heavy lifting. We can treat a system as isolated if we can show that the energy exchange does not greatly impact the predictions or analysis we make of the system's dynamics. This is generally done by making an estimate of the scale of energy exchange and showing that it's smaller than the relevant energy scales of the problem. We'll practice these estimates in later sections, once we have more physical laws and equations under our belts. For now, let's put blind faith in the isolation assumption and charge on!
+\end{warning}
+
+The classic example for isolated systems to illustrate how energy transforms is that of \emph{vertical free flight}: an object moving directly up or down, interacting with the Earth via gravity, and neglecting interactions with its environment.
+
+%Since the object can move up or down, instead of speeds, let's consider one-dimensional velocities near the surface of some celestial object. We'll still use $v$ as our symbol, but now allow it to be positive or negative. Let's adopt the convention that a positive velocity means the object is traveling upwards, away from the surface, and that a negative velocity means the object is traveling downwards, towards the surface.
+\begin{example}
+  Derive an expression for the final speed of an object in free flight, leaving its mass, change in height, and initial velocity as free parameters.
+  \begin{explanation}
+    Our goal is to get an expression for $v_f$.
+    
+    The object is in motion and changing its height. Thus we identify kinetic energy and gravitational potential energy as the two types of energy present. Or, $E = K + U_g$. We also assume that the system is isolated, and so $\Delta E = 0$, or equivalently $E_f = E_i$. Then,
+    \begin{equation*}
+      E_f = E_i\quad\rightarrow\quad K_f + U_{g,f} = K_i + U_{g,i}\,.
+    \end{equation*}
+    The initial energy is the sum of the initial kinetic energy and initial GPE, and ditto the final energy. The comma in the subscript on $U$ helps clarify that this is a gravitational potential energy, and then specifies the state.
+    
+    Next, let's write out the equations for our energies and isolate $v_f$. Descriptions of what mathematical operations we apply on each line appear to the right, \textcolor{blue}{in blue}.
+    \begin{align*}
+      \frac12 mv_f^2 + mgh_f &= \frac12 mv_i^2 + mgh_i\qquad\text{\textcolor{blue}{Multiply both sides by $2/m$}\\
+      v_f^2 + 2gh_f &= v_i^2 2gh_i\qquad\text{\textcolor{blue}{Subtract $2gh_f$ from both sides}\\
+      v_f^2 &= v_i^2 + 2g(h_i-h_f)\qquad\text{\textcolor{blue}{Note $\Delta h=h_f-h_i$, then take the square root of both sides.}\\
+      v_f &= \sqrt{v_i^2 - 2g\Delta h}\,.
+    \end{align*}
+    Now that we have our expression, let's analyze it to see if it makes sense.
+    
+    First, note that $\Delta h<0$ means that the object ends lower than it begins, and $\Delta h>0$ means that it ends higher than it begins. If $\Delta h=0$---the object starts and ends at the exact same height---then $v_f=v_i$. Or, if you toss an object straight up and catch it at the same height you threw it from, you'll catch it at the same speed as you threw it with. (It'll just be moving in the opposite direction.)
+    
+    Next, note that as $\Delta h$ becomes more and more negative, $v_f$ increases. Negative $\Delta h$ means an object which ends at a lower height than it starts; loosely, it's \emph{falling}. So our equation says that the farther an object falls, the faster it's going. Drop an object (cautiously) a few times from different heights and see if you can observe this.
+    
+    Finally, recall that the term in a square root should always be non-negative if we want to get a real answer. Speeds must be real, and so there's a maximum value $\Delta h$ can have, realized when the term in the square root is exactly equal to zero:
+    \begin{equation*}
+      v_i^2 - 2g\Delta h = 0\quad\rightarrow\quad \Delta h = \frac{v_i^2}{2g}\,.
+    \end{equation*}
+    So, given an initial velocity, there's a maximum height which one can achieve. The larger the initial velocity, the larger the maximum height. If you throw a ball into the air harder, it goes higher! (Note also that when this maximum height is achieved, $v_f=0$---for an instant, the object pauses at its apex before it begins to fall back down. Toss an object up a few times and see if you can spot this point.)
+  \end{explanation}
+\end{example}
+
+Before moving on, let's rewrite one of the equations we used in this example to shed even more light on conservation of energy.
+\begin{equation}
+  K_f + U_{g,f} = K_i + U_{g,i}\quad\rightarrow\quad K_f-K_i = U_{g,i} - U_{g,f}\quad\rightarrow\quad \Delta K = -\Delta U_g\,.
+\end{equation}
+This tells us that, for an object in free flight, however much the kinetic energy changes, the gravitational potential energy changes by an equal and opposite amount. This form of the conservation of energy equation, more than any other, illustrates the transformation of energy. Every joule that flows out of kinetic energy must flow into gravitational potential energy, and vice versa.
 
 \section{Non-isolated systems}
 
-Now let's consider examples 
+Now, let's consider examples of non-isolated systems. We'll treat these systems very generally at first, then return to them in more detail as we develop our physics toolbox further.
 
+The key equation here is \ref{eqn:DE-W} with $W\new 0$. Whatever process provides or consumes energy to the system, it has to occur as a result of the system interacting with its environment in some way.
 
-%\emph{cannot} do the integral/simplified equations here; they don't know forces yet!
+\begin{example}
+  Hugo is playing on the playground near his apartment. He runs over to the swings and starts swinging. He likes going very high, so he asks his mom, Anri, to push him especially hard. Anri gives a short, strong shove right as Hugo passes through the lowest point of his swing, and his speed jumps from $v_i=3.55\,\text{m/s}$ to $v_f = 4.10\,\text{m/s}$. How much work did Anri do with this push? You can take take Hugo's mass to be $22.0\,\text{kg}$ (he's five years old).
+  \begin{explanation}
+    We'll assume that the push was quick enough that Hugo's height didn't much change, so we'll ignore gravitational potential energy. His speed did change, so we have to account for kinetic energy. No other energy sources we've considered so far apply here. Then, from \ref{eqn:DE-W},
+    \begin{equation*}
+      W = \Delta K = K_f - K_i = \frac12 m\left(v_f^2 - v_i^2\right) = \frac12(22.0\,\text{kg})\left((4.10\,\text{m/s})^2-(3.55\,\text{m/s})^2\right) = 46.3\,\text{J}\,.
+    \end{equation*}
+  \end{explanation}
+\end{example}
 
-%Make this a more general ``nonconservation'' section?...
+\begin{example}
+   Tired of the swings, Hugo runs over to the slide. He climbs up to the top, $2.50\,\text{m}$ off the ground. Starting from rest, he slides down to the bottom, and leaves the slide moving at $3.20\,\text{m/s}$. Take the system to be Hugo plus the Earth (for the gravitational interaction). How much work was done? What was the process that did this work?
+  \begin{explanation}
+    Since there was a change of height and a change of speed, we identify changes in gravitational potential and kinetic energy. We know the initial and final speeds: $v_i=0\,\text{m/s}$ exactly (``from rest'') and $v_f=3.20\,\text{m/s}$. We also know the change in height: $\Delta h = -2.50\,\text{m}$ (negative because Hugo ends closer to the surface than he starts). Then, from \ref{eqn:DE-W},
+    \begin{align*}
+      W &= \Delta K + \Delta U_g\\
+        &= K_f - K_i + mg\Delta h
+        &= \frac12 m\left(v_f^2 - v_i^2\right) + mg\Delta h\\
+        &= (22.0\,\text{kg})\left[\frac12\left((3.20\,\text{m/s})^2-(0\,\text{m/s})^2\right) + (9.81\,\text{m/s}^2)(-2.50\,\text{m})\right]\\
+        &= -427\,\text{J}\,.
+    \end{align*}
+    The negative sign on the work tells us that energy was taken out of the system. To determine the source, we need to look for something not in the system which could have interacted with the system. Consider here the slide: if it were very slick, we'd expect Hugo to be moving quickly when he reaches the bottom; if it were very rough, we'd expect him to be moving slowly. (Think of going down a metal slide in shorts: when your skin sticks to the slide, it makes for a slow (and painful) experience!) So we say that the interaction between Hugo and the slide is the process that did work.
+  \end{explanation}
+\end{example}
+
+As a brief follow-up, we can figure out Hugo's maximum possible speed, assuming an incredibly slippery slide, $W=0$. Then we just use $v_f = \sqrt{v_i^2-2g\Delta h}$, as derived above, to find $v_f = 7.00\,\text{m/s}$. Zippy!
 
 \end{document}

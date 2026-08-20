@@ -4,18 +4,60 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    The rate at which energy is transfered.
 \end{abstract}
 \maketitle
 
-Introduce: rates of change
+\section{Rates of change}
 
-Energy per unit time
+When discussing initial and final values, we have implicitly assumed that some span of time passes between them being measured. This is the time during which physical processes take place to effect whatever change we observe; for work calculations, it's the span of time during which energy is being exchanged between the system and environment (or, when $W=0$, the span of time during which energy within the system is being transformed). But often we want to know how long such processes take! When we have this time information, we can discuss the rate of change of some quantity of a system.
 
-%Example: time it takes to boil water, in microwave; connect to \ref{ex:internal-energy}
+\begin{definition}\index{Rate of change}
+  A rate of change with units $\left[A\right]/\left[B\right]$ for quantities $A$ and $B$ tells you how much quantity $A$ changes in response to a change in quantity $B$. Most commonly, $B$ is time, and so the rate of change is ``units of $A$ per unit of time''.
+\end{definition}
+
+Note that we've already briefly seen one rate of change: speed! There, we had units of meters per second (in base SI), so speed is ``rate of change of distance with respect to time''. We're currently thinking about energy changes, so we introduce:
+\begin{definition}\index{Power}
+  Power is the rate of change of energy per unit time. It has units of watts, W, which are equivalent to joules per second, J/s.
+\end{definition}
+Power gets its own unit---another compound unit!
+
+Check: what would watts be in base SI units (just in terms of kilograms, meters, and seconds)? Work it out!
+
+\section{Average and instantaneous power}
+
+Now let's introduce some formulae for power. Say we already know some $\Delta E$ (this can be any energy quantity of interest; I'm using $E$ as the most generic energy symbol). Then if we also have $\Delta t$, the span of time elapsed between when the intial and final values are measured, we can calculate the \emph{average power:}
+\begin{equation}\label{eqn:P-avg}
+  P_\text{avg} = \frac{\Delta E}{\Delta t}\,.
+\end{equation}
+This is an average because we only have the initial and final information about the energy, and no details about how the flow of energy changed at different points across the timespan. To make an analogy with speed: if I tell you that I traveled, on foot, three miles in one hour, you don't know if I walked at a steady pace of 3\,mph for the whole time, or if I sprinted for the first mile and then walked slowly for the next two miles. (Or any other combination of fast and slow motion!) More generally, the average rate of change for quantity $A$ with respect to quantity $B$ is $\Delta A/\Delta B$.
+
+Averages are very useful in many scenarios: average speed is a good quantity to know when estimating travel times, and average power consumption of a town or other municipality is important information for civic leaders and urban planners. But there are also times when we want to know what the rate of change is \emph{right now!} For this, we need the \emph{instantaneous} rate of change: $\text{d}A/\text{d}B$.
+
+Now, this looks like the average rate of change, just with $\Delta\rightarrow \text{d}$. And in a sense, it is, if you let `d' mean ``an \emph{infinitesimal} change in''. Basically, if we shrink the time interval (or interval in $B$) to be very very small, then the average rate of change better and better approximates the instantaneous rate of change. Formally, we can only turn the $\Delta$ into d in the limit that the interval in the denominator approaches zero. You might object that you can't divide by zero, and that's right, but that's why we \emph{approach} zero instead of actually \emph{reaching} zero. This is the fundamental idea behind the most commonly taught definition of the derivative in calculus! Now, this textbook does not assume any knowledge of calculus, nor will I try to teach it to you, but we can still borrow some of its most important ideas to better understand physics.
+
+Practically, it's okay to think of $dA/dB$ as saying ``how much $A$ is changing at a particular value of $B$''. Keep in mind, then, that the rate $dA/dB$ is itself a function of $B$. So, we write the instantaneous power as
+\begin{equation}\label{eqn:P-inst}
+  P = \frac{\text{d}E}{\text{d}t}\,.
+\end{equation}
+There's no subscript on this $P$, because when people talk about power, they usually mean the instantaneous power. If the instantaneous power is constant over some span of time, then (and only then!) the average and instantaneous power are equal.
+
+Let's see an example!
+\begin{example}
+  I'm making ramen again, but this time, in the microwave rather than on the stovetop. How long does it take to boil my bowl of water? (Refer to Exercise~\ref{ex:internal-energy} for relevant values!)
+  \begin{explanation}
+    Recall we needed $\Delta U_\text{th} = 156.9\,\text{kJ}$ to bring the water to a boil. Checking the inside of my microwave, I see that at maximum power, it operates at $1200\,\text{W}$. If I assume that this power is all absorbed by the water, and that the power is constant, I can assign $P_\text{avg}=1200\,\text{W}$; note that here, $\Delta E\rightarrow \Delta U_\text{th}$, since we're specifically dealing with internal energy. Rearrange the average power equation to solve for the time elapsed, $\Delta t$, and plug in our known values:
+    \begin{equation*}
+      P_\text{avg} = \frac{\Delta U_\text{th}}{\Delta t}\quad\rightarrow\quad \Delta t = \frac{\Delta U_\text{th}}{P_\text{avg}} = \frac{156900\,\text{J}}{1200\,\text{J/s}} = 130.75\,\text{s}\,.
+    \end{equation*}
+    Or, just over two minutes at maximum power. Does that seem reasonable to you? Find a microwave and try it out! You can even use different volumes of water and a microwave with a different power setting; you only need re-do the calculations above. (Just be careful not to burn yourself.)
+  \end{explanation}
+\end{example}
 
 %Exercise: effective power of a gas burner, given time it takes to boil water
+%TBFI
 
-Connection: electrical power
+%\section{Application: electrical power}
+%TBFI
 
 \end{document}
