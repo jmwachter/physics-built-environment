@@ -4,14 +4,50 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    A measurement of typical thermal activity.
 \end{abstract}
 \maketitle
 
+\section{Definitions}
 
-Definition(s).
+You probably have an idea of temperature already as a sense of \emph{hot} or \emph{cold}. ``What's the temperature like today?'' informs how you'll dress; in the kitchen, we might ask ``how hot is it?'' of a pie fresh from the oven, or ``is it frozen yet?'' of an ice tray. Hot things have high temperatures, and cold things have low temperatures. \ldots
 
-Units and conversions.
+Like ``energy'' and ``work'', in physics, ``temperature'' has a more specific meaning.
 
+\begin{definition}\index{Temperature}
+  The temperature of a system is related to the average kinetic energy of the particles which make up that system.
+\end{definition}
+
+The motion of these particles is sometimes called \emph{thermal activity} to highlight its connection to temperature and to thermodynamics. When we here discuss a \emph{system}, we invariably mean a system with many, \emph{many} constituent parts (particles). We'll see just how many, and how their kinetic energy relates to temperature, in the next section. For now, let's turn to discuss how we measure temperature.
+
+\section{Units and conversions}
+
+As mentioned in section~\ref{sec:units}, the SI unit of temperature is the kelvin, K. But unless you've had a science class before, you're unlikely to have used kelvin as a measurement of temperature. Instead, it's much more likely that you used Fahrenheit or Celsius (sometimes called \emph{centigrade}). Let's spend some time discussing each of these temperature scales and when we can use them.
+
+First, let's make two definitions:
+\begin{definition}\index{Absolute temperature scale}
+  An absolute temperature scale is one for which the lowest temperature permitted is \emph{absolute zero}, which corresponds to the absolute minimum internal energy of an object. It is constructed from thermodynamical first principles.
+\end{definition}
+\begin{definition}\index{Empirical temperature scale}
+  An empirical temperature scale is one which is constructed in relation to reference points, typically points at which some known substance changes phase. The numerical values of an empirical temperature scale may be positive or negative (or zero).
+\end{definition}
+The Kelvin scale is an absolute scale, which is why in example~\ref{ex:internal-energy} room temperature was such a large number. Celsius and Fahrenheit were both originally constructed as empirical temperature scales, with Celsius setting zero degrees as the freezing point of water and one hundred degrees as the boiling point of water.\footnote{Curiously, Anders Celsius, the inventor and namesake of the scale, originally defined \emph{zero} as the boiling point of water, and \emph{one hundred} as the freezing point. Thankfully, later scientists reversed this decision.} However, Celsius has since been defined in relation to the Kelvin scale, which itself is based on fundamental physical quantities.
+
+Given a temperature in kelvin, we can convert to a temperature in degrees Celsius with:
+\begin{equation}
+  T(^\circ\text{C}) = T(K) - 273.15\,.
+\end{equation}
+The inverse transformation adds $273.15$ to the value given in $^\circ\text{C}$ to find the value in K. Thus, absolute zero is $-273.15\,^\circ\text{C}$ in the Celsius scale.
+
+This relationship is a simple linear shift. This means that a change of $1\,\text{K}$ is the same as a change of $1\,^\circ\text{C}$. For this reason, when we give any quantities ``per unit temperature'', we can safely exchange K and $^\circ\text{C}$. Since ``per unit temperature'' we know to be like a temperature \emph{rate}, what matters in such cases is the \emph{change} in temperature, rather than any absolute value. This also applies any time we take a difference between two temperatures, such as $\Delta T = T_f - T_i$. But if we have a temperature by itself in an equation, we should be careful to always use kelvin!
+
+It is also useful to know how to relate the Celsius and Fahrenheit scales.
+\begin{subequations}\begin{align}
+  T(^\circ\text{F}) &= \frac 95T(^\circ\text{C}) + 32\,,\\
+  T(^\circ\text{C}) &= \frac 59\left(T(^\circ\text{F}) - 32\right)\,.
+\end{align}\end{subequations}
+You should confirm that these equations are the inverse of one another, i.e., that if you start with any temperature in either scale, convert it to the other, then convert back, you end with the same value as you started.
+
+%EXERCISE: check/confirm the boiling and freezing oints of water in F
 
 \end{document}

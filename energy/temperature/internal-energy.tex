@@ -4,18 +4,19 @@
 
 \begin{document}
 \begin{abstract}
-    Microscopic activity gives rise to macroscopic measurements.
+    Macroscopic quantities related to most likely values of microscopic quantities.
 \end{abstract}
 \maketitle
 
+In section~\ref{sec:energy-types}, we discussed several types of energy, including internal energy. We were given an equation that connected the change in internal energy, $\Delta U_\text{th}$, to the change in temperature, $\Delta T$, of the body.
 
-Thermal energy and its connection to the activity of particles.
+Internal energy and temperature are therefore related to one another. But they can't be the same quantity, since energy and temperature have different units. This is captured by equation~\ref{eqn:Uth-dT}, which lets us translate between changes in temperature and changes in internal energy.
 
-\ldots
+But how does this equation come about? Let's approach this in two ways: at the \emph{macroscopic} level (human scales), and then at the \emph{microscopic} level (particle scales).
 
-Thermal energy and temperature are clearly related to one another. But they can't be the same quantity, since energy and temperature have different units. We need an equation that lets us translate between changes in temperature and changes in thermal energy.
+\section{The macroscopic view}
 
-Let's construct this equation by thinking about heating and cooling a familiar system, and specifically, how the heating and cooling changes as we vary different aspects of the system---different \emph{physical parameters}. For the familiar system, I'm going to pick a pot of water we want to bring to a boil on a stovetop. To bring a pot of water to a boil requires we raise its temperature, and thus increase its thermal energy.
+We'll work at the macroscopic level by thinking about heating and cooling a familiar system. We'll specifically think about how the heating and cooling changes as we vary different aspects of the system---different \emph{physical parameters}. For the familiar system, I'm going to pick a pot of water we want to bring to a boil on a stovetop. To bring a pot of water to a boil requires we raise its temperature, and thus increase its internal energy.
 
 In all cases, we'll set our burner to the same level, so that we're transferring energy into the pot of water at the same rate always. So, the number of joules gained per minute is consistent. That means that if the pot of water takes longer to boil when we change some parameter, it requires \emph{more} energy, comparatively.
 
@@ -29,16 +30,35 @@ Finally, a slightly harder parameter to control: the stuff that we're actually h
 
 All together, in words:
 \begin{quotation}
-  The change in thermal energy of a quantity of substance depends on how much of the substance there is, what kind of substance it is, and how much the temperature is changing.
+  The change in internal energy of a quantity of substance depends on how much of the substance there is, what kind of substance it is, and how much the temperature is changing.
 \end{quotation}
 
-All together, as an equation:
+All together, as the definition given in equation~\ref{eqn:Uth-dT}:
 \begin{equation}
-  \Delta E_\text{th} = mc\Delta T\,.
+  \Delta U_\text{th} = mc\Delta T\,.
 \end{equation}
 
 
+\section{Microscopic view}
 
+For the microscopic view, we need to zoom in to the particle level---at the scale of the individual molecules or atoms which make up matter. For simplicity, we'll assume that the object we're thinking of is a \emph{pure substance}, meaning that it's made up of only a single kind of molecule/compound/atom. Pure water, for example, is only dihydrogen monoxide, $\text{H}_2\text{O}$; pure iron would just be Fe atoms. Our analysis here works for composite substances as well.
 
+At the microscopic level, the particles which make up an object aren't at rest. For gases and fluids, this makes enough sense---those types of substance typically move, flow, and slosh around---but it's even true of objects we perceive as solid. In the case of solids, the particles are vibrating while remaining locked in a lattice structure. One can think of many balls, joined together by springs, in a large cell block and get a decent conceptual picture of what's going on: even as the individual balls jiggle about, the block as a whole stays at rest.
+
+Since these particles are moving, they must have kinetic energy. Since we're dealing with a pure substance here, each particle has the same mass, $m$, and so what's different are their speeds. We can write the total kinetic energy of the particles in an object as
+\begin{equation}
+  K = \frac 12m\sum_{i=1}^N v_i^2\,,
+\end{equation}
+where the $i$ indexes all of the individual particles in the object, from $1$ up to $N$. Thus, $N$ is the number of particles which make up the object. For even a small amount of stuff, $N$ is huge; in just about 18\,g of water, or about 1.22 tablespoons, there are over $6\cdot 10^{23}$ $\text{H}_2\text{O}$ molecules!
+
+In addition to this kinetic energy of the particles from moving back and forth, up and down---what we'll call \emph{translational} kinetic energy---there's also the kinetic energy of the particles if they spin in place---what we'll call \emph{rotational} kinetic energy. We have to add all of those kinetic energies together, too! We'll discuss rotational kinetic energy more in chapter~\ref{sec:rotation}. Lastly, there are \emph{potential energies} due to the particles interacting with one another---and we add them all together as well.
+
+All together, then, the internal energy is
+\begin{equation}
+  U_\text{th} = K_\text{lin} + K_\text{rot} + U_\text{p}\,,
+\end{equation}
+where each of the energies on the right-hand side contains a sum over all of the particles in the object. So, how do we connect this to temperature?
+
+\ldots
 
 \end{document}
