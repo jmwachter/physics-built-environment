@@ -4,14 +4,53 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Internal energy, revisited
 \end{abstract}
 \maketitle
 
+For this section---indeed, for the rest of this chapter---let's restrict ourselves to only think about internal energy. Systems where the only form of energy of concern is internal energy we'll call \emph{thermal systems}. We know that a thermal system's internal energy is connected to its temperature, and so we can think about changes in temperature as a proxy for changes in internal energy.
 
-Definitions.
+But first, let's make a cup of coffee. We start with some room temperature water. While in theory we could soak our coffee grounds in this water and, after a long period of time, we'd have brewed a cup, we don't have time for that. So let's expedite the process by \emph{boiling} the water, then pouring it over the grounds. The water temperature has increased, so, the internal energy has increased as well.
 
-Give the First Law of Thermodynamics here.
+After five or so minutes, our coffee is brewed. It's a bit too hot to drink, though, so let's put it aside for now and start work.
+
+\ldots
+
+Oh no! We got sucked into doing physics and forgot our coffee. Now, it's back to being room temperature. So that means its internal energy has decreased.
+
+Now, nothing about this unfortunate series of events is unusual. What \emph{would} be unusual is if, in order to make a cup of coffee, we left a room temperature pot out on the table and came back some time later to find it boiling, and then had to exert some effort in order to cool it down to a drinkable temperature. That's not our intuition for how temperatures work---it takes some doing to make an object hotter than its surroundings. The reverse is also true---it takes some doing to make an object \emph{colder} than its surroundings, and if you leave a cold object in a warm room, the object warms up.
+
+There are two important points in here:
+\begin{enumerate}
+  \item Energy is transfered from hotter regions to colder regions. (More on this shortly.)
+  \item There are two mechanisms by which a temperature of an object might change: as a result of some \emph{external effort}, and \emph{spontaneously} by contact with its environment.
+\end{enumerate}
+
+This second point inspires us to define two new concepts in energy transfer:
+
+\begin{definition}\index{Thermodynamic work}
+  Thermodynamic work is a transfer of energy between a thermal system and its environment due to mechanical or electrical processes. The direction of transfer can be into or out of the system, depending on the process(es) in question. We use $W$ for thermodynamic work.
+\end{definition}
+
+\begin{definition}\index{Heat}
+  Heat is the spontaneous transfer of energy between a thermal system and its environment due to temperature differences. The direction of transfer from a region with higher temperature to a region with lower temperature. We use $Q$ for heat, and note that it has units of joules, J.
+\end{definition}
+
+These two forms of energy transfer have no overlap; any process exchanging energy between a thermal system and its environment can be categorized as either a thermodynamic work process or a heat transfer process, but not both. Thus, the change in internal energy of a thermal system is given by the sum of the total thermodynamic work and the sum of the total heat.
+
+\begin{definition}\index{First Law of Thermodynamics}
+  The first law of thermodynamics says that
+  \begin{equation}\label{eqn:thermo-1st-law}
+    \Delta U_\text{th} = W + Q\,.
+  \end{equation}
+\end{definition}
+
+The first law of thermodynamics is just energy conservation, applied to a thermal system! From it, we see that $W>0$ means work puts energy into the system and $W<0$ means work takes energy out of the system, just as before. And now, we also see that $Q>0$ indicates heat flows into the system, while $Q<0$ indicates heat flows out of the system.
+
+%%An example
+
+%%Checkpoint: the rubbing-the-hands activity
+Here's a short experiment for you to try. \ldots
 
 
 
