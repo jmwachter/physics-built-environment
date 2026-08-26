@@ -4,18 +4,57 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    How does energy move around inside of a thermal system?
 \end{abstract}
 \maketitle
 
+\section{Conduction within an object}
 
-Argue for the expression; discuss dimensional analysis
+The kitchen is a great place to explore thermal physics. Let's go back there to motivate the phenomenon we discuss in this section, which is \emph{thermal conduction}. Consider an entirely metal pan with a long hangle placed on a burner for an extended period of time (say, while you're making dinner in the pan). By the time the food's ready, you may have to use an oven mitt to grab the long handle of the pan, because it's gotten hot. But it was the body of the pan which was in contact with the burner, and not the handle. So why is the handle hot?
 
-Give equation
+Remember that before, we said heat flows from higher-temperature regions to lower-temperature regions. This is true across system boundaries, such as between an object and its surroundings, but it's also true \emph{within} a system. Although the body of the pan is gaining energy directly through contact with the burner, the more energetic molecules which make up the body of the pan interact with their neighbors, transfering some energy to them; those molecules transfer some of that energy to \emph{their} neighbors; and so on and so forth until some of the energy input by the burner makes it all the way to the handle.
 
-Give table of $k$ values
+\begin{definition}\index{Thermal conduction}
+  Thermal conduction is the process by which the distribution of internal energy within an object changes to become more homogeneous. This is done by kinetic energy transfer of the particles which make up the object.
+\end{definition}
 
-Examples/exercises
+This kind of re-distribution is also called \emph{diffusion}, specifically \emph{thermal diffusion} in this instance. In general, if some quantity is concentrated in one region of an object and no physical effect acts to keep it concentrated, it will diffuse until evenly spread throughout the whole object.
+
+We've outlined the principle for thermal conduction. What about an equation? As with internal energy, let's think about what factors might matter for energy transfer, then use dimensional analysis to construct an expression.
+
+First, note that what we want to find here is a rate of energy transfer: how many joules per second are moved from one point in the object to another point? (E.g., in our kitchen example, how many joules per second of internal energy move from the base of the handle to its end?) Joules per second has units of \emph{power}, and so what we're interested in here isn't a heat, but rather a \emph{heat flow rate}. We'll represent heat flow rates with $\dot Q$, where the dot is a shorthand for ``rate of change in time''. If $\dot Q$ is a constant, then the total energy transfered over some time span $\Delta t$ is just $\dot Q\Delta t = Q$.
+
+%%% I think I want to get to Fourier's law instead, then reorg to get conduction. Basically, introduce heat flux and thermal gradients somehow, then say that k needs to connect them.
+
+Now, what are the physical quantities of interest here? I can think of a few, along with reasoning about why they matter.
+%\begin{enumerate}
+%  \item The difference in temperature between the two points, $\Delta T$. Heat transfer depends on temperature differences. Moreover, a greater temperature difference should lead to a greater rate of heat transfer, so $\dot Q$ should increase when $\Delta T$ increases.
+%  \item The distance between the two points, $\Delta x$. Heat transfer depends on collisions between adjacent particles, and with more distance, more collisions are needed; so, $\dot Q$ should \emph{decrease} when $\Delta x$ increases.
+%  \item The cross-sectional area of the object between the two points, $A$. This is again due to the dependence of heat transfer on inter-particle collisions; with more cross-sectional area, there's more opportunity for collisions at each step along the path between the points, so heat transfer should be easier with larger $A$. Or, $\dot Q$ should increase when $A$ increases.
+%  \item Some inherent property of the material should matter. I'll call this \emph{thermal conductivity}, indicate it by the symbol $k$, and leave it at that for now, except to point out that we expect different materials to be better or worse conductors of heat. You wouldn't want to pull a pan out of a hot oven while wearing metal gloves, would you?
+%\end{enumerate}
+
+To figure out how to \ldots
+
+\ldots
+
+Let's assemble what we have so far into an equation. I said that $\dot Q$ should increase as either $A$ or $\Delta T$ increases, and decrease as $\Delta x$ increases. The simplest kind of relationships for these effects are linear and inverse linear, so let's try that:
+\begin{equation*}
+  \dot Q \propto \frac{A\Delta T}{\Delta x}\,.
+\end{equation*}
+(The $\propto$ means ``is proportional to''; read it like ``depends on''. I'm using it because we know there's at least one other quantity, $k$, which we haven't included yet, so this isn't quite an equation, which gets an $=$.)
+
+The increase/decrease relationships are right. Let's check the units. The left-hand side is joules per second, or watts. The right-hand side is meter-kelvin (the $A$ has units of meters squared, one of which is canceled by the units of meters on the $\Delta x$ in the denominator). Hmmm. That doesn't quite work out. Let's try inserting our thermal conductivity, $k$, in another simple linear relationship:
+\begin{equation}
+  \dot Q = \frac{kA\Delta T}{\Delta x}\,.
+\end{equation}
+This works if and only if the units on $k$ are such that the left- and right-hand sides of the equation agree. That would require $\left[k\right]=\text{W/(m\,K)}$, watts per meter-kelvin. Could this be correct?
+
+To argue that it is, let's consider the following thought experiment. Take a large, homogeneous block of some material and make one side of the block very hot. Thermal conductivity takes the energy and moves it from that hot face throughout the rest of the body; if we let the hot face of the body be very large in comparison to the thickness of the block---a large, thin sheet of material---then the direction of the heat flow is more or less directly from the hot face to the opposite ``cold'' face. This lets us define a \emph{heat flux}, which is the heat flow rate per unit area, with units of watts per square meter, $\text{W/m}^2$. We can also define a \emph{temperature gradient}, which is the difference in temperatures between the hot face and the cold face divided by the distance between them; it has units of kelvin per meter, K/m. 
+
+%Give table of $k$ values
+
+%Examples/exercises
 
 
 
