@@ -8,14 +8,47 @@
 \end{abstract}
 \maketitle
 
+The expression for thermal contact conductivity we found in Sec.~\ref{sec:contact-conduction} works regardless of what types of materials we're considering. In particular, one material could be a solid and the other a fluid. Things get especially interesting if we now allow that fluid to be flowing, such as when we run water over a warm pan to cool it down. In that case, something slightly different happens.
 
-%Argue for the expression; discuss dimensional analysis
+As with two solids in contact, at each moment in time, some energy is transfered from the hotter medium to the cooler medium---for concreteness, let's say from a warm pan to cool water from a faucet. The cooler medium heats up a bit as a result, and the hotter medium cools a bit. But then, that energy is transported away by the motion of the fluid; the precise term is \emph{advection}, or the transport of some physical quantity by bulk motion. Then the fluid is replaced as a result of the continuous flow, and the process repeats.
 
-%Give equation
+Thus, we might guess that convection is a more effective method of cooling than conduction, and indeed that faster flowing liquids are more effective conductive coolers than slower flowing liquids. This is, very broadly, true; consider how a fan cools you more effectively than still air, and how a fan on a higher setting cools more effectively compared to lower settings.\footnote{In physics terminology, \emph{fluids} capture both liquids as well as many gases, air among them. The important common property is the ability to flow and the tendency to take on the shape of a container. We'll see more about fluids in Part~\ref{prt:fluids}.} Fluid dynamics is a complicated topic, though, so be aware of exceptions to this general trend.
 
-%Give table of $h$ values and discuss limits of this form
+Having explained the mechanism for thermal convection, let's define it.
 
-%Examples/exercises
+%First, we should address a hidden assumption of our conductivity model. It assumes that we are in an \emph{equilibrium state}. Generally, equilibrium states are states where physical parameters aren't changing, even though there might still be motion (at least of a sort, like heat flow). In the conductivity model, the equilibrium assumption means that the $\Delta T$s involved aren't changing. But this only happens after the objects have been in contact for some time!\footnote{If we aren't in the equilibrium state, we can still use the conductivity model, but we need to continuously update it as the temperature differences change. This change is due to the transfer of energy from one object to another. Practically, this makes $\dot Q$ a function of time, and to get the total energy transfered over some time period, we need tools from calculus.}
+
+%What happens each instant that our two objects are in thermal contact? Some energy is transfered from the hotter object to the cooler object. As a result, the hotter object gets a bit cooler and the cooler object gets a bit hotter, in particular right near the interface. As a result, and referring to Eq.~(\ref{eqn:heat-xfer-coeff}), we can see that the heat flow across the boundary decreases: $q = h_c\Delta T_c$, and $\Delta T_c$ has gone down.
+
+%But what if, instead, the boundary layer of one object---the bit pressed against the other object---was constantly replenished? Then $\Delta T_c$ wouldn't decrease as quickly, since only one side of the interface is changing temperature. For a fluid, this is achieved by \emph{advection}, which means the physical transport of material, or just the scientific term for ``flowing''.
+
+\begin{definition}\index{Thermal convection}
+  Thermal convection is the result of thermal conduction between a solid and a fluid, plus the advection of that fluid. This is sometimes referred to as \emph{forced convection}, with the idea that some external source is forcing the fluid to flow over the surface of the object.
+\end{definition}
+
+The equation for forced convection looks quite familiar:
+\begin{equation}\label{eqn:thermal-convection}
+  \dot Q = hA|T-T_f|\,,
+\end{equation}
+where $T$ is the temperature of the object, $T_f$ is the temperature of the fluid, $A$ is the surface area in contact with the fluid, and $h$ is another form of the heat transfer coefficient, here called the \emph{thermal convectance coefficient}. Note that we take the absolute value of the temperature difference here, rather than write $\Delta T$; this is to avoid ambiguities about sign conventions. So this equation properly gives the magnitude of the heat flow, and it's up to you to infer, from the relative values of $T$ and $T_f$, which way the heat flow proceeds.
+
+As with other thermal properties of materials, there are theoretical models which can predict values for $h$, but in practice, we rely on experimentally-determined values tabulated and maintained by trusted scientific organizations. Some representative values are given in Table~\ref{tbl:thermal-convectances}.
+
+\begin{tabular}
+  \begin{table}{|c||c|c|c|c|c|}
+    \hline
+    \textbf{Fluid} & a & b & c & d & e \\\hline
+    \textbf{$h$, in W/(m$^2$\,K)} & 1 & 2 & 3 & 4 & 5\\\hline
+  \end{table}
+  \caption{Thermal convectance coefficients for common fluids. Source: \ldots}\label{tbl:thermal-convectances}
+\end{tabular}
+
+\begin{example}
+  
+  %EXAMPLE GOES HERE
+\end{example}
+
+%Exercise!
 
 
 

@@ -59,6 +59,30 @@ All together, then, the internal energy is
 \end{equation}
 where each of the energies on the right-hand side contains a sum over all of the particles in the object. So, how do we connect this to temperature?
 
-\ldots
+\begin{definition}\index{Equipartition theorem}
+  The equipartition theorem says that the total internal energy of a body in thermal equilibrium is, on average, equally divided amongst the different forms of energy available to its constituent particles.
+  
+  For a single particle, each particular form of energy contributes to the total as the body's temperature $T$, times the Boltzmann constant $k_B$, times some numerical prefactor.
+\end{definition}
+
+The Boltzmann constant shows up frequently in thermal physics. It has a value of $k_B = 1.380\cdot 10^{-23}\,\text{J/K}$, quite a small number indeed, but since this is the energy per kelvin per particle per form of energy, it should be!
+
+As a specific example of the equipartition theorem, the translational kinetic energy for a particle---its freedom to move in each of the three spatial dimensions---contributes $\frac32k_BT$ to the total energy. As another, if we have a diatomic molecule like oxygen (O$_2$), its single bond can vibrate like a spring, contributing $\frac12k_BT$ to the total. We'll see more on the equipartition theorem and energy contributions of particles in Chapter~\ref{sec:thermal-expansion}.
+
+\begin{example}
+  What is the average energy per particle in a balloon full of helium gas at room temperature, $T=25\,^\circ\text{C}$?
+  
+  Note that helium gas is monatomic, and so the only form of energy available to the particles is translational kinetic energy.
+  \begin{explanation}
+    From above, we know that the average translational kinetic energy for a particle is $\frac32k_BT$. But be careful! We need to work in kelvin, not degrees Celsius. Applying the inverse of the kelvin-to-Celsius conversion, Eq.~(\ref{eqn:T-K-to-C}), we get
+    \begin{equation*}
+      T(\text{K}) = T(^\circ\text{C}) + 273.15\,.
+    \end{equation*}
+    Thus, $T=298.15\,\text{K}$, and the contribution to the total energy by a single helium atom is
+    \begin{equation*}
+      U = \frac32k_BT = \frac32(1.380\cdot 10^{-23}\,\text{J/K})(298.15\,\text{K}) = 6.17\cdot 10^{-21}\,\text{J}\,.
+    \end{equation*}
+  \end{explanation}
+\end{example}
 
 \end{document}

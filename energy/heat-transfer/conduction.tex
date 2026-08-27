@@ -24,38 +24,159 @@ We've outlined the principle for thermal conduction. What about an equation? As 
 
 First, note that what we want to find here is a rate of energy transfer: how many joules per second are moved from one point in the object to another point? (E.g., in our kitchen example, how many joules per second of internal energy move from the base of the handle to its end?) Joules per second has units of \emph{power}, and so what we're interested in here isn't a heat, but rather a \emph{heat flow rate}. We'll represent heat flow rates with $\dot Q$, where the dot is a shorthand for ``rate of change in time''. If $\dot Q$ is a constant, then the total energy transfered over some time span $\Delta t$ is just $\dot Q\Delta t = Q$.
 
-%%% I think I want to get to Fourier's law instead, then reorg to get conduction. Basically, introduce heat flux and thermal gradients somehow, then say that k needs to connect them.
+Now, what are the physical quantities of interest here? How might they be combined to tell us about the rate of heat transported by conduction? To put together answers to these questions, let's engage in a thought experiment. This is a common tool in the physicist's toolbox; it builds on the same ideas behind making estimates and building models. The goal of a thought experiment is to take a simple version of the problem you're interested in, analyze its physical properties, make proposals about changes to the system and how those changes would affect its behavior. Finally, you take this simple model and discuss how, and when, you can apply it to more complicated (and realistic) cases.
 
-Now, what are the physical quantities of interest here? I can think of a few, along with reasoning about why they matter.
-%\begin{enumerate}
-%  \item The difference in temperature between the two points, $\Delta T$. Heat transfer depends on temperature differences. Moreover, a greater temperature difference should lead to a greater rate of heat transfer, so $\dot Q$ should increase when $\Delta T$ increases.
-%  \item The distance between the two points, $\Delta x$. Heat transfer depends on collisions between adjacent particles, and with more distance, more collisions are needed; so, $\dot Q$ should \emph{decrease} when $\Delta x$ increases.
-%  \item The cross-sectional area of the object between the two points, $A$. This is again due to the dependence of heat transfer on inter-particle collisions; with more cross-sectional area, there's more opportunity for collisions at each step along the path between the points, so heat transfer should be easier with larger $A$. Or, $\dot Q$ should increase when $A$ increases.
-%  \item Some inherent property of the material should matter. I'll call this \emph{thermal conductivity}, indicate it by the symbol $k$, and leave it at that for now, except to point out that we expect different materials to be better or worse conductors of heat. You wouldn't want to pull a pan out of a hot oven while wearing metal gloves, would you?
-%\end{enumerate}
+For conduction, our simple version is a flat, homogeneous slab. \emph{Slab} means that the thickness of this object is much less than its height and width; you can think of a floor tile, a sheet of paper, or a tabletop as good real-world objects well-approximated by the slab model. Designate one face of the slab as the \emph{hot face}, held at some higher temperature, and the opposite face of the slab as the \emph{cold face}, held at some lower temperature. (For example, a metal griddle being heated from below.) Now, what are the physical quantities of interest? I identify the following:
+\begin{enumerate}
+  \item The temperature difference, $\Delta T$, between the hot and cold faces of the slab.
+  \item The thickness, $\Delta x$, of the slab.
+  \item The surface area, $A$, of the faces of the slab.
+  \item The heat flow rate, $\dot Q$, from one face of the slab to the other.
+\end{enumerate}
+Note something interesting about these four properties: $\Delta T$ and $\Delta x$ both have something to do with the face-to-face direction, while $A$ and $\dot Q$ both have something to do with the faces themselves. This suggests a natural pairing that we'll develop below.
 
-To figure out how to \ldots
+Now, the thought experiment part!
 
-\ldots
-
-Let's assemble what we have so far into an equation. I said that $\dot Q$ should increase as either $A$ or $\Delta T$ increases, and decrease as $\Delta x$ increases. The simplest kind of relationships for these effects are linear and inverse linear, so let's try that:
+My first proposal is: how would the transport of heat be affected as the temperature increases or decreases? We said before that heat flow goes from hotter to colder, and it stands to reason that a larger temperature difference leads to more heat flow. (If you turn up the temperature on the griddle, more energy makes it to the food!) But heat transfer also depends on the collisions between adjacent particles, so if there are more particle collisions necessary---more distance to transport energy---the transfer takes longer. So a greater thickness leads to \emph{less} heat flow. (A thicker griddle, or a thicker pan, takes longer to warm up.) These are our ``face to face'' quantities; let's combine them to define a \emph{temperature gradient:}
 \begin{equation*}
-  \dot Q \propto \frac{A\Delta T}{\Delta x}\,.
+  \nabla T = \frac{\Delta T}{\Delta x}\,.
 \end{equation*}
-(The $\propto$ means ``is proportional to''; read it like ``depends on''. I'm using it because we know there's at least one other quantity, $k$, which we haven't included yet, so this isn't quite an equation, which gets an $=$.)
+This is a measure of how rapidly the temperature changes per unit distance; it's a rate of change, as we've discussed before, but a rate of change in \emph{space} rather than time. The $\nabla$ symbol is a mathematical shorthand for ``gradient'', or ``change per distance''. You can think of $\nabla T$ as being analogous to the steepness of a hill, and heat flow like balls rolling down that hill: large $\nabla T$ means a steep hill, and balls roll quickly down; small $\nabla T$ means a shallow hill, and balls roll more slowly down. It's not the value of $\Delta T$ or $\Delta x$ alone that determines this steepness, and thus this rate of change, but their ratio.
 
-The increase/decrease relationships are right. Let's check the units. The left-hand side is joules per second, or watts. The right-hand side is meter-kelvin (the $A$ has units of meters squared, one of which is canceled by the units of meters on the $\Delta x$ in the denominator). Hmmm. That doesn't quite work out. Let's try inserting our thermal conductivity, $k$, in another simple linear relationship:
-\begin{equation}
+Next proposal: let's take several identical slabs and assemble them side-by-side, just like laying tiles down on the floor. How does the total heat flow rate, $\dot Q$, change as we do this? Well, with more slabs, all with the same $A$, $\Delta T$, and $\Delta x$, we'd expect more heat flow, linearly in the number of slabs we put down (twice as many slabs, twice as much energy transfered per second). So for any individual slab, the important part isn't its total heat flow, but its heat flow \emph{per unit area:} $q = \dot Q/A$. Then with many identical slabs, we can add up this heat flow per unit area (a.k.a. ``heat flux''), multiply by the total area, and find $\dot Q$. But that means we can also do the reverse: focus in on any small patch on our slab, and $q$ there should be the same there as it is across the whole surface.
+
+This means that any tiny ``stream'' of heat from one face to another, which we know is driven by $\nabla T$, is what provides $q$. As the thermal gradient increases or decreases, the ``strength'' of this stream, and thus $q$, increases or decreases in kind. So it must be that
+\begin{equation*}
+  q\propto \nabla T\,.
+\end{equation*}
+The $\propto$ means ``is proportional to''; read it like ``depends on''. I'm using it because the units of $q$ and $\nabla T$ are different, so this isn't quite an equation, which gets an $=$. Speaking of units, you should check them! Can you show that $[q]=\text{W/m}^2$ and $[\nabla T]=\text{K/m}$?
+
+The last piece of the puzzle is what connects $q$ and $\nabla T$, i.e., what makes the $\propto$ above into a $=$? The answer lies in the one thing we haven't considered yet: what is our slab made out of? We know that different kinds of material conduct heat differently---you wouldn't want to grab a tray out of a hot oven with mitts made of metal, would you?---and so our thermal conduction equation should account for that somehow.
+
+\begin{definition}\index{Thermal conductivity}
+  The thermal conductivity of a material is a measure of how readily it transports energy due to thermal conduction. The typical symbol is $k$, which has units of watts per meter-kelvin, W/(m\,K).
+\end{definition}
+
+Multiplying our temperature gradient by the thermal conductivity means that for the same gradient and surface area, a larger $k$ leads to more heat transfer, in line with the definition of thermal conductivity. Thus,
+\begin{equation}\label{eqn:fourier}
+  q = -k\nabla T\,.
+\end{equation}
+The $-$ enters under the convention that $\Delta T$ is defined as ``the temperature of the point the heat travels \emph{to}, minus the temperature of the point the heat travels \emph{from}''. Or, the temperature change in the direction of travel. Equation~(\ref{eqn:fourier}) is known as Fourier's law.
+
+Very strictly, Fourier's law only applies in the limit as $\Delta x$ becomes very very tiny, just like with the instantaneous power equation from Sec.~\ref{sec:power}. But if we're dealing with an object with fairly regular geometry, like a cylinder or a slab, we can use Fourier's law, to good approximation, as
+\begin{equation*}
+  \frac{\dot Q}{A} = \frac{k\Delta T}{\Delta x}\,,
+\end{equation*}
+where we now assume $\Delta T$ is ``hot minus cold'', and rearrange to find
+\begin{equation}\label{eqn:thermal-conduction}
   \dot Q = \frac{kA\Delta T}{\Delta x}\,.
 \end{equation}
-This works if and only if the units on $k$ are such that the left- and right-hand sides of the equation agree. That would require $\left[k\right]=\text{W/(m\,K)}$, watts per meter-kelvin. Could this be correct?
+This is sometimes called \emph{the} thermal conduction equation, but it won't always work, such as with heterogeneous materials or complicated shapes. Still, it's a good model in many situations!
 
-To argue that it is, let's consider the following thought experiment. Take a large, homogeneous block of some material and make one side of the block very hot. Thermal conductivity takes the energy and moves it from that hot face throughout the rest of the body; if we let the hot face of the body be very large in comparison to the thickness of the block---a large, thin sheet of material---then the direction of the heat flow is more or less directly from the hot face to the opposite ``cold'' face. This lets us define a \emph{heat flux}, which is the heat flow rate per unit area, with units of watts per square meter, $\text{W/m}^2$. We can also define a \emph{temperature gradient}, which is the difference in temperatures between the hot face and the cold face divided by the distance between them; it has units of kelvin per meter, K/m. 
+For any given material, $k$ must be determined experimentally (although theoretical methods to estimate $k$ do exist). Some thermal conductivities for common materials are given in Table~\ref{tbl:thermal-conductivities}. These values are taken from \ldots.
 
-%Give table of $k$ values
+\begin{tabular}
+  \begin{table}{|c||c|c|c|c|c|}
+    \hline
+    \textbf{Material} & a & b & c & d & e \\\hline
+    \textbf{$k$, in W/(m\,K)} & 1 & 2 & 3 & 4 & 5\\\hline
+  \end{table}
+  \caption{Thermal conductivity values for common materials. Source: \ldots}\label{tbl:thermal-conductivities}
+\end{tabular}
 
-%Examples/exercises
+Let's see thermal conduction in practice.
+\begin{example}
+  A hot pad in a kitchen is designed to keep food warm while it's waiting to be served. Circular ceramic plates which are $0.7\,\text{cm}$ thick and have a radius of $10\,\text{cm}$ are placed on the hot pad, and the food is placed on the plates. The hot pad is held at $50\,^\circ\text{C}$, and the top surface of the plates stays at $40\,^\circ\text{C}$. What is the heat flow through the plates to the food?
+  
+  You can use $k=1.67\,\text{W/(m\,K)}$ as the thermal conductivity for ceramic.
+  \begin{explanation}
+    This is a thermal conduction problem, so we should use Eq.~(\ref{eqn:thermal-conduction). Let's determine the values of all our variables.
+    
+    We're given the thickness, $\Delta x=0.0007\,\text{m}$, as well as the temperature difference, $\Delta T = 10\,^\circ\text{C}$, which is the same as a difference of $10\,\text{K}$. From the radius,$r=0.01\,\text{m}$, we can figure out the area via $A=\pi r^2$. We also have the thermal conductivity. So,
+    \begin{equation*}
+      \dot Q = \frac{kA\Delta T}{\Delta x} = \frac{(1.67\,\text{W/(m\,K))(\pi(0.01\,\text{m})^2)(10\,\text{K})}{0.0007\,\text{m}} = 7.49\,\text{W}\,.
+    \end{equation*}
+    This is a pretty low rate of heat transfer, comparable to the energy emitted by a dim light bulb. But that's probably okay---we want to keep the food warm, not cook it further!
+  \end{explanation}
+\end{example}
 
 
+%%exercise!
+
+\section{Conduction between objects}\label{sec:contact-conduction}
+
+In addition to thermal conduction within an object, there's thermal conduction between objects, as what happens when a hot and cold object are pressed together. Because this transfer relies on physical contact, it's known as \emph{thermal contact conduction}.
+
+Before proceeding, let's make another definition:
+\begin{definition}\index{Heat transfer coefficient}
+  The heat transfer coefficient is a property of an object or interface which connects a temperature difference to the heat flux. Its most common symbol is $h$, and it has units of watts per meter-squared per kelvin, W/(m$^2$\,K). It is defined by
+  \begin{equation}\label{eqn:heat-xfer-coeff}
+    h = \frac{q}{\Delta T}\,.
+  \end{equation}
+\end{definition}
+
+In this view, we can see that Eq.~(\ref{eqn:thermal-conduction}) could be rewritten as
+\begin{equation*}
+  \dot Q = hA\Delta T\,,
+\end{equation*}
+with $h=k/\Delta x$ called the \emph{thermal conductance} coefficient, or, the heat transfer coefficient in the specific case where the transfer is achieved by conduction.
+
+Now, let's consider a simple model of two objects in contact with one another and explore thermal contact conduction.
+
+Take our two objects to be rectangular prisms of two distinct materials. They have thermal conductivities $k_1$ and $k_2$, identical cross-sectional areas $A$, and lengths $x_1$ and $x_2$. Place them into contact by joining at faces of area $A$, leave the opposite faces free, and wrap the bodies in insulating material, so that the only way heat can flow is from one free face to another. This setup is illustrated in Fig.~\ref{fig:thermal-contact-setup}.
+
+\begin{figure}
+  \centering
+  %\includegraphics[scale=1.00]{thermal-contact-setup}
+  \caption{An illustration of the setup we use for exploring thermal contact conduction.}\label{fig:thermal-contact-setup}
+\end{figure}
+
+There are \emph{three} distinct temperature differences here: the difference across Object 1, $\Delta T_1$; the difference across Object 2, $\Delta T_2$; and the change in temperature at the contact point, $\Delta T_c$, with the $c$ subscript indicating ``contact''. This difference arises due to the imperfect joining of the two objects; at the microscopic level, surface roughness, for example, means that there are small pockets of air or other substances that impede heat transfer. Mathematically, we capture this effect with a thermal contact coefficient, $h_c$.
+
+With three temperature differences, we can write three thermal conduction equations:
+\begin{align*}
+  \dot Q_1 &= h_1A\Delta T_1\,,\\
+  \dot Q_c &= h_cA\Delta T_c\,,\\
+  \dot Q_2 &= h_2A\Delta T_2\,,
+\end{align*}
+where we've used $h_1=k_1/x_1$ and $h_2=k_2/x_2$. However, there's a fourth temperature difference, and thus a fourth thermal conduction equation: the temperature difference across the entire body, from one free face to the other free face. Call it $\Delta T$, and write $\dot Q=hA\Delta T$, where $h$ is now the heat transfer coefficient of the entire body. We can also express it as
+\begin{equation*}
+  h_\text{eff} = \frac{k_\text{eff}}{x_1+x_2}\,,
+\end{equation*}
+where $k_\text{eff}$ is the effective thermal conductivity of the entire body and $x_1+x_2$ is its total length. We're interested in finding an expression for this $h_\text{eff}$ in terms of known quantities so that we can predict the heat flow for the entire body, in one side and out the other.
+
+Now, here's an important observation: conservation of energy tells us that all four of these heat flows have to be equal! Why is this the case? Think of each heat flow as like a stream of water, and the total insulated body like a pipe. However much water flows into the pipe has to flow out of the pipe (assuming no leaks), and the same is true for any two points inside of the pipe (otherwise, water would build up or deplete inside of the pipe). So, we can write $\dot Q$ for any and all of our heat flows.
+
+For the next part, we note that the overall change in temperature can be written as a sum of the three distinct temperature differences: $\Delta T = \Delta T_1 + \Delta T_c + \Delta T_2$. We can use our thermal conduction equations to rewrite this as
+\begin{equation*}
+  \frac{\dot Q}{h_\text{eff}A} = \frac{\dot Q}{h_1A} + \frac{\dot Q}{h_cA} + \frac{\dot Q}{h_2A}\,.
+\end{equation*}
+We can divide both sides by $\dot Q$ and multiply both sides by $A$ to cancel those variables out entirely. Then, we're just left with the heat transfer coefficients, and we can solve to find
+\begin{equation}\label{eqn:h-eff}
+  h_\text{eff} = \frac{1}{x_1/k_1 + 1/h_c + x_2/k_2}\,,
+\end{equation}
+where we've expressed $h_1$ and $h_2$ in terms of quantities we know more directly. Note that $h_c$ is something you'll have to look up; there are tabulated values available for common types of thermal contact, such as between different types of metals.
+
+We can investigate the behavior of $h_\text{eff}$ as we change the object properties to see that it makes sense. If either $x_1$ or $x_2$ increases, $h_\text{eff}$ decreases; as there's more distance we need to transport the energy, the rate at which that transport happens decreases. Can you make a similar argument for how $h_\text{eff}$ changes as $k_1$ or $k_2$ increases?
+
+If the contact point is very rough or poorly joined, we expect small $h_c$ reflecting the difficulty in transporting energy across the boundary. Conversely, if the contact point is very smooth or very well sealed, then the $h_c$ term becomes very large as the temperature difference $\Delta T_c$ simultaneously shrinks. In the limit of a perfect join, $h_c\rightarrow\infty$, and so $1/h_c\rightarrow 0$; we can remove it from Eq.~(\ref{eqn:h-eff}) entirely.
+
+\section{Thermal resistance}
+
+Thermal conductance measures something about how readily an object permits heat to flow through it. But we are often interested in objects which \emph{slow} heat flows, such as when insulating buildings or designing winter clothes (or oven mitts).
+
+\begin{definition}\index{Thermal insulance}
+  The thermal insulance coefficient is a property of an object or interface which connects a temperature difference to the heat flux. Its most common symbol is $R$, and it has units of meter-squared kelvins per watt, m$^2$\,K/W. It is defined by
+  \begin{equation}
+    R_\text{val} = \frac{\Delta T}{q}\,,
+  \end{equation}
+  and it is the reciprocal of the heat transfer coefficient (a.k.a. the thermal conductance coefficient): $R_\text{val} = 1/h$. The thermal insulance coefficient is sometimes called the $R$-value.
+\end{definition}
+
+If you know an object's thermal insulance and its surface area, such as for an insulated wall, you can determine its thermal resistance, $R$, via
+\begin{equation}
+  R = \frac{R_\text{val}}{A}\,.
+\end{equation}
+Note that $R$ has units of kelvin per watt, K/W, and is a property of an entire object, whereas $R_\text{val}$ is a property of a material (or composite of materials). So you'd have an $R$ for a coat, but an $R_\text{val}$ for the fabric the coat is made of.
 
 \end{document}
