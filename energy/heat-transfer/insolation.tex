@@ -4,26 +4,125 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Radiation from the sun
 \end{abstract}
 \maketitle
 
+Our final topic in heat transfer is insolation, also called \emph{solar irradiance}: the power per unit area on the surface of the Earth due to the light from the Sun. Insolation is, for the purposes of life on Earth, indispensible; the heat transfer into our atmosphere and planet drives climate cycles, the light itself is used by plants to grow; and we've figured out how to use sunlight for a host of purposes, most recently (and most significantly) power generation via solar cells.
 
-Discuss as a specific example of radiation.
+The derivation in the following section uses the Sun specifically, but works just as well for determining how any hot object transfers heat via radiation across a distance.
 
-Perform $1/r^2$ ``conservation of total power''/energy (surface dilution) to get estimate of Sun w/m-sq at the Earth's surface.
+\section{The power that reaches Earth}
 
-Discuss how latitude matters and make the estimate.
+Stand near a campfire and it feels hot. Stand far away and you don't feel much heat at all. The power that the campfire is putting out---its radiative heat transfer, $\dot Q$---hasn't changed. But your distance has. So the heat transferred from one object to another by radiation depends on the distance between them!\footnote{Why didn't the distance matter when we derived $\dot Q$ for radiation transfer between an object and its surroundings? There, we assume that the ambient temperature, $T_0$, permeates the surroundings---that is, the temperature is the same at any point around the object. So no correction for distance is needed.} The same is true of the Sun. Close by, the radiative heat transfer is huge, and you get planets like Mercury and Venus with high surface temperatures; far away, you get ice giants like Uranus and Neptune. How can we calculate the heat transfer as a function of distance?
 
-Compare the idealized insolation vs latitude with actual cases.
+\begin{definition}
+  An inverse square law is a relationship in physics that says some quantity changes with the inverse square of distance. That is, a quantity $X$ is $\propto 1/r^2$. Examples of the inverse-square law include Newtonian gravitational force and electrostatic force.
+\end{definition}
 
-Give a final equation for the idealized case.
+Radiation follows an inverse square law as well, which says that the total power across a spherical surface does not change as the radius of that sphere expands or contracts. If we were to measure the total radiation per second passing through a sphere surrounding the sun just one meter from its surface, then do the same but for a sphere surrounding the sun a trillion meters from its surface, we'd get the same result.\footnote{For reference, Jupiter is, on average, about $0.8$ trillion meters from the Sun.} But one of those spheres is much, much larger than the other, and so in any one-square-meter patch, we'd measure much less radiation on the large sphere. We say that the radiation is \emph{diluted} due to being spread out over a larger surface area. 
+If a radiative source has a heat flow rate $\dot{Q}_0$, then at a distance $r$, the heat flux is
+\begin{equation}
+  q = \frac{\dot{Q}_0}{4\pi r^2}\,.
+\end{equation}
+More generally, we write power, $P$, in place of $\dot Q$, and is just the power at the source, $P$, divided by the surface area of a sphere of radius $r$, $4\pi r^2$. The dilution is illustrated in Fig.~\ref{fig:inverse-square}.
 
-Examples/exercises
+\begin{figure}
+  \centering
+  %\includegraphics[scale=1.00]{inverse-square}
+  \caption{The inverse-square law tells us how a conserved quantity such as energy (per unit time) is spread out over a larger and larger surface as the distance from the source grows.}\label{fig:inverse-square}
+\end{figure}
+
+Let's use this to figure out how much of the Sun's heat flux reaches the Earth. Important things to know:
 \begin{itemize}
-  \item definitely include the ``heat up a parking lot'' exercise! ``Thermal battery''
+  \item The Sun's surface temperature is about $T_\text{S}=5800\,\text{K}$.
+  \item The Sun's radius is about $R_\text{S} = 6.855\cdot 10^8\,\text{m}$.
+  \item It's about $d_\text{ES}=1.496\cdot 10^{11}\,\text{m}$, or one \emph{astronomical unit} (AU), from the Sun to the Earth.
 \end{itemize}
 
+Our process will go like this:
+\begin{enumerate}
+  \item We first determine the heat flux of the Sun using Eq.~(\ref{eqn:Q-rad}).
+  \item We can then determine the heat flow rate of the Sun using $\dot Q = qA$.
+  \item Finally, we find the heat flux at the Earth's orbital distance using the inverse-square law.
+\end{enumerate}
+
+Importantly, I will avoid plugging in any numbers until the very end. This will (as it often does) make things easier on us in the long run, since the equations will be 1) more broadly applicable and 2) easier to work with.
+
+Follow the process:
+\begin{enumerate}
+    \item $q_{\text{S},0} = \sigma T_\text{S}^4$ (where the $0$ indicates ``at the Sun''),
+    \item $\dot Q_{\text{S},0} = q_{\text{S},0} (4\pi R_\text{S}^2)$,
+    \item
+    \begin{equation*}
+      q_{\text{S},\text{E}} = \frac{\dot{Q}_0}{4\pi d_\text{ES}^2} = \frac{q_{\text{S} (4\pi R_\text{S}^2)}{4\pi d_\text{ES}^2} = \left(\frac{R_\text{S}}{d_\text{ES}}\right)^2q_{\text{S},0}\,.
+    \end{equation*}
+\end{enumerate}
+Note that by not plugging in numbers early, we see that the two factors of $4\pi$ cancel out, leaving us with the square of a ratio of distances times the heat flux at the source. We can immediately see how to generalize this---at a distance $r$ from any spherical body of radius $R$ and source heat flux $q_0$,
+\begin{equation*}
+  q = \left(\frac Rr\right)^2q_0\,.
+\end{equation*}
+So all we would need to repeat this process for the Sun's heat flux at, say, Jupiter's orbit is to look up the Sun--Jupiter distance, then use that instead of $d_\text{ES}$. Similarly, we could do this calculation for a distant star, so long as we have a good estimate of that star's radius, temperature, and how far away it is!
+
+Not to get too distracted---let's actually plug in some numbers now:
+\begin{equation}
+  q_{\text{S},\text{E}} = \left(\frac{R_\text{S}}{d_\text{ES}}\right)^2\sigma T_\text{S}^4 = \left(\frac{6.855\cdot 10^8\,\text{m}}{1.496\cdot 10^{11}\,\text{m}}\right)^2(5.67037\cdot 10^{-8}\,\text{W}\text{m}^{-2}\text{K}^4)(5800\,\text{K})^4 \approx 1350\,\text{W/m}^2\,.
+\end{equation}
+That's a pretty respectable heat flux! A more detailed calculation, which accounts for things like the yearly variation in the Earth--Sun distance due to the Earth's elliptical orbit, along with measurements by satellites in Earth's orbit are used to define the \emph{solar constant}, $S_\odot$ in the International Astronomincal Union. This value is $1361\,\text{W/m}^2$, pretty close to our value calculated above! While we're using the word \emph{constant} here, it's a bit misleading; the solar constant is an average of a value which varies over time. You should think of it as a reference value for performing insolation calculations.
+
+\section{The power that reaches the surface}
+
+Now, how much of our $1350\,\text{W/m}^2$ reaches the surface of the Earth? We've traveled fourteen billion kilometers through space to get to Earth, but we still have to pass through the atmosphere. The atmosphere is incredibly dense compared to interplanetary space, and so the light is attenuated by scattering off of air molecules. (We'll revisit light scattering in Part~\ref{prt:waves}.) The net effect is to reduce the heat flux by about 25\%, and so a good general value for insolation at the Earth's surface is $q_\text{E} = 1000\,\text{W/m}^2$.
+
+But that's one part of the story! For the other, consider: is the heat of the Sun stronger or weaker in the morning versus the afternoon? The Earth--Sun distance doesn't change appreciably over the course of the day, but what does change is the \emph{angle} of the Sun with respect to your location on the Earth's surface. This is also why equatorial latitudes tend to be hotter: the Sun is closer to directly overhead more often during the day and for more of the year, compared to polar latitudes, where there are whole months where you may not see the Sun at all. How do we capture this effect mathematically?
+
+\begin{definition}\index{Elevation}
+  When measuring celestial objects or satellites, the object's \emph{elevation} is the angle of that object above the horizon. It is sometimes called \emph{altitude}.
+\end{definition}
+
+When the Sun is just rising, its elevation is $0^\circ$. At its peak, called \emph{solar noon}, its elevation \emph{is at most} $90^\circ$, but this is only true for locations close enough to the equator. The solar noon elevation varies between $113.44^\circ-\Phi$ at most, usually in the summer, down to $66.56^\circ-\Phi$ at least, usually in the winter, where $\Phi$ is the latitude of the location in question.\footnote{Here, ``summer'' and ``winter'' refer to the local seasons; the month of July, for example, is summer in the northern hemisphere but winter in the southern.} If the elevation is greater than $90^\circ$, this means that the sun passes directly overhead twice over the course of the day; if the elevation is less than $0^\circ$, as happens for any locations north of latitude $66.56$N or south of latitude $66.56$S, then the sun never rises on that day.
+
+We can generally determine the solar elevation for any latitude on Earth at any time of day by a careful application of trigonometry combined with knowledge of the Earth's orbit and rotation. A \emph{sun chart} is a graphic showing such a calculation traced out over an entire year for a particular location.
+
+The effect of lower elevation is to spread the same amount of sunlight over a greater area, thus further diluting the solar heat flux. A simple illustration of this effect is shown in Fig.~\ref{fig:elevation-effect}
+
+\begin{figure}
+  \centering
+  %\includegraphics[scale=1.00]{elevation-effect}
+  \caption{When a beam of sunlight enters at an angle, it spreads over a greater area than if it had entered directly overhead.}\label{fig:elevation-effect}
+\end{figure}
+
+Thus, once we have the solar elevation angle, we can finally get an equation for the insolation on the surface of the Earth:
+\begin{equation}
+  q_\text{sol} = q_\text{E}\sin\alpha_s\,.
+\end{equation}
+
+\begin{example}
+  Boston, Massachusetts sits at a latitude of $42.36^\circ$N. What is the range in insolation at solar noon it experiences over the course of one year?
+  
+  \begin{explanation}
+    Insolation is given by $q_\text{sol} = q_\text{E}\sin\alpha_s$, so we need to figure out the range of values for $\alpha_s$ Boston experiences, at solar noon, over the course of the year.
+    
+    We're given Boston's $\Phi$, and we know from the discussion above how to find the highest and lowest solar elevations at solar noon:
+    \begin{align*}
+      \alpha_\text{max} &= 113.44^\circ-42.36^\circ = 71.08^\circ\,,\\
+      \alpha_\text{min} &= 66.56^\circ-42.36^\circ = 24.20^\circ\,.
+    \end{align*}
+    Then, with $q_\text{E} = 1000\,\text{W/m}^2$ as our standard reference, we find
+    \begin{align*}
+      q_\text{sol,max} &= (1000\,\text{W/m}^2)\sin(71.08^\circ) = 946\,\text{W/m}^2\,,\\
+      q_\text{sol,min} &= (1000\,\text{W/m}^2)\sin(24.20^\circ) = 410\,\text{W/m}^2\,.
+    \end{align*}
+    During the summer in the middle of the day, basically all of the sunlight reaches the surface (ignoring the possibility of clouds, of course). In the winter, though, only about 41\% at most will reach the surface, leaving it rather dim and cold. This is perhaps why New Englanders have a reputation for being surly.
+  \end{explanation}
+\end{example}
+
+%Examples/exercises
+%\begin{itemize}
+%  \item definitely include the ``heat up a parking lot'' exercise! ``Thermal battery''
+%\end{itemize}
+
+%%EXERCISE
 
 
 \end{document}
