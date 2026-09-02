@@ -41,8 +41,8 @@ All three of these are good answers! They're roughly the same distance (remember
 
 A unit system is a collection of standardized reference amounts for use in measurement, plus any relations between them, such that any physical quantity can be expressed in terms of these reference amounts. The unit system we most commonly use in physics is the International System of units, called SI for short.\footnote{For ``syst\'eme international d'unit\`es'', its official French name.} In the SI system, the base units---the building blocks of our unit system---are given in Table~\ref{tbl:SI-base}.
 
-\begin{center}
   \begin{table}[!ht]
+    \centering
     \begin{tabular}{ccc}
     \textbf{Quantity measured} & \textbf{Unit name} & \textbf{Unit symbol}\\\hline
     Length & meter & m\\
@@ -53,9 +53,8 @@ A unit system is a collection of standardized reference amounts for use in measu
     Amount of substance & mole & mol\\
     Luminous intensity & candela & cd\\
     \end{tabular}
-  \end{table}
-  \caption{The base units in the International System (SI).}\label{tbl:SI-base}
-\end{center}
+    \caption{The base units in the International System (SI).}\label{tbl:SI-base}
+  \end{table}  
 
 In this course, we'll focus on the first four quantities as well as the \emph{compound units} derived from them. Compound units are units of measure formed through the multiplication and division of base units. A simple example of a compound unit in SI is the \emph{square meter}, a measure of area, which is just one meter times one meter; it has the symbol m$^2$.
 
@@ -63,25 +62,25 @@ The SI system is sometimes called ``MKS'', after the meter, kilogram, and second
 
 The other commonly used unit system which you are likely to encounter in your careers is the U.S. Customary System, sometimes (incorrectly) called ``imperial units''.\footnote{The U.S. Customary System is derived from British Imperial Units, but is distinct.} We will not much discuss the U.S. Customary System in this course, but it's important to be aware of and be able to convert between the two. Table~\ref{tbl:US-SI} shows some U.S. Customary System units and their approximate SI equivalents. I recommend using a unit-aware scientific computing system for converting between quantities; a few options can be found in the Resources section of this text.
 
-\begin{center}
-  \begin{table}[!ht]
-    \begin{tabular}{cccc}
+\begin{table}[!ht]
+  \centering
+  \begin{tabular}{cccc}
     \textbf{Quantity measured} & \textbf{Unit name} & \textbf{Unit symbol} & \textbf{SI equivalence}\\\hline
     Length & foot & ft & $0.3048$\,m\\
     Mass & pound-mass & lb (or lbm) & $0.45359237$\,kg\\
     Time & second & s & Same unit\\
     Temperature & degrees Fahrenheit & $^\circ$F & Complicated! See \ref{sec:temperature} for details
-  \end{table}
+  \end{tabular}
   \caption{Some units in the U.S. Customary System and their SI equivalence.}\label{tbl:US-SI}
-\end{center}
+\end{table}
 
 That covers the unit part of expressing a physical quantity. What about the numerical part? Well, there are some useful shorthands and notational conveniences we use for big and small numbers which it's important to know. The first of these is the \emph{prefix system}, which extends the SI system of units to deal with a wide range of quantities.
 
 Indeed, we've already seen the prefix system at work in the kilogram. You may be aware that one kilogram is equivalent to one thousand grams. The prefix `kilo' indicates `multiply by one thousand'. I also mentioned the CGS system, with centimeters for distance---there, as you may be aware, we need one hundred centimeters to be equivalent to one meter. The prefix `centi' indicates `divide by one hundred'. Some of the most useful prefixes (for us) are given in Table~\ref{tbl:prefix-system}
 
-\begin{center}
-  \begin{table}[!ht]
-    \begin{tabular}{cccc}
+\begin{table}[!ht]
+  \centering
+  \begin{tabular}{cccc}
     \textbf{Prefix name} & \textbf{Prefix symbol} & \textbf{Instruction} & \textbf{Power-of-ten equivalent} \\\hline
     tera & T & multiply by one trillion & $10^{12}$ \\
     giga & G & multiply by one billion & $10^{9}$ \\
@@ -93,9 +92,9 @@ Indeed, we've already seen the prefix system at work in the kilogram. You may be
     nano & n & divide by one billion & $10^{-9}$ \\
     pico & p & divide by one trillion & $10^{-12}$ \\
     femto & f & divide by one trillion & $10^{-15}$
-  \end{table}
+  \end{tabular}
   \caption{A subset of prefix system for modifying units.}\label{tbl:prefix-system}
-\end{center}
+\end{table}
 
 In the last column, we've given a power-of-ten equivalent for the prefix. Recall that raising a value to a power is a shorthand for ``multiply this value by itself this many times'' (with a negative power changing `this value' to `the \emph{inverse} of this value'). So $10^3$ means ``multiply ten by ten by ten'', or multiply by one thousand, and $10^-2$ means ``multiply one-tenth by one-tenth'', or divide by one hundred. With the exception of `centi', then, the prefixes we've shown in Table~\ref{tbl:prefix-system} go in powers of one thousand. The full prefix system goes all the way up to ``quetta'', Q, $10^{30}$, and all the way down to ``quecto'', q $10^{-30}$.
 
