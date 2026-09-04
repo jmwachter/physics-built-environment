@@ -1,19 +1,67 @@
 \documentclass{ximera}
 
-\title{Power-producing cycles}
+\title{Power-producing cycles}\label{sec:power-producing}
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Converting heat into useful work.
 \end{abstract}
 \maketitle
 
+Let's begin with a definition which will be useful in the coming discussion:
 
-Give the diagram
+\begin{definition}\index{Thermal reservoir}
+  A thermal reservoir is an environment or object whose temperature does not meaningfully change when heat enters or exits the system. A reservoir held at a higher temperature than the system of interest is termed a \emph{hot reservoir}, and one held at a lower temperature, a \emph{cold reservoir}.
+\end{definition}
 
-define efficiency; give actual and theoretical-limit equations
+For example, when we leave a glass of ice in a room and it melts to water, there was heat flow out of the room and into the glass. But the room temperature didn't meaningfully change as a result of this heat flow. In this situation, the room acts as a hot reservoir.
 
-argue for the $Q/T$ quantity as being something which must stay the same or increase, but don't get too much into the details?
+We now remind ourselves of the first law of thermodynamics:
+\begin{equation*}
+  \Delta U_\text{th} = W + Q\,.
+\end{equation*}
+Now, let's think about this being applied to a specific device. (Treat it like a magic black box for now, but we'll get more specific as time goes on.) This device might be able to absorb or reject heat from or into the environment, or it might be able to consume or produce power from or for an external, second device. Different modes of operation suggest different uses for the device. Let's explore some of them more now.
+
+First, think of a device which absorbs heat from a hot reservoir, converts some of that heat into useful work, and the rest of which is rejected into a cold reservoir. A steam turbine is the classic example: the steam is the hot reservoir, the work done in turning a drive-shaft is the useful work, and the room is the cold reservoir (and thus the ``rejected heat'' is what we perceive as the heat put off by the turbine). A simple schematic of such a device's operation is shown in Fig.~\ref{fig:power-producing-schematic}.
+
+\begin{figure}[!ht]
+  \centering
+  %\includegraphics[scale=1.00]{power-producing-schematic}
+  \caption{A heat engine absorbs heat $Q_h$ from a hot reservoir at temperature $T_h$, converts some to useful work $W$, and rejects the rest of the heat $Q_c$ to a cold reservoir at temperature $T_c$.}\label{fig:power-producing-schematic}
+\end{figure}
+
+Let's imagine for a moment that $\Delta U_\text{th}=0$, that is, the heat and work balance each other exactly:\footnote{If you object that an engine or a turbine increases its temperature while in operation, you're right! But in normal operation, there is a point where the temperature stops increasing, and thus $\Delta U_\text{th}=0$. We'll imagine ourselves to be in that case.}
+\begin{equation*}
+  0 = Q_h - Q_c - W\,.
+\end{equation*}
+Now, let's return to the idea of the performance index. What we are getting out of this machine is useful work, $W$. What we are providing to this machine is heat from the hot reservoir, $Q_h$. So our performance index should be $W/Q_h$; define $e=W/Q_h$ to save space. So dividing the conservation of energy equation we just wrote by $Q_h$:
+\begin{equation*}
+  0 = 1 - \frac{Q_c}{Q_h} - \frac{W}{Q_h}\quad\rightarrow\quad e = 1 - \frac{Q_c}{Q_h} = \frac{Q_h-Q_c}{Q_h}\,.
+\end{equation*}
+In the last equality, note that from conservation of energy, $W=Q_h-Q_c$. So our equation is consistent.
+
+We can now name this kind of device:
+
+\begin{definition}\index{Heat engine}
+  A heat engine is a thermal device which converts heat into useful work. Its performance index, $e=W/Q_h$, is called \emph{efficiency}.
+\end{definition}
+
+Heat engines are an example of a power-producing thermal cycle. We'll discuss what we mean by \emph{cycle}, and give specific examples, in Sec.~\ref{sec:thermal-cycles}. Also note that, we write efficiency as a fraction, it's common to report efficiency as a percentage. E.g., $e=0.40$ as ``an efficiency of 40\%''.
+
+The definition of efficiency given here we might call the actual or practical efficiency. If you can measure the heat flow into the device and the power put out, you can calculate the efficiency. But physicists and engineers are also concerned with theoretical maximum performance of heat engines (and other devices). What might determine this theoretical maximum?
+
+Looking at our simple heat engine schematic, we note that we've used the heat flow and work in the practical definition; the only remaining quantities are the temperatures of the reservoirs. It would be quite a leap to assume we can just construct a function from the temperatures without any further justification!
+
+\section{Entropy: a further justification}
+
+Entropy is the hobgoblin that stalks physics. It is both simpler and more subtle than its typical treatment in the popular press. The definition I'm about to give is fundamentally correct, while eliding many details.
+
+\begin{definition}\index{Entropy}
+  Entropy is a measure of the disorder of a system. Its typical symbol is $S$, and it has units of joules per kelvin, J/K.
+\end{definition}
+
+\ldots
+
 
 
 \end{document}

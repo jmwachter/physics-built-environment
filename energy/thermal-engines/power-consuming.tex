@@ -8,16 +8,69 @@
 \end{abstract}
 \maketitle
 
+Let's go back to our magic black box device from the start of Sec.~\ref{sec:power-producing}. Now, instead of using the device to produce useful work, we're going to provide it with energy and use that energy to move heat against its natural tendence.
 
-Give the diagram, but flipped! Point out what stays the same
+Our setup remains the same as before: the device is placed in between a hot and a cold reservoir, with temperatures $T_h$ and $T_c$, respectively. Now, $W$ is the work we produce \emph{to} the device; $Q_c$ is the heat extracted \emph{from} the cold reservoir; and $Q_h$ is the heat expelled \emph{to} the hot reservoir. A schematic showing this device's operation is shown in Fig.~\ref{fig:power-consuming-schematic}.
 
-Clarify heating mode and cooling mode as distinct types of cycle
+\begin{figure}[!ht]
+  \centering
+  %\includegraphics[scale=1.00]{power-consuming-schematic}
+  \caption{A power-consuming thermal device absorbs heat $Q_h$ from a hot reservoir at temperature $T_h$, converts some to useful work $W$, and rejects the rest of the heat $Q_c$ to a cold reservoir at temperature $T_c$.}\label{fig:power-consuming-schematic}
+\end{figure}
 
-define coefficient of performance; give actual and theoretical-limit equations
+Note that this is exactly Fig.~\ref{fig:power-producing-schematic}, but with all of the arrows reversed! When we write out the first law of thermodynamics, this flip of an arrow on the schematic translates to a change in sign on each variable. So,
+\begin{equation*}
+  0 = -Q_h + Q_c + W\,.
+\end{equation*}
+But wait a second! The left-hand side is equal to zero, so if we change the sign on every variable, that's the same as multiplying the whole thing by $-1$. But $-1$ times $0$ is still $0$. So the relationship between the variables is exactly the same before, too---note, for example, that $W=Q_h-Q_c$, just like for the heat engine.
 
-show that COP (heating) and COP (cooling) differ by an additive factor of one
+But the other thing that has changed is the \emph{purpose} of this device. We don't want $W$, we want either $Q_c$ (if our goal is to cool down the cold reservoir) or $Q_h$ (if our goal is to heat up the hot reservoir). What we have built here is a \emph{power-consuming cycle}, more typically known by one of two names, depending on purpose:
+
+\begin{definition}\index{Refrigerator}
+  A cooling cycle is a thermal device which uses input work to extract heat from a cold reservoir. Its performance index, typically called the \emph{coefficient of performance} or `COP', is $\text{COP}_\text{c}=Q_c/W$.
+\end{definition}
+
+\begin{definition}\index{Heat pump}
+  A heating cycle is a thermal device which uses input work to reject heat to a cold reservoir. Its performance index, typically called the \emph{coefficient of performance} or `COP', is $\text{COP}_\text{h}=Q_h/W$.
+\end{definition}
+
+We will often refer to refrigeration and heat-pump cycles as cooling cycles and heating cycles, respectively. Again, a refrigerator and a heat pump are just two different modes of power-consuming cycle. The important distinction is what our desired outcome of operating the device. Practically speaking, a refrigerator or heat pump is usually purpose-built to do \emph{just} one role. However, a single device is capable of operating in both modes; in this case, it may be advertised as a combination air conditioner/heat pump. (Note that an air conditioner by itself is a refrigerator cycle; I'll just keep on saying ``refrigerator'' for any power-consuming cycle in this mode.) Some HVAC (heating, ventilation, and air conditioning) systems are combination devices of this sort, but some comprise two distinct devices for heating and cooling.
+
+Let's use the relationship $W=Q_h-Q_c$ to rewrite the coefficients of performance for refrigerators and heat pumps:
+\begin{align*}
+  \text{COP}_\text{c} &= \frac{Q_c}{W} = \frac{Q_c}{Q_h-Q_c} = \frac{1}{Q_h/Q_c-1}\,,\\
+  \text{COP}_\text{h} &= \frac{Q_h}{W} = \frac{Q_h}{Q_h-Q_c} = \frac{1}{1-Q_c/Q_h}\,.
+\end{align*}
+As with the different ways of writing a heat engine's efficiency, any of these forms may be used based on convenience, such as what information is provided to you. The middle form, however, is particularly useful in finding a general relationship between cooling and heating coefficients of performance:
+\begin{equation*}
+  \text{COP}_\text{h} - \text{COP}_\text{c} = \frac{Q_h}{Q_h-Q_c} - \frac{Q_c}{Q_h-Q_c} = 1\quad\rightarrow\quad \text{COP}_\text{h} = 1 + \text{COP}_\text{c}\,.
+\end{equation*}
+That is, all else being equal, the heating coefficient of performance is exactly one greater than the cooling coefficient of performance.
+
+This also highlights an important difference between power-consuming and power-producing cycles: the latter's performance index, efficiency, was strictly bounded to be less than one. But power-consuming performance indices can be greater than one! Indeed, they usually are; a window-mounted AC unit will have a COP between 3.5 and 5, depending on the model. Looking again at a rearrangement of the COP equations,
+\begin{equation*}
+  Q_c = \text{COP}_\text{c}W\,,\qquad Q_h = \text{COP}_\text{h}W\,,
+\end{equation*}
+we see that the COP may be interpreted as a number which says ``for every joule of energy provided to this device, it moves this many joules of energy (from a cold reservoir/to a hot reservoir)''.
+
+Now, you may object: doesn't this violate conservation of energy? If our window AC unit has a COP of 4, and we give it 1000\,J, we've removed 4000\,J of energy from the room! Yes---but you've also expelled 5000\,J of energy to the outside! This is why window-mounted AC units (and refrigerators, and everything else on a cooling cycle) have coils on their backsides: to vent that excess heat to the surroundings. There's no energy violation happening here.
 
 provide at least conceptual details of how, e.g., a fridge works (working fluid getting "colder" and "hotter" @ edges to allow for spontaneous flow)
 
+Before we move on, we ought to give the theoretical limits for the coefficients of performance. Using the exact same justification as for the $Q\rightarrow T$ replacements we did for heat engines, we find
+\begin{align*}
+  \text{COP}_\text{c,max} &= \frac{1}{T_h/T_c-1} = \frac{T_c}{T_h-T_c}\,,\\
+  \text{COP}_\text{h,max} &= \frac{1}{1-T_c/T_h} = \frac{T_h}{T_h-T_c}\,.
+\end{align*}
+Here, we see that the COPs increase as the ratio $T_h/T_c$ or $T_c/T_h$ gets closer and closer to $1$. Or, when the hot and cold reservoirs are closer to the same temperature, the power-consuming cycle can operate more effectively. That seems reasonable if we recall the idea of a \emph{thermal gradient}; presumably the physical separation between the reservoirs isn't changing during the device's normal operation, and so a larger difference in temperatures is a larger thermal gradient, which is harder for the device to fight against. If the difference is small, the gradient is shallow, which is easier to overcome.
+
+As a result, your AC likely works best right after you turn it on, when the inside (cold reservoir) and outside (hot reservoir) temperatures are closer together. As the difference gets bigger and bigger, the AC becomes less and less effective, both straining the system and costing you more (as more power is required to maintain the temperature difference as well as increase it).
+
+\begin{example}
+
+  \begin{explanation}
+  
+  \end{explanation}
+\end{example}
 
 \end{document}
