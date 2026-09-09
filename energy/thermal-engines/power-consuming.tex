@@ -4,7 +4,7 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Use input energy to make heat flow the way you want.
 \end{abstract}
 \maketitle
 
@@ -38,18 +38,18 @@ We will often refer to refrigeration and heat-pump cycles as cooling cycles and 
 
 Let's use the relationship $W=Q_h-Q_c$ to rewrite the coefficients of performance for refrigerators and heat pumps:
 \begin{align*}
-  \text{COP}_\text{c} &= \frac{Q_c}{W} = \frac{Q_c}{Q_h-Q_c} = \frac{1}{Q_h/Q_c-1}\,,\\
-  \text{COP}_\text{h} &= \frac{Q_h}{W} = \frac{Q_h}{Q_h-Q_c} = \frac{1}{1-Q_c/Q_h}\,.
+  \text{COP}_c &= \frac{Q_c}{W} = \frac{Q_c}{Q_h-Q_c} = \frac{1}{Q_h/Q_c-1}\,,\\
+  \text{COP}_h &= \frac{Q_h}{W} = \frac{Q_h}{Q_h-Q_c} = \frac{1}{1-Q_c/Q_h}\,.
 \end{align*}
 As with the different ways of writing a heat engine's efficiency, any of these forms may be used based on convenience, such as what information is provided to you. The middle form, however, is particularly useful in finding a general relationship between cooling and heating coefficients of performance:
 \begin{equation*}
-  \text{COP}_\text{h} - \text{COP}_\text{c} = \frac{Q_h}{Q_h-Q_c} - \frac{Q_c}{Q_h-Q_c} = 1\quad\rightarrow\quad \text{COP}_\text{h} = 1 + \text{COP}_\text{c}\,.
+  \text{COP}_h - \text{COP}_c = \frac{Q_h}{Q_h-Q_c} - \frac{Q_c}{Q_h-Q_c} = 1\quad\rightarrow\quad \text{COP}_h = 1 + \text{COP}_c\,.
 \end{equation*}
 That is, all else being equal, the heating coefficient of performance is exactly one greater than the cooling coefficient of performance.
 
 This also highlights an important difference between power-consuming and power-producing cycles: the latter's performance index, efficiency, was strictly bounded to be less than one. But power-consuming performance indices can be greater than one! Indeed, they usually are; a window-mounted AC unit will have a COP between 3.5 and 5, depending on the model. Looking again at a rearrangement of the COP equations,
 \begin{equation*}
-  Q_c = \text{COP}_\text{c}W\,,\qquad Q_h = \text{COP}_\text{h}W\,,
+  Q_c = \text{COP}_cW\,,\qquad Q_h = \text{COP}_hW\,,
 \end{equation*}
 we see that the COP may be interpreted as a number which says ``for every joule of energy provided to this device, it moves this many joules of energy (from a cold reservoir/to a hot reservoir)''.
 
@@ -59,17 +59,31 @@ provide at least conceptual details of how, e.g., a fridge works (working fluid 
 
 Before we move on, we ought to give the theoretical limits for the coefficients of performance. Using the exact same justification as for the $Q\rightarrow T$ replacements we did for heat engines, we find
 \begin{align*}
-  \text{COP}_\text{c,max} &= \frac{1}{T_h/T_c-1} = \frac{T_c}{T_h-T_c}\,,\\
-  \text{COP}_\text{h,max} &= \frac{1}{1-T_c/T_h} = \frac{T_h}{T_h-T_c}\,.
+  \text{COP}_{c,\text{max}} &= \frac{1}{T_h/T_c-1} = \frac{T_c}{T_h-T_c}\,,\\
+  \text{COP}_{h,\text{max}} &= \frac{1}{1-T_c/T_h} = \frac{T_h}{T_h-T_c}\,.
 \end{align*}
 Here, we see that the COPs increase as the ratio $T_h/T_c$ or $T_c/T_h$ gets closer and closer to $1$. Or, when the hot and cold reservoirs are closer to the same temperature, the power-consuming cycle can operate more effectively. That seems reasonable if we recall the idea of a \emph{thermal gradient}; presumably the physical separation between the reservoirs isn't changing during the device's normal operation, and so a larger difference in temperatures is a larger thermal gradient, which is harder for the device to fight against. If the difference is small, the gradient is shallow, which is easier to overcome.
 
 As a result, your AC likely works best right after you turn it on, when the inside (cold reservoir) and outside (hot reservoir) temperatures are closer together. As the difference gets bigger and bigger, the AC becomes less and less effective, both straining the system and costing you more (as more power is required to maintain the temperature difference as well as increase it).
 
 \begin{example}
-
+  A window-mounted AC unit draws a continuous 1200\,W of power when it's plugged in. It maintains an interior temperature of $23\,^\circ\text{C}$ on a late summer day when it's $35\,^\circ\text{C}$ outside. If maintaining this temperature requires the AC to be removing heat from the room at a rate of 5200\,W, what is its actual coefficient of performance? What is its theoretical maximum coefficient of performance?
   \begin{explanation}
+  We can find the actual coefficient of performance knowing the input work, $W$, and the heat removed from the cold reservoir, $Q_c$. At first we might be concerned, because what we're given are \emph{powers}, not \emph{energies}. But that's okay if we are told (as here) or can assume that the powers in question are average or constant powers. Then, $P=1200\,\text{W}$ and $W=P\Delta t$, where $\Delta t$ is any interval of time, and $\dot{Q}_c=5200\,\text{W}$ and $Q_c = \dot{Q}_c\Delta t$, where this is the same interval of time used in defining the work, $W$. Then,
+  \begin{equation*}
+    \text{COP}_\text{c} = \frac{Q_c}{W} = \frac{\dot{Q}_c\Delta t}{P\Delta t} = \frac{\dot{Q}_c}{P} = \frac{5200\,\text{W}}{1200\,\text{W}} = 4.5\,.
+  \end{equation*}
+  That's in line with what we expect for a window-mounted AC unit.
   
+  Next, the theoretical maximum COP. Here, we have the hot reservoir (outside) and cold reservoir (inside) temperatures. We just need to convert them to kelvin from Celsius, which means adding 273.15:
+  \begin{equation*}
+    T_c = 296.15\,\text{K}\,,\qquad T_h = 308.15\,\text{K}\,.
+  \end{equation*}
+  Then,
+  \begin{equation*}
+    \text{COP}_{c,\text{max}} = \frac{1}{T_h/T_c-1} = 24.7\,.
+  \end{equation*}
+  Quite a huge gap between theory and practice! But this is common to see; real machines account for inefficiencies in their physical parts, environmental effects, and limitations of the cycles and materials they actually use.
   \end{explanation}
 \end{example}
 

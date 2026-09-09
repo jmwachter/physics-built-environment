@@ -8,12 +8,52 @@
 \end{abstract}
 \maketitle
 
+\section{Visualizing a thermal cycle}
 
-Show $P$--$T$ diagrams and how to read them.
+Finally, let's dive inside our magic black box device(s) to discuss a little more how they actually work. This will still be an idealized treatment on some level---we won't worry about things like how the friction in an engine's pistons might reduce its efficiency, for example---but it's very close to the real picture, and is the basis for how actual thermal devices are designed and analyzed.
 
-Give examples of specific cycles.
+\begin{definition}\index{Working fluid}
+  A working fluid is the substance in a thermal device whose changes of state are used to achieve the device's function. For a power-producing cycle, the work done by the working fluid is the output energy; for a power-consuming cycle, the working fluid is the vehicle which moves heat between the cold and hot reservoir. Note that the fluid may be a liquid or a gas, depending on the device.
+\end{definition}
 
-Note that ``area inside cycle'' must be energy produced/consumed per cycle
+As the device operates, the working fluid moves between distinct states: a particular volume, pressure, and temperature triplet. For most devices, there are four such states, and four paths (each corresponding to a physical process) which links them in a closed loop. One cycle of the device is the time it takes the fluid to visit all of its distinct states, then return to the starting point: one-two-three-four-one completes a cycle; one-two-three-four-one completes a second cycle; and so on. To visualize these cycles, a common tool is a \emph{pressure--volume} or $PV$ diagram, as shown in Fig.~\ref{fig:pv-diagram}.
 
+\begin{figure}
+  \centering
+  %\includegraphics[scale=1.00]{pv-diagram}
+  \caption{A simple four-stage $PV$ diagram for a power-producing (left) and power-consuming (right) thermal cycle. The light gray curves indicate lines of constant temperature.}\label{fig:pv-diagram}
+\end{figure}
+
+Some important features of these diagrams to note:
+\begin{itemize}
+  \item The states are represented by points on the diagrams---specific values of $P$, $V$, and $T$ for the working fluid.
+  \item The paths between states, representing physical processes, have arrows indicating their direction.
+  \item A power-producing cycle's arrows go around the shape \emph{clockwise}, while a power-consuming cycle's arrows go around the shape \emph{counterclockwise}.
+  \item The lines of constant temperature, called \emph{isotherms}, are found assuming that the working fluid obeys the ideal gas law, and thus $PV\propto T$. Geometrically, they are hyperbolae.
+\end{itemize}
+I've shown a rectangular shape for the overall cycle for the sake of simplicity. Actual thermal cycles have $PV$ diagrams with more complicated, but more physically meaningful, shapes. We'll discuss some of them in the next section.
+
+In addition to providing a useful visualization, a $PV$ diagram also lets us calculate the cycle's performance index! To understand how to do this, let's look back to Fig.~\ref{fig:pv-diagram}'s left panel, the power-producing cycle, and think about what happens along each of the four paths, as we move between states 1, 2, 3, and 4.
+\begin{description}
+  \item[$1\rightarrow 2$:] Isobaric (constant-pressure) expansion. The temperature rises proportionally with volume: $V_1/T_1=V_2/T_2$. The work term is negative (energy leaves the gas as it expands, pushing on its surroundings), and so the heat flow must be positive (into the gas), contributing to $Q_h$.
+  \item[$2\rightarrow 3$:] Isochoric (constant-volume) cooling. The temperature decreases proportionally with pressure: $P_1/T_2=P_2/T_3$. No work is done by expansion, and so $\Delta U_\text{th}=Q$. The heat flow must be negative (out of the gas) and thus into the environment, contributing to $Q_c$.
+  \item[$3\rightarrow 4$:] Isobaric compression. The temperature decreases proportionally with volume: $V_2/T_3=V_1/T_4$. The work term is positive (the opposite of expansion), and so the heat flow must be out of the gas, contributing to $Q_c$.
+  \item[$4\rightarrow 1$:] Isochoric heating. The temperature increases proportionally with pressure: $P_2/T_4=P_1/T_1$. No work is done by expansion, and so $\Delta U_\text{th}=Q$. The heat flow must be into the gas and thus from the environment, contributing to $Q_h$.
+\end{description}
+The total work done is the sum of the work along all four paths; in this case, that's the pressure--volume work done along the top path plus the pressure-volume work done along the bottom path:
+\begin{equation}
+  W = P_1(V_2-V_1) + P_2(V_1-V_2) = (P_1-P_2)(V_2-V_1)\,.
+\end{equation}
+We recognize this as simply the height of the rectangle (pressure difference) times the width of the rectangle (volume difference), or the area of the rectangle. While we've showed this for a very simple case, the result holds for any shape of cycle: the area of the cycle is equal to the work---the energy produced or consumed---in one cycle. We can figure out the $Q_h$ (and $Q_c$) terms using the ideal gas law plus the first law of thermodynamics. Thus all the information we need to find the efficiency, either as $\text{e}=W/Q_h$ or as $\text{e}=1-Q_c/Q_h$, we can get from the $PV$ diagram.
+
+\section{Specific thermal cycles}
+
+\subsection{Carnot cycle (power-producing)}
+
+\subsection{Carnot cycle (power-consuming)}
+
+\subsection{Diesel cycle}
+
+\subsection{Refrigeration cycle}
 
 \end{document}
