@@ -4,20 +4,98 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Changes in thermal activity become changes in space occupied.
 \end{abstract}
 \maketitle
 
+\section{Temperature-dependent length}
 
-Argue for the one-dimensional form. Emphasize it's an approximation. Note that coefficients can change w temp.
+As a substance's temperature changes, many of its other physical properties change as well. The temperature--energy connection we've already covered; here, we'll discuss how size also depends on temperature.
 
-Show how to get the two-dimensional form as well.
+First, think of many molecules all in a line. At some temperature, these molecules have a typical energy, as we know from the equipartition theorem. Such energy is a combination of potential and kinetic energies; as a simple model, we'll imagine all of the molecules are oscillating back and forth in place, like a bunch of masses on springs. The spacing between the molecules must be such that as they oscillate back and forth, they don't collide with one another.
 
-Give 1D, 2D, 3D forms
+Now, add some energy to this system. That energy is, on average, equally divided amongst all of the molecules, and so their kinetic energies increase. For an oscillating system, with an elastic potential energy (Eq.~(\ref{eqn:Usp})), we can increase the amplitude of the oscillation to increase the energy overall. Now the spacing between the molecules is insufficient: they collide with one another at the extreme ends of their oscillations. To accomodate this, all of the molecules move a little farther away from one another. Thus, the line gets longer.
 
-Give table of expansion coefficient values
+\begin{warning}
+  The picture discussed above is a simple one which well-approximates the physics of many actual substances, but there are many substances where more complicated molecular and interaction effects explain changes in size with temperature. Two examples are water freezing into ice, where the ice lattice occupies \emph{more} space than the same quantity of water, and plastics, where molecular chains called \emph{polymers} curl up when heated, causing the plastic to shrink dramatically as its temperature rises.
+\end{warning}
 
-Exercise: show that the 3D isotropic form gives $\beta=3\alpha$
+How \emph{much} longer the line gets for a particular change in temperature is, generally, a function of the starting and ending temperatures. But if we're concerned with only small changes to the length, we can take what physicists call a \emph{first-order approximation}, meaning we only think about changes in length which are linear in the change of temperature.\footnote{A second-order approximation adds a dependence on $(\Delta T)^2$; a third-order approximation, $(\Delta T)^3$; and so on. The more orders you add, the more precise your result, and the larger range of $\Delta T$ you can approximate.} So, the change in length is
+\begin{equation}\label{eqn:T-expansion-linear}
+  \Delta L = L_0\alpha\Delta T\,.
+\end{equation}
+Here, $L_0$ is the starting length of the line, and $\alpha$ is the linear thermal expansion coefficient. It has units of inverse kelvin (equivalently, inverse degrees Celsius).
+
+As with other thermal coefficients, $\alpha$ is a value experimentally determined for different materials, and you should consult an official reference to find various values. Note as well that $\alpha$ is itself a function of temperature, and published values usually assume a starting temperature of around room temperature; for many materials, $\alpha$ varies slowly enough that the room temperature value works well over the range of temperatures people typically encounter.
+
+Very importantly, $\alpha$ may be positive \emph{or} negative! If $\alpha>0$, then $\Delta L>0$ when $\Delta T>0$ and $\Delta L<0$ when $\Delta T<0$. Or, such a material expands as its temperature rises and contracts as its temperature falls. But if $\alpha<0$, it's reversed; $\Delta L<0$ when $\Delta T>0$ and $\Delta L>0$ when $\Delta T<0$. While $\alpha$ is positive for most materials, there are some noteworthy exceptions, such as ice and plastics (as mentioned above).
+
+One last note on linear expansion: equation~(\ref{eqn:T-expansion-linear}) is commonly also written as
+\begin{equation}
+  L = L_0(1+\alpha\Delta T)\,,
+\end{equation}
+which is a simple rearrangement using $\Delta L=L-L_0$.
+
+\section{Temperature-dependent areas and volumes}
+
+Now, let's think about molecules in a sheet. By the same arguments as for the line of molecules, as the temperature rises, the molecules now occupy more \emph{area}, or more two-dimensional space. What's the formula for the change in area as a function of change in temperature?
+
+We can treat the area as being like the product of two lines, ``base times height'' as for the area of a rectangle. We'll work in the first-order approximation again, and let the two edges of our sheet start with lengths $L_{x0}$ and $L_{y0}$ (thus a starting area of $A_0=L_{x0}L_{y0}$). The final area is then
+\begin{equation*}
+  A = L_xL_y = L_{x0}(1+\alpha_x\Delta T)L_{x0}(1+\alpha_y\Delta T) = L_{x0}L_{y0}(1+\alpha_x\Delta T)(1+\alpha_y\Delta T) = A_0(1+\alpha_x\Delta T)(1+\alpha_y\Delta T)\,.
+\end{equation*}
+We can simplify this a bit further if we expand out the terms in parentheses:
+\begin{equation*}
+  A = A_0(1+\alpha_x\Delta T+\alpha_y\Delta T+\alpha_x\alpha_y(\Delta T)^2)\,.
+\end{equation*}
+Then, since we're only working to first order in $\Delta T$, we can drop the squared term at the end. So,
+\begin{equation*}
+  A = A_0(1+\alpha_x\Delta T+\alpha_y\Delta T)\quad\leftrightarrow\quad \Delta A = A_0(\alpha_x + \alpha_y)\Delta T\,.
+\end{equation*}
+Typically, we lump the sum of coefficients into a single new coefficient, which we'll call $\beta$, and write
+\begin{align}
+  \Delta A &= A_0\beta \Delta T\,,\\
+  A &= A_0(1+\beta\Delta T)
+\end{align}
+for the two forms of the areal thermal expansion equation. Note that $\beta=\alpha_x+\alpha_y$ is a good approximation in many situations, but isn't always exactly true due to things such as intermolecular interactions which may inhibit or encourage expansion in some direction.
+
+By a very similar argument, we can find how the volume changes with temperature:
+\begin{align}
+  \Delta V = V_0\gamma \Delta T\,,\\
+  V &= V_0(1+\gamma\Delta T)\,.
+\end{align}
+Here, $\gamma$ is the volumetric thermal expansion coefficient. To good approximation, $\gamma=\alpha_x+\alpha_y+\alpha_z$, with the same caveats as $\beta$. You'll show this in an exercise below!
+
+A table of coefficients of thermal expansion for various common materials is given in Table~\ref{tbl:thermal-expansion}.
+
+\begin{table}
+  \centering
+  \begin{tabular}{|c||c|c|c|}
+  \hline
+  \textbf{Material} & $\alpha$ \textbf{(K$^{-1}$)} & $\beta$ \textbf{(K$^{-1}$)} & $\gamma$ \textbf{(K$^{-1}$)} \\\hline\hline
+  & & & \\\hline
+  \end{tabular}
+  \caption{Linear, areal, and volumetric coefficients of expansion for various common materials. Source: \ldots}\label{tbl:thermal-expansion}
+\end{table}
+
+\section{Example and exercise}
+
+\begin{example}
+  Concrete has a linear thermal expansion coefficient of $\gamma=\ldots$. Over the course of a hot summer day, a slab of sidewalk concrete undergoes a temperature change of $22\,^\circ\text{C}$. It measures $\ldots\,\text{m}$ long at its coldest temperature. By how much does the slab's length change?
+  \begin{explanation}
+    We're asked about a change in length, and so we should use the linear expansion equation,
+    \begin{equation*}
+      \Delta L = L_0\alpha\Delta T\,.
+    \end{equation*}
+    We're told $L_0=\ldots\,\text{m}$ at the coldest temperature, and $\Delta T = 22\,\text{K}$. With $\alpha$ from Table~\ref{tbl:thermal-expansion},
+    \begin{equation*}
+      \Delta L = (\,\text{m})(\text{K}^{-1})(22\,\text{K}$) = \,\text{m}\,.
+    \end{equation}
+    Or, the slab's length grows by \%.
+  \end{explanation}
+\end{example}
+
+%EXERCISE: show that the 3D isotropic form gives $\beta=3\alpha$
 
 
 \end{document}
