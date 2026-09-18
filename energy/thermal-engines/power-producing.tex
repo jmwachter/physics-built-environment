@@ -34,10 +34,14 @@ Let's imagine for a moment that $\Delta U_\text{th}=0$, that is, the heat and wo
 \begin{equation*}
   0 = Q_h - Q_c - W\,.
 \end{equation*}
-Now, let's return to the idea of the performance index. What we are getting out of this machine is useful work, $W$. What we are providing to this machine is heat from the hot reservoir, $Q_h$. So our performance index should be $W/Q_h$; define $e=W/Q_h$ to save space. So dividing the conservation of energy equation we just wrote by $Q_h$:
+Now, let's return to the idea of the performance index. What we are getting out of this machine is useful work, $W$. What we are providing to this machine is heat from the hot reservoir, $Q_h$. So our performance index should be $W/Q_h$; define $e=W/Q_h$ to save space. So dividing the conservation of energy equation we just wrote by $Q_h$,
 \begin{equation*}
-  0 = 1 - \frac{Q_c}{Q_h} - \frac{W}{Q_h}\quad\rightarrow\quad e = 1 - \frac{Q_c}{Q_h} = \frac{Q_h-Q_c}{Q_h}\,.
+  0 = 1 - \frac{Q_c}{Q_h} - \frac{W}{Q_h}\,,
 \end{equation*}
+and then using the shorthand $W/Q_h\rightarrow e$, we find
+\begin{equation}\label{eqn:efficiency}
+  e = 1 - \frac{Q_c}{Q_h} = \frac{Q_h-Q_c}{Q_h}\,.
+\end{equation}
 In the last equality, note that from conservation of energy, $W=Q_h-Q_c$. So our equation is consistent.
 
 We can now name this kind of device:
@@ -60,8 +64,46 @@ Entropy is the hobgoblin that stalks physics. It is both simpler and more subtle
   Entropy is a measure of the disorder of a system. Its typical symbol is $S$, and it has units of joules per kelvin, J/K.
 \end{definition}
 
-\ldots
+We will conceive of entropy as a physical quantity which is produced during any heat transfer process. Let's first introduce the symbol $\delta$, ``delta'', as a shorthand for ``a very small quantity of''. Then think about a transfer of energy---a very small quantity of heat---into or out of a system at a particular temperature. The corresponding small quantity of entropy created during this process is
+\begin{equation}\label{eqn:entropy}
+  \delta S = \frac{\delta Q}{T}\,.
+\end{equation}
+Then, we invoke another fundamental physical law.
 
+\begin{definition}\index{Second law of thermodynamics}
+  The total entropy must increase or stay constant during an isolated spontaneous process.
+\end{definition}
 
+We see the relevance to the heat engine case we're currently discussing: the flow of heat from the hot reservoir to the cold reservoir is spontaneous, with our device inserted between the reservoirs to take advantage of that flow. Thus, the second law is in effect.
+
+Since the reservoirs are held at constant temperature, we can add up many tiny heat transfers (thus many tiny changes in entropy) and divide by that constant temperature to get a total change in entropy. (Basically, when adding many terms like Eq.~(\ref{eqn:entropy}), we're working in the case of a constant denominator.) So we have $\Delta S_h = -Q_h/T_h$ and $\Delta S_c = Q_c/T_c$ for the entropy created in the hot reservoir and the cold reservoir, respectively---the minus sign enters for $\Delta S_h$ because we assume $Q_h$, $Q_c$ to always be positive, and heat is \emph{leaving} the hot reservoir. The disorder of the hot reservoir decreases, and that of the cold reservoir increases. This is not an issue for the second law, which only restricts the change in \emph{total} entropy. In an equation, the second law says
+\begin{align*}
+  \Delta S &\geq 0\\
+  \Delta S_c + \Delta S_h &\geq 0\\
+  \Delta S_c &\geq -\Delta S_h\\
+  \frac{Q_c}{T_c} &\geq \frac{Q_h}{T_h}\,.
+\end{align*}
+This equation says the same thing on every line: the magnitude of the entropy increase in the cold reservoir must be greater than or equal to the magnitude of the entropy decrease in the hot reservoir. When they are equal, no new entropy is created---$\Delta S=0$---but as we will see later, this limiting case is never practically achieved in real devices.
+
+However, this limiting case is useful for predicting the maximum possible efficiency! (That was our goal all along, was it not?) In particular, consider this rearrangement of the last line of the derivation above:
+\begin{equation*}
+  \frac{Q_c}{Q_h}\geq \frac{T_c}{T_h}\,.
+\end{equation*}
+So, the ratio of heats is greater than or equal to the ratio of temperatures.\footnote{There's no issue in comparing ``quantities of different units'', because in a ratio, the units cancel out. Each side of this inequality is just a number.} In the limiting case, with no new entropy created, these ratios are exactly equal. So our limiting case lets us replace $Q_c/Q_h$ by $T_c/T_h$. A justification for \emph{why} the limiting case is the maximum-efficiency case is to connect the idea of disorder to inefficiency: an increase in disorder means that some ``effort'' (nebulously defined) which could have gone towards running our heat engine was instead diverted and scrambled up the microphysical states of the system. No increase in disorder means no wasted effort means maximum efficiency.
+
+Making the substitution$Q_c/Q_h\rightarrow T_c/T_h$ into the performance index equation, Eq.~(\ref{eqn:efficiency}):
+\begin{equation}\label{eqn:efficiency-max}
+  e_\text{max} = 1-\frac{T_c}{T_h} = \frac{T_h-T_c}{T_h}\,.
+\end{equation}
+The maximum efficiency of a heat engine is thus limited by the ratio of the temperatures of the hot and cold reservoirs. As this ratio becomes smaller (i.e., the hot reservoir is much much hotter than the cold reservoir), the maximum efficiency increases. But, it can only reach one if \emph{either} $T_c=0\,\text{K}$, \emph{or} $T_h\rightarrow\infty\,\text{K}$. The latter case is impossible---we can't achieve infinities in physical quantities---and the former case is preventeed by the \emph{third} law of thermodynamics, which is sometimes glibly put as ``you can't get to absolute zero''. Thus, $e_\text{max}<1$ for all real heat engines.
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
 
 \end{document}

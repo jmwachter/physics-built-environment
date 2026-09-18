@@ -22,14 +22,18 @@ Before we discuss waves, here's a refresher on periodic functions, particularly 
 
 Functions may be periodic in one or more variables, e.g., we could have $f(x,y)$ where the shift invariance applies to $x$ and $y$ separately, with different scales of repetition $L_x$ and $L_y$. That is,
 \begin{align*}
-  \ldots\,,\\
-  \ldots\,.
+  \ldots &= f(x-2L_x,y) = f(x-L_x,y) = f(x,y) = f(x+L_x,y) = f(x+2L_x,y) = \ldots\,,\\
+   \ldots &= f(x,y-2L_y) = f(x,y-L_y) = f(x,y) = f(x,y+L_y) = f(x,x+2L_y) = \ldots\,.
 \end{align*}
 Or, a function may be in many variables but periodic in only some of them.
 
+In addition, the rate of change of a periodic function with respect to the periodic variable is itself periodic. For example, the position of a simple spring--mass system is periodic: the mass oscillates back and forth through the same set of locations over and over again. The rate of change of position with respect to time, the velocity of the mass, is also periodic, going through the same set of speeds and directions of motion over and over again.
+
 \section{Trigonometric functions}
 
-Cosine and sine specifically
+Perhaps the most commonly-encountered periodic functions are the trigonometric functions sine and cosine, $\sin(x)$ and $\cos(x)$. The period for these functions is $2\pi$: $\sin(x-2\pi)=\sin(x)=\sin(x-2\pi)$ for any value of $x$ (and so on for larger shifts in either direction). Cosine and sine are themselves shifted copies of each other, but a quarter-period different: $\cos(x)=\sin(x+\pi/2)$ or equivalently $\sin(x)=\cos(x-\pi/2)$.
+
+Some other useful properties of sine and cosine include: \ldots
 
 Some trig rules which are useful here (shifts, reflections, multiplication...)
 

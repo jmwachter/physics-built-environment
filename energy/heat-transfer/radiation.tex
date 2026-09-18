@@ -23,7 +23,7 @@ We've already discussed how the radiative heat transfer should increase as tempe
 \end{itemize}
 The units on the Stephan--Boltzmann constant tell us how to assemble our final equation! If we're interested in a heat flow rate, with units of watts, then it must be that
 \begin{equation}\label{eqn:Q-rad}
-  \dot Q = \epsilon A\sigma T^4
+  \dot{Q} = \epsilon A\sigma T^4
 \end{equation}
 for radiation (technically we could multiply by $2$ or $1/2$ or any other pure number and not change the units, but this ends up being the right form of this equation).
 
@@ -35,11 +35,11 @@ A complete explanation of how Eq.~\ref{eqn:Q-rad}, as well as the Stefan--Boltzm
 
 We've been discussing radiation \emph{from} an object; hence we called $\epsilon$ an emissivity, implicitly thinking of it quantifying how well the object emits radiation. But we must also quantify how well an object absorbs radiation, which we also know to depend on material and even color---a metal slide gets far hotter than a plastic slide on the same day, and darker-colored cars absorb more heat than lighter-colored cars. Let's investigate the relationship between emissivity and what I'll called ``absorptivity'', indicated by $\epsilon'$. (The prime mark, $'$, lets us know that it's a different quantity.)
 
-Take an object and place it in an otherwise empty room, where the ambient temperature, $T_0$, is different from the object's temperature, $T$. We know that the object emits energy at a rate given by $\dot{Q}_\text{e} = \epsilon A\sigma T^$. Now I argue that the object must also \emph{absorb} energy from the room, because there's also radiation energy coming from the room itself. The surface area of the object is what matters for the absorbed radiation, same as the emitted radiation, because it's the size of the interface between the object and the room. So the absorbed radiation has a magnitude of $\dot{Q}_\text{a} = \epsilon' A\sigma T_0^4$. Finally, the net heat flow for radiation, assuming that $\dot{Q} >0$ means that heat is \emph{leaving} the body, is
+Take an object and place it in an otherwise empty room, where the ambient temperature, $T_0$, is different from the object's temperature, $T$. We know that the object emits energy at a rate given by $\dot{Q}_\text{e} = \epsilon A\sigma T^$. Now I argue that the object must also \emph{absorb} energy from the room, because there's also radiation energy coming from the room itself. The surface area of the object is what matters for the absorbed radiation, same as the emitted radiation, because it's the size of the interface between the object and the room. So the absorbed radiation has a magnitude of $\dot{Q}_\text{a} = \epsilon' A\sigma T_0^4$. Finally, the net heat flow for radiation, assuming that $\dot{Q} > 0$ means that heat is \emph{leaving} the body, is
 \begin{equation*}
   \dot{Q} = \dot{Q}_\text{e} - \dot{Q}_\text{a} = A\sigma\left(\epsilon T^4 - \epsilon' T_0^4\right)\,.
 \end{equation*}
-Now, let's leave this object in the room for a long time. Assuming the object isn't generating energy in some way, we expect it to reach \emph{thermal equilibrium} with the room---that is, the object and the room reach the same temperature. (Remember our forgotten cup of coffee from a few sections back.) Once the objects are in thermal equilibrium, there's no longer any heat transfer happening, because of our principle that heat transfer is a spontaneous process which moves energy from hotter regions to cooler regions. Put another way, once $T=T_f$ and $T_0=T_f$, we would expect $\dot Q=0$. But that means
+Now, let's leave this object in the room for a long time. Assuming the object isn't generating energy in some way, we expect it to reach \emph{thermal equilibrium} with the room---that is, the object and the room reach the same temperature. (Remember our forgotten cup of coffee from a few sections back.) Once the objects are in thermal equilibrium, there's no longer any heat transfer happening, because of our principle that heat transfer is a spontaneous process which moves energy from hotter regions to cooler regions. Put another way, once $T=T_f$ and $T_0=T_f$, we would expect $\dot{Q}=0$. But that means
 \begin{equation*}
   0 = A\sigma\left(\epsilon T_f^4 - \epsilon' T_f^4\right) = A\sigma T_f^4(\epsilon-\epsilon')\,.
 \end{equation*}

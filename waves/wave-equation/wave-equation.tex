@@ -4,20 +4,97 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Speed links the rates of change in space and time.
 \end{abstract}
 \maketitle
 
-The equation
+\section{General description}
 
-One simple solution
+A \emph{wave} is a function which is periodic in both space and time. The temporal scale of repetition is called the \emph{period}, as before, and we use the symbol $T$. The spatial scale of repetition is called the \emph{wavelength}, and we use the symbol $\lambda$, ``lambda'', Greek `ell'.
 
-Speed, period, wavelength
+We can understand the period and wavelength by the following thought exercise. Imagine you're standing at the beach in fairly shallow water, and the waves are rolling in at regular intervals. If you stand in place (fixed location), the period of the waves is the time between when one wave's peak hits your shins and the next wave's peak hits your shins. If you instead take a photo of the waves (fixed time) and measure the distance between peaks, that's the wavelength.\footnote{You can also find the period by measuring the time between troughs in the waves arriving, or the wavelength by meauring the distance between troughs in the waves, or any other pair of reference points. I'm using the peaks as an easily-visualized case.}
 
-Frequency, wavenumber
+The wavelength thus has units of distance and the period has units of time. So their ratio, $\lambda/T$, has units of speed. We interpret this value as the speed of the wave, sometimes called the speed of propagation.
 
-Amplitude
+With this preamble, let's consider a wave propagating in one spatial dimension, $x$, and use $t$ for time. If the wave function is $\phi$ (``phi'', Greek `eff', said like ``fee''), then the wave equation is
+\begin{equation*}
+  v^2\frac{\partial^2\phi}{\partial t^2} = \frac{\partial^2\phi}{\partial x^2}\,.
+\end{equation*}
+Here, the $\partial$ indicates a rate of change, like the $\Delta$ and $d$ we used before, but restricted to only consider changes in the variable in the denominator. I.e., all other variables are held constant. The $2$ in the exponent indicates the rate of change process is applied twice, to get a second rate of change. So, the wave equation tells us that the second rate of change with respect to time, times the speed of the wave squared, gives us the second rate of change with respect to space. Thus the periodicities in time and space are linked by the speed.
 
-Transverse v longitudinal (compression)
+Two other commonly-used wave properties are the frequency and the wavenumber. These are just alternative ways of expressing the period and wavelength. Letting $f$ be frequency and $\nu$ (``nu'', Green `en') be wavenumber,
+\begin{equation*}
+  f = \frac{1}{T}\,,\qquad \nu = \frac{1}{\lambda}\,.
+\end{equation*}
+So, frequency and wavenumber are just the inverses of period and wavelength. These quantities are useful when we want to write dimensionless ratios, such as $ft$ or $\lambda x$ rather than $t/T$ or $x/\lambda$. We'll see examples of this applied in Sec.~\ref{sec:sinusoidal-waves} below.
+
+The final wave property to note is \emph{amplitude}. Loosely, amplitude is the size of the wave. For a water wave, it's the height; for a sound wave, it's connected to the loudness, but isn't directly loudness. Amplitude is most often written as $A$.
+
+An illustration of a wave, with all the above-discussed quantities labeled, is shown in Fig.~\ref{fig:wave-illustration}.
+\begin{figure}
+  \centering
+  %\includegraphics[scale=1.00]{wave-illustration}
+  \caption{Example waves with period, wavelength, and amplitude labeled. We show both the full time--space motion of the wave, as well as fixed-time and fixed-position ``slices'' of the wave.}\label{fig:wave-illustration}
+\end{figure}
+
+\section{Wave taxonomy}
+
+In addition to the physical quantities describing waves and the equation of wave motion, we're also concerned with the physical mechanisms behind wave propagation. Broadly, there are two categories of wave.
+
+\begin{definition}\index{Transverse wave}
+  A transverse wave is one where the direction of oscillation of the wave amplitude is perpendicular to the direction of propagation.
+\end{definition}
+
+\begin{definition}\index{Longitudinal wave}
+  A longitudinal wave is one where the direction of oscillation of the wave amplitude is parallel to the direction of propagation. Sometimes called \emph{compression} waves.
+\end{definition}
+
+The water waves we discussed above are a classic example of a transverse wave. The oscillating amplitude---the displacement of water---is vertical, but the motion of the waves is horizontal, towards the beach. As we'll discuss in Sec.~\ref{\ldots}, light is another example of a transverse wave.
+
+Similarly, we'll later discuss how sound waves are longitudinal waves, in Sec.~\ref{\ldots}. A very interesting example of longitudinal wave propagation in a more visually-accessible format are traffic jams, or stop-and-go traffic more generally. Here, the ``wave'' is akin to the separation between subsequent cars (so it's in the same direction as the motion of the cars, thus longitudinal). The slight delay between one car starting to move and then next car behind it starting to move leads to a wave-like behavior propagating backwards along the line of cars.
+
+\section{Sinusoidal waves}\label{sec:sinusoidal-waves}
+
+There are many possible wave functions which satisfy the wave equation. The one we'll focus on for much of this course is the \emph{sinusoidal} wave function, i.e., one which uses sine (or cosine) as the periodic function.
+
+We'll again consider a wave which propagates in only one direction, which we assume (wihtout loss of generality) to be the $x$ direction. Even with this choice, there are two possibilities: propagation in the $+x$ direction, and propagation in the $-x$ direction. We'll think about $+x$ motion first and then show that the opposite direction case is easily recovered.
+
+If we're using a sine function as our periodic function, the wave function looks something like this:
+\begin{equation*}
+  A(t,x) = A_0\sin(g(t,x))\,.
+\end{equation*}
+Here, $A(t,x)$ gives the amplitude of the wave as a function of space and time, and $A_0$ is the maximum amplitude. The function $g(t,x)$ is the argument to the sine, and our task now is to figure out what $g(t,x)$ ought to be.
+
+Consider a wave where we've found where a peak is located at a specific moment in time. That is, we have a time--space pair, $(t_1,x_1)$, which identifies the peak. Now let that peak move for a span of time $\Delta t$. Since it has speed $v$, in this time, it moves a distance $\Delta x=v\Delta t$\footnote{This is just a rearrangement of ``speed is a change in distance over a change in time'', $v = \Delta x/\Delta t$.} Thus, the new time--spair pair for the peak is $(t_2,x_2)=(t_1+\Delta t,x_1+v\Delta t)$.
+
+Now, here's the important point linking the two pairs: for both of them to identify the peak, we need $g(t_1,x_1)=g(t_2,x_2)$. Or, the argument to the sine wave needs to be the same to track the same peak. Since what happened physically is that the wave advanced by some distance during a time span, as a very simple guess, let the $g$-function be the difference of the (scaled) time and position: $g(t,x) = vt-x$ (note that $vt$ has units of distance, just like $x$, and quantities need to have the same units to add or subtract them). This means
+\begin{equation*}
+  vt_1-x_1 = vt_2-x_2\quad\rightarrow\quad x_2-x_1 = v(t_2-t_1)\quad\rightarrow\quad v\Delta t=v\Delta t\,.
+\end{equation*}
+Good! This is exactly what we wanted. It does have one final wrinkle to iron out: the argument to a sine (or cosine) needs to be dimensionless. Right now, our function has dimension of distance. So we need to divide it by a distance to make it dimensionless. The natural choice for a physical quantity with units of distance for a wave is the wavelength, $\lambda$. Recalling as well that $v=\lambda/T$, this yields $g(t,x)=t/T-x/\lambda$, or
+\begin{equation}\label{eqn:wave-sinusoid}
+  A(t,x) &= A_0\sin\left(2\pi\left[\frac{t}{T}\mp\frac{x}{\lambda}\right]\right)\,.
+\end{equation}
+Our $g(t,x)$ function is in the square brackets. We've multiplied it by $2\pi$ to match the natural periodicity of the sine function; this way, if $t$ changes by $T$ or $x$ changes by $\lambda$, the overall argument to the sine will change by $2\pi$. The symbol $\mp$ is shorthand for ``minus or plus'', and when working with this equation, you'll choose one specifically.
+
+But wait! What gives? We only had a $-$ before. Well, that was for propagation in the $+x$ direction, and if you have a wave moving $+x$, it's right to choose the $-$ in the wave function. But there's also the wave moving in the $-x$ direction to consider. We can do the exact same derivation as above, just replacing all $x$ by $-x$, switching the direction (this is called \emph{reflection symmetry}). Then, $-(-x)=+x$, and so for a $-x$-traveling wave, pick the $+$ in the wave function.
+
+The derivation of the $g$-function is illustrated in Fig.~\ref{fig:wave-g-function}.
+
+\begin{figure}
+  \centering
+  %\includegraphics[scale=1.00]{wave-g-function}
+  \caption{In order to follow a peak of a wave as it moves, the temporal and spatial position need to advance by the same quantity.}\label{fig:wave-g-function}
+\end{figure}
+
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
 
 \end{document}
