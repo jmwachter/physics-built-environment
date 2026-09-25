@@ -4,16 +4,61 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Identical, reflected waves exhibit stationary behavior.
 \end{abstract}
 \maketitle
 
-Derivation of the result (note separation into space-oscillating and time-oscillating)
+\section{Simplifying the superimposed wave}
 
-Nodes, antinodes
+Our next example of superposition is more restrictive than the first, but ends up having just as many, if not more, practical applications. Now, we consider two waves which are identical in every way (amplitude, frequency, and wavelength), but which are traveling in opposite directions. Taking our sine wave model for concreteness, this means that the superimposed wave's equation is
+\begin{equation*}
+  \phi(t,x) = A\left\{\sin\left(2\pi\left[\frac{t}{T}+\frac{x}{\lambda}\right]\right) + \sin\left(2\pi\left[\frac{t}{T}-\frac{x}{\lambda}\right]\right)\right\}\,.
+\end{equation*}
+This can be simplified using the same relationship as for the beat-frequency derivation, in a slightly different form:
+\begin{equation*}
+  \sin(\alpha_1+\alpha_2) + \sin(\alpha_1-\alpha_2) = 2\cos\alpha_2\sin\alpha_1\,.
+\end{equation*}
+Thus, we find the equation of the \emph{standing wave}:
+\begin{equation}\label{eqn:standing-wave}
+  \phi(t,x) = 2A\cos\left(\frac{2\pi x}{\lambda}\right)\sin\left(2\pi ft\right)\,.
+\end{equation}
+The spatial and temporal terms have decoupled! By this we mean that before, the arguments to the periodic terms was in terms of both $t$ and $x$, meaning that changes to either time or space affected both terms. Now, one term depends only on $x$, and the other depends only on $t$.
 
-Closed, open, half-(open/closed)
+How does that change our interpretation of this wave's behavior? Well, recall that our argument for why the wave propagated relied on thinking about how an advancement in time (increase in $t$) required a change in $x$ to keep the argument of the sine the same, and thus track the motion of a peak. But now, the peaks in space are always at the same $x$ coordinates; if we were to look at such a wave, we'd see the peaks growing and shrinking in time, but always at the same place. For this reason, such a wave is called a \emph{standing wave}. You can think of the $\sin(2\pi ft)$ part as setting how the overall amplitude of the wave changes in time, similar to the envelope wave in our previous example. The $\cos(2\pi x/\lambda)$ part tells us where the peaks are located.
+
+You can explore the impact of changing the frequency and wavelength of the superimposed waves on the standing wave using the applet below. Explore it a bit and take notes on what you observe before moving on to the next section!
+
+%%HOLD: APP \ldots
+
+\section{Nodes, antinodes, and taxonomy}
+
+From exploring the standing-wave behavior, we note two things:
+\begin{enumerate}
+  \item Some points do not oscillate at all, but have an amplitude of zero at all times.
+  \item Some points oscillate to an amplitude of twice the superimposed waves' amplitude, $\pm 2A$.
+\end{enumerate}
+Both of these types of points are important enough to warrant their own terms.
+
+\begin{definition}\index{Node}
+  A node is a point on a standing wave where the amplitude is always zero; equivalently, where total destructive interference occurs at all times. Adjacent nodes are separated by $\lambda/2$, half the wavelength.
+\end{definition}
+
+\begin{definition}\index{Antinode}
+  An antinode is a point on a standing wave where the amplitude reaches its maximum extent; equivalently, where total constructive interference occurs. The antinode reaches this maximum extent twice per period, once positive and once negative, and adjacent antinodes are separated by $\lambda/2$, half the wavelength.
+\end{definition}
+
+We also note that nodes and antinodes are perfectly interleaved, such that a node is $\lambda/4$ away from two antinodes and vice versa.
+
+Nodes and antinodes are spatial phenomena; we can predict them entirely from analyzing the $\cos(2\pi x/\lambda)$ part of the standing wave equation. Cosine is zero when its argument is $\pm (2n+1)\pi/2$ for $n$ taking on integer values (so $\pi/2$ for $n=0$, $3\pi/2$ for $n=1$, and so on). The difference between subsequent zero values is thus $\pi$. This is half of one cycle of cosine, and so half of one cycle in $x$ is $\lambda/2$. If we pick, say, $x=\lambda/4$, we get $\cos(\pi/2)=0$; if we then advance by $\lambda/2$ to $x=3\lambda/4$, we get $\cos(3\pi/2)=0$. And so on.
+
+The argument for antinodes is equivalent, but now we're looking for points where $\cos(2\pi x/\lambda)=\pm 1$. This happens when $x=0$, then again when $x=\lambda/2$ (for $\cos(\pi)=-1$), and so on.
+
+Practically speaking, a standing wave is not infinitely long. Instead it exists on an object of some finite length $L$; waves which reach one end of this object are reflected back, thus reversing direction. So a left-going wave ``bounces'' to become a right-going wave, and the standing wave can persist. (Of course, in actual waves, we lose a bit of energy with each reflection, which is why standing waves in real-world situations decrease in amplitude over time and eventually cease (without a consistent input of energy, that is).
+
+\section{Modes and musical instruments}
 
 Connections to musical instruments!
+
+\section{Example and exercise}
 
 \end{document}

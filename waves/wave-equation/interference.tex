@@ -13,32 +13,93 @@
 
 When we're discussing wave physics, we're often discussing more than one wave. Even in a setup as simple as a vibrating string, or a speaker placed in a room, there are many different waves: traveling back and forth along the string, emenating from the speaker in different directions and reflecting off the walls. As a result, we want to know how waves interact with one another.
 
-Let's start with two wave functions, $\phi_1$ and $\phi_2$. They must each individually obey the wave equation:
+Let's start with two wave functions, $\phi_1$ and $\phi_2$. They must each individually obey the wave equation, and while they can have different wavelengths and periods, we assume they have the same wave speed, $v$.
 \begin{equation*}
-  v_1^2\frac{\partial^2\phi_1}{\partial t^2} = \frac{\partial^2\phi_1}{\partial x^2}\,,\qquad v_2^2\frac{\partial^2\phi_2}{\partial t^2} = \frac{\partial^2\phi_2}{\partial x^2}\,.
+  \frac{\partial^2\phi_1}{\partial t^2} = v^2\frac{\partial^2\phi_1}{\partial x^2}\,,\qquad \frac{\partial^2\phi_2}{\partial t^2} = v^2\frac{\partial^2\phi_2}{\partial x^2}\,.
 \end{equation*}
 Now, to represent how the waves interact, we're going to add together these two equations. This may feel like a strange step to take---how does one add equations? Think of it this way: if we have an equation $y=mx$, then we can add the same term to both sides, $y+c=mx+c$, and not change the truth of the equation. But if we also know $b=c$, then we can add \emph{either} $b$ or $c$ to one side, and the other to the other side. That is, $y+c=mx+b$ is still a true equation. Thus we have ``added the equations'' $y=mx$ and $b=c$.
 
 Doing this for our two wave equations, we get
+\begin{equation}\label{eqn:wave-summed}
+  \frac{\partial^2\phi_1}{\partial t^2} + \frac{\partial^2\phi_2}{\partial t^2} = v^2\frac{\partial^2\phi_1}{\partial x^2} + v^2\frac{\partial^2\phi_2}{\partial x^2}\,.
+\end{equation}
+Now, we note the following important property of the rate of change operators, $\partial^2/\partial t^2$ and $\partial^2/\partial x^2$: they have a \emph{distributive property}. This is like how, for numbers $a,x,y$, we can write $ax+ay=a(x+y)$. This lets us group two rate-of-change terms into one; ``the sum of the rates of change is equal to the rate of change of the sum''.
+  %\item They have a \emph{commutative property} with constant values. We're used to commutivity; it's the rule that says, for multiplication of two numbers, $AB$ is the same as $BA$. The rate-of-change operators commute with constant values, meaning that it doesn't matter if you scale $\phi$ by some constant and then find the rate of change, or first find the rate of change and then scale it by some constant. This lets us move the squared velocities inside of the rate-of-change expressions.
+\end{enumerate}
+Applying this property to the summed equation~(\ref{eqn:wave-summed}),
 \begin{equation*}
-  v_1^2\frac{\partial^2\phi_1}{\partial t^2} + v_2^2\frac{\partial^2\phi_2}{\partial t^2} = \frac{\partial^2\phi_1}{\partial x^2} + \frac{\partial^2\phi_2}{\partial x^2}\,.
+  \frac{\partial^2}{\partial t^2}\left[\phi_1+\phi_2\right] = v^2\frac{\partial^2}{\partial x^2}\left[\phi_1 + \phi_2\right]\quad\rightarrow\quad \frac{\partial^2\phi_3}{\partial t^2} = v^2\frac{\partial^2\phi_3}{\partial x^2}\,,
 \end{equation*}
-Now, we note the following two important properties of the rate of change operators, $\partial^2/\partial t^2$ and $\partial^2/\partial x^2$:
+where in the right-hand equation we defined $\phi_3=\phi_1+\phi_2$. Thus the sum of two wave functions is, itself, a wave function.\footnote{We assumed equal wave speeds, i.e., $v_1=v_2$, to derive this result. If the wave speeds are different, we can still find a wave function in terms of the input wave functions $\phi_1$ and $\phi_2$, but not so simply as here.} 
+
+\begin{definition}\index{Superposition principle}
+  The superposition principle says that when two objects of a certain type are added together, or superimposed, the combination is a third object of that same type.
+\end{definition}
+
+Waves superimpose. For the case of simple sinusoidal wave equations,
+\begin{equation}\label{eqn:sine-wave-sum}
+  \phi_3(t,x) = A_1\sin\left(2\pi\left[\frac{t}{T_1}\pm\frac{x}{\lambda_1}\right]\right) + A_2\sin\left(2\pi\left[\frac{t}{T_2}\pm\frac{x}{\lambda_2}\right]\right) 
+\end{equation}
+This equation does not generally reduce to a simple sinusoidal wave equation, but we will shortly turn to investigating cases where it does have a reducible form, in this section and the next.
+
+First, let's consider the following. Sines can be positive or negative, depending on the values of the arguments. Thus, we can find some $(t,x)$ pair such that the $A_1\sin(\ldots)$ term is equal in magnitude but opposite in sign to the $A_2\sin(\ldots)$ term, and so $\phi_3=0$. Similarly, we can find some $(t,x)$ pair such that \emph{both} sines are simultaneously at their maximum values, one, and so $\phi_3=A_1+A_2$.
+
+\begin{definition}\index{Interference, destructive}
+  Destructive interference is when the superposition of two or more waves leads to zero amplitude in the superposition. Sometimes called \emph{total} destructive interference.
+\end{definition}
+
+\begin{definition}\index{Interference, constructive}
+  Constructive interference is when the superposition of two or more waves leads to the amplitude of the superposition being equal to the sum of the amplitudes of the superimposed waves. Sometimes called \emph{total} constructive interference.
+\end{definition}
+
+The qualifier of \emph{total} is most useful to distinguish the precise mathematical situations listed above to what are in fact partial cancellations or additions of the superimposed waves. For example, superimposed sound waves might be very very quiet, but not completely cancel; we can usefully refer to this as ``destructive interference'' to communicate that the wave amplitude (thus volume) is much lesser than na\"ively expected. Similarly, if the superimposed waves are very very loud, but not as loud as they could possibly be, ``constructive interference'' still communicates the phenomenon of a much greater volume than anticipated.
 
 
+\section{Beat frequency}
 
+Seeing superposition in practice requires some simplifying assumptions. Our first simplifying assumption is that the waves have the same amplitude: $A_1=A_2$ (which we'll write as just $A$). Then the combined wave function, which we'll write just as $\phi$, is
+\begin{equation*}
+  \phi(t,x) = A\left\{\sin\left(2\pi\left[\frac{t}{T_1}\pm\frac{x}{\lambda_1}\right]\right) + \sin\left(2\pi\left[\frac{t}{T_2}\pm\frac{x}{\lambda_2}\right]\right)\right\}\,.
+\end{equation*}
+We want to imagine sitting in place and measuring this wave. Without loss of generality, let $x=0$, which simplifies the combined wave function to
+\begin{equation*}
+  \phi(t,x) = A\left\{\sin\left(2\pi f_1t\right) + \sin\left(2\pi f_2t\right)\right\}\,.
+\end{equation*}
+We can simplify this further by recalling the sum rule for sines:
+\begin{equation*}
+  \sin\theta_1 + \sin\theta_2 = 2\cos\left(\frac{|\theta_1-\theta_2|}{2}\right)\sin\left(\frac{\theta_1+\theta_2}{2}\right)\,,
+\end{equation*}
+which means
+\begin{equation}
+  \phi(t,x) = 2A\cos\left(\pi|f_1-f_2|t\right)\sin\left(\pi(f_1+f_2)t\right)\,.
+\end{equation}
+At this fixed point in space, our wave looks like the product of two sinusoids, one (the cosine) with a frequency $|f_1-f_2|/2$ and the other (the sine) with a frequency $(f_1+f_2)/2$. A plot of such a wave, for $f_1$ and $f_2$ fairly close to one another, is shown in Figure~\ref{fig:beat-frequency}
 
-\section{Constructive and destructive interference}
+\begin{figure}
+  \centering
+  %\includegraphics[scale=1.00]{beat-frequency}
+  \caption{An illustration of the beat frequency effect for superimposed waves. \ldots}\label{eqn:beat-frequency}
+\end{figure}
 
-Constructive and destructive interference (total and partial)
+The lower-frequency (higher-wavelength) wave we call the \emph{envelope} wave, because it ``wraps'' the other wave, setting the overall amplitude. The higher-frequency (lower-wavelength) wave we call the \emph{carrier} wave, since it would represent the frequency we 
+
+When $f_1$ and $f_2$ are close to one another, and particularly when the waves in question are sound waves (more on those shortly!), we refer to twice the frequency of the envelope wave as the \emph{beat frequency},
+\begin{equation}
+  f_b = |f_1-f_2|\,.
+\end{equation}
+The cyclic variation in amplitude set by the envelope is perceived as regular ``beating'' (or ``pulsing'') of a wave at the carrier wave frequency. This beat frequency is twice the envelope frequency because both minima and maxima of the envelope produce a maximum-amplitude feature in the superimposed wave (count the spacing between bumps in Fig.~\ref{fig:beat-frequency}---it's half the period of the envelope!).
 
 
 \section{Example and exercise}
 
 \begin{example}
-  \ldots
+  An orchestra is tuning their instruments before a performance. Lenora and Stephen, two cellists, are comparing their open A strings to see if they're in agreement. A standard cello tuning puts the open A string at the A3 note, which should have a frequency of $220\,\text{Hz}$.
+  
+  When Lenora and Stephen play their A at the same time, they hear a pitch which sounds a little low to them, which seems to pulse twice per second. Lenora borrows another cellist's digital meter and measures her cello's sound---she's bang on at $f_L=220\,\text{Hz}$. From this information, what frequency is Stephen's A string tuned to?
   \begin{explanation}
-    \ldots
+    The ``pulse'' that Lenora and Stephen hear is the beat frequency caused by their notes being almost, but not exactly, the same. ``Twice per second'' means a beat frequency of $f_b=2\,\text{Hz}$, since Hz (hertz) are a shorthand for inverse seconds: $\text{Hz}=1/\text{s}$. So 2\,Hz means ``two times each second''.
+    
+    This means that Stephen's string is either tuned to 202\,Hz or 198\,Hz, since the beat frequency is the absolute difference between the two superimposed wave frequencies. The last clue we have is that they hear a note which sounds ``a little low''. They're hearing the carrier wave frequency, which (letting Stephen's tuned frequency be $f_S$) is $f_c=(f_L+f_S)/2$. If $f_S=198\,\text{Hz}$, $f_c=199\,\text{Hz}$, but if $f_S=202\,\text{Hz}$, $f_c=201\,\text{Hz}$. So Stephen's string must be tuned to $198\,\text{Hz}$.
   \end{explanation}
 \end{example}
 
