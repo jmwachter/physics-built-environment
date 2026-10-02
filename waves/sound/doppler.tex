@@ -4,12 +4,45 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Relative motion changes a wave's measured frequency
 \end{abstract}
 \maketitle
 
-Connect directly to the (compression) wave nature of sound [can I embed a gif/short video?]
+% OPEN WITH an example they may be familiar with [can I embed a gif/short video?]
 
-Make the general argument, derive the result, give the equation
+
+Consider a source of sound waves, perhaps a speaker, and a receiver of sound waves, perhaps a person listening to that speaker. If both are at rest relative to the other, the compression of sound waves at the source occurs at exactly the same frequency as they arrive at the receiver.
+
+Now, let the source be moving and let the receiver be at rest, \emph{relative to} the medium the sound wave is propagating in (for our example, air).For concreteness, let's assume first that the source is moving towards the observer. Let's also put ourselves into the \emph{rest frame} of the medium.
+
+\begin{definition}\index{Frame}
+  A \emph{frame}, or \emph{frame of reference}, describes how we would measure and observe physics phenomena from the perspective of a hypothetical observer at a particular location and with a particular motion. To be ``in a frame'' is to ask ``what would I see from this perspective?''.
+\end{definition}
+
+The rest frame of the medium is like the perspective of a third observer, standing at rest with respect to the ground, watching the source and receiver. In this frame, the source is moving with a (one-dimensional) velocity $v_s$. Now, in the \emph{source's} frame, it's producing waves which travel with some speed $c$ at a frequency $f_s$, and thus a wavelength $\lambda_s = c/f_s$. But think about what the receiver sees during one cycle of the wave:
+\begin{enumerate}
+  \item The source creates a compressed region, a peak.
+  \item In a time $\Delta t$, the peak of the wave travels a distance $c\Delta t$ towards the observer.
+  \item In that same time $\Delta t$, the source travels a distance $v_s\Delta t$ towards the observer.
+\end{enumerate}
+Now, let $\Delta t=T_s=1/f_s$, one period of the wave in the source's frame. This is the time at which the source produces the next peak of the wave. In the receiver's frame original peak has travelled a distance $c/f_s$ from where it was emitted, and the observer has similarly travelled a distance $v_s/f_s$ from where the original peak was emitted. So according to the receiver, there's a distance of $(c-v_s)/f_s$ between the peaks. But ``distance between the peaks'' is the wavelength of the wave! If $v_s>0$ (the source is moving towards the receiver), then the wavelength is shorter and thus the frequency higher compared to what the source is emitting. If $v_s<0$ (the source if moving away from the receiver), then the wavelength is longer and thus the frequency lower compared to what the source is emitting.
+
+To complete this argument, we make the important note that the wave speed is measured \emph{in the medium}, which is why we took our reference frame to be the frame of the medium (the air) at the start. This means that we use the same $c$ when calculating the receiver's perceived frequency and wavelength: $c=\lambda_rf_r$. But we have $\lambda_r=(c-v_s)/f_s$ from above, and so $f_r = cf_s/(c-v_s)$ in the receiver's frame.
+
+We can repeat this same argument, now letting the source be stationary and the receiver be in motion relative to the medium (the air's rest frame). Conceptually, this is as if the receiver were running into or away from water waves rolling into the beach; if they run towards the ocean (towards the source of the waves), they encounter the waves more frequently. If they run away from the ocean (away from the source of the waves), they encounter the waves less frequently.
+
+Combining both effects, we arrive at a general formula for how the receiver's perception of the wave frequency changes:
+\begin{equation}
+  f_r = \left(\frac{c+v_r}{c-v_s}\right)f_s
+\end{equation}
+This is the \emph{doppler effect} for waves propagating in a medium. Recall that $v_s>0$ ($v_s<0$) means that the source is moving towards (away from) the observer, and $v_r>0$ ($v_r<0$) means that the observer is moving towards (away from) the source.
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
 
 \end{document}

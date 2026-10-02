@@ -4,20 +4,56 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    The power in a spreading wave is diluted with distance.
 \end{abstract}
 \maketitle
 
-Motivate directly from doppler effect! e.g., ``Now we understand why a fire truck passing us by has its frequency rise and fall. But why does the \emph{volume} increase as the truck gets closer and decrease as it gets farther away? We have an intuitive idea that things get harder to hear the more distance there is between us and them, but what's the physical law that explains getting louder or quieter with distance?''
+The doppler effect lets us understand why a fire truck passing us by has its frequency rise and fall. But why does the \emph{volume} increase as the truck gets closer and decrease as it gets farther away? We have an intuitive idea that things get harder to hear the more distance there is between us and them, but what's the physical law that explains getting louder or quieter with distance?
 
-Introduce intensity
+\section{How intensity changes with distance}
 
-Give the inverse-square law; show how it's related to energy conservation (note that more than just sound follows an inverse-square law)
+Let's first quantify ``louder'' and ``quieter''. I mentioned recently that a sound wave vibrates the eardrum, and those vibrations carry through the ear and are interpreted by the brain as sound. We might guess that a more intense vibration---in the sense of a greater \emph{amplitude} of vibration---would be interpreted as a louder sound. This is correct, and it's used to define the idea of the \emph{intensity} of a wave.
 
-[[CHALLENGE QUESTION: what would the intensity vs distance rule be for a hemispherical emitter?]]
+\begin{definition}\index{Intensity (waves)}
+  A wave's \emph{intensity} is the energy it transfers per second, per unit area. Its most typical symbol is $I$. It has units of watts per square meter. Intensity is related to the square of a wave's amplitude times frequency.
+\end{definition}
 
-Note connection between intensity and wave amplitude, i.e., degree of compression/rareification
+%If we think of a wave as a traveling object, it must have some kinetic energy, which depends on the speed squared. For a sinusoidal wave, the speed depends on the amplitude times the frequency, $Af$, and so the kinetic energy depends on $A^2f^2$.
+
+Intensity is thus like power per area. A wave source with a higher power will produce more intense waves, and a wave receiver with a greater area will \emph{receive} more energy from incident waves. But the fact that intensity captures something about energy \emph{transfer} lets us make more concrete predictions: after all, total energy needs to be conserved.
+
+Consider a source of sound waves, such as a speaker, which emits sound waves equally in all directions. Such a source is said to be \emph{spherical}, because if we imagine a single pulse sent out from this source, it spreads like a sphere steadily growing in size.
+
+If we measure the energy transfered per units time at any fixed distance from this source, that means we need to measure the power at every point over the surface of a sphere. If we're a distance $r$ from the source, such a sphere has an area of $4\pi r^2$. But the power, $P$, has to be the same regardless of the value of $r$. Thus the product of intensity and area must be equal to the power always: $4\pi r^2I=P$. Thus, assuming the wave source is constant-power, we can predict how the intensity changes with distance:
+\begin{equation}
+  I = \frac{P}{4\pi r^2}\,.
+\end{equation}
+This is an example of an \emph{inverse-square law}, which show up in many places in physics, including gravity and electrostatics. Conceptually, we understand an inverse-square law as saying that some quantity is uniformly spread over a sphere of ever-growing radius, and thus is \emph{diluted} by distance.
+
+%%[[CHALLENGE QUESTION: what would the intensity vs distance rule be for a hemispherical emitter?]]
+
+\section{Logarithmic scales and decibels}
+
+This inverse-square law means that sound intensity drops quite dramatically with distance. Compare the intensities measured by two listeners at a distance of $r_1$ and $r_2$, respectively:
+\begin{equation*}
+  I_1 = \frac{P}{4\pi r_1^2}\,,\quad I_1 = \frac{P}{4\pi r_1^2}\,;\qquad\rightarrow\qquad \frac{I_2}{I_1} = \left(\frac{r_1}{r_2}\right)^2\,.
+\end{equation*}
+So if one person is half a meter from a speaker, and a second person is five meters from a speaker ($r_2=10r_1$), then the second person receives a sound wave \emph{one hundred} times less intense. Yet we wouldn't report that sound as being one hundred times quieter. So what's going on?
+
+Partially the answer is due to how humans perceive sound in particular. We are not linearly sensitive to sound---``twice the intensity is twice the setting on the volume dial''---but rather \emph{logarithmically} sensitive to sound---loosely, ``\emph{ten times} the intensity is \emph{one} setting higher on the volume dial''.
+
+Sound intensities run a huge range of values, from barely-perceptible, $\approx 10^{-12}\,\text{W/m}^2$, up to the roar of a loud concert, $\approx 10\,\text{W/m}^2$, and beyond. So common sounds vary in intensity by a factor of over ten trillion.
+
+The solution to quantifying such a broad range of values is to introduce a logarithmic scale.
+
+\begin{definition}\index{Logarithmic scale}
+  In a logarithmic scale, one increment on the scale means ``multiply by some quantity''. Contrast this with a linear scale, where one increment means ``add some quantity''.
+\end{definition}
 
 Then move on to decibels as the reasonable scale for sound
+
+\section{Example and exercise}
+
+
 
 \end{document}
