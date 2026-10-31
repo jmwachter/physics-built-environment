@@ -25,7 +25,6 @@ Doing this for our two wave equations, we get
 \end{equation}
 Now, we note the following important property of the rate of change operators, $\partial^2/\partial t^2$ and $\partial^2/\partial x^2$: they have a \emph{distributive property}. This is like how, for numbers $a,x,y$, we can write $ax+ay=a(x+y)$. This lets us group two rate-of-change terms into one; ``the sum of the rates of change is equal to the rate of change of the sum''.
   %\item They have a \emph{commutative property} with constant values. We're used to commutivity; it's the rule that says, for multiplication of two numbers, $AB$ is the same as $BA$. The rate-of-change operators commute with constant values, meaning that it doesn't matter if you scale $\phi$ by some constant and then find the rate of change, or first find the rate of change and then scale it by some constant. This lets us move the squared velocities inside of the rate-of-change expressions.
-\end{enumerate}
 Applying this property to the summed equation~(\ref{eqn:wave-summed}),
 \begin{equation*}
   \frac{\partial^2}{\partial t^2}\left[\phi_1+\phi_2\right] = v^2\frac{\partial^2}{\partial x^2}\left[\phi_1 + \phi_2\right]\quad\rightarrow\quad \frac{\partial^2\phi_3}{\partial t^2} = v^2\frac{\partial^2\phi_3}{\partial x^2}\,,
