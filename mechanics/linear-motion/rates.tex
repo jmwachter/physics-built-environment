@@ -1,15 +1,59 @@
 \documentclass{ximera}
 
-\title{Rates of change}
+\title{Rates of change}\label{sec:rate-of-change}
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Conceptual, mathematical, and graphical descriptions
 \end{abstract}
 \maketitle
 
-Conceptual, physical, mathematical description
+I introduced the idea of a rate of change in the preceding section. The purpose of this section is to improve our understanding of rates of change by various means.
 
-Graphical description (loose derivative and integral relations here)
+We saw a physical interpretation of a rate of change already: a rate of change of a physical quantity gives another physical quantity, of the same ``type'' (vector, scalar, etc.), whose units are the units of the first physical quantity divided by the units of what we're changing with respect to. We saw this for position to velocity (meters to meters per second), but it holds generally; while rates of change with respect to time are very common in physics, so too are rates of change with respect to position---we saw this in Sec.~\ref{sec:conduction} with the idea of a temperature gradient. There we wrote $\Delta T/\Delta x$ for the change over the whole object, but now we might instead write $dT/dx$ for how the temperature is changing at each point throughout the object.
+
+This change, from $\Delta$s to $d$s, suggests another way to understand the rate of change, a more mathematical one. Recall the average versus instantaneous definitions of velocity, for example:
+\begin{equation*}
+  \vec v_\text{avg} = \frac{\Delta\vec s}{\Delta t}\,,\qquad \vec v = \frac{d\vec s}{dt}\,.
+\end{equation*}
+Now, consider what happens as the time interval we're averaging over, $\Delta t$, gets smaller and smaller. The notion of $\vec v_\text{avg}$ as the ``typical velocity for this period of time'' turns over, for very very tiny time intervals, to the ``typical velocity right about now'', where ``now'' is something like the midpoint of the very very tiny time interval. As $\Delta t$ shrinks towards, but does not reach, zero, the ``average velocity over this time'' effectively becomes the ``velocity at this instant'', i.e., $\vec v_\text{avg}\rightarrow \vec v$.
+
+\section{Graphical approach to rates of change}
+
+Now let's turn to a graphical interpretation of what's going on. If we know position as a function of time, $\vec s(t)$, then we can plot it with position on the vertical axis and time on the horizontal axis, as is shown in Fig.~\ref{fig:position-time-plots}. For simplicity, in this plot and in the following discussion, we'll specify to one-dimensional straight-line motion, but the general principles hold in any number of dimensions.
+
+\begin{figure}
+  \centering
+  %\includegraphics[width=\linewidth]{position-time-plots}
+  \caption{Position versus time along a straight line path for multiple different kinds of motion. Note that all paths start and end at the same point along a straight line (from $x_1$ to $x_2$), and that all motions take the same amount of time ($\Delta t=t_2-t_1$).}\label{fig:position-time-plots}
+\end{figure}
+
+In this figure, we see three different kinds of proposed motion. The first (leftmost) moves quickly towards the final position at the start---the line gets close to $x_2$ shortly after $t_1$---but then slowly approaches the final position. The last (rightmost) is the reverse, lingering near $x_1$ for a long time before suddenly shooting up to $x_2$ at the very end. And the middle strikes a balance, moving consistently towards $x_2$ over the entire time span.
+
+Despite these different qualitative descriptions, all three paths have the same average velocity! They change their position, $\Delta x$, by the same amount in the same amount of time, $\Delta t$. We need a way to construct the \emph{instantaneous} velocity if we want to quantify the differences in the motions.
+
+Let's use the idea of $\Delta x/\Delta t\rightarrow dx/dt$, applied graphically. For a straight line, the slope is defined as the rise over the run of the line. In our case, $\Delta x$ is the rise and $\Delta t$ is the run, so the slope is the average velocity.
+
+But now let's shrink the time interval we're interested in, focusing in on any small interval along one of the lines. As the interval becomes very tiny, the straight line connecting two distinct points approaches the \emph{tangent line} of the curve. This is illustrated in Fig.~\ref{fig:slope-to-tan}.
+
+\begin{figure}
+  \centering
+  %\includegraphics[width=\linewidth]{slope-to-tan}
+  \caption{As the horizontal interval shrinks to zero, the straight line between two points on a curve becomes the tangent line to the curve.}\label{fig:slope-to-tan}
+\end{figure}
+
+For the middle case in Fig.~\ref{fig:position-time-plots}, the slope is the same everywhere, and so whatever point we pick we always get the same answer. For this motion, the average velocity is equal to the instantaneous velocity; the velocity is \emph{constant!} In general, the rate of change of a function at each point in that function's domain is found as the slope of the tangent line to the function at the point in question.
+
+We can apply the same procedure to the left- and right-most cases of Fig.~\ref{fig:position-time-plot}, and thereby obtain the velocities as a function of time, $\vec v(t)$, for all three paths. These are shown in Fig.~\ref{fig:velocity-time-plot}.
+
+\begin{figure}
+  \centering
+  %\includegraphics[width=\linewidth]{velocity-time-plots}
+  \caption{Velocity versus time for the straight-line paths plotted in Fig.~\ref{fig:position-time-plots}. The velocity at each time $t$ is obtained as the slope of tangent line of the position at time $t$.}\label{fig:velocity-time-plots}
+\end{figure}
+
+\section{Inverting the rate of change}
+
+\ldots
 
 \end{document}

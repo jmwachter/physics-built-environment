@@ -50,7 +50,43 @@ The solution to quantifying such a broad range of values is to introduce a logar
   In a logarithmic scale, one increment on the scale means ``multiply by some quantity''. Contrast this with a linear scale, where one increment means ``add some quantity''.
 \end{definition}
 
-Then move on to decibels as the reasonable scale for sound
+If you play a musical instrument, you may already be familiar with a logarithmic scale: the octave system. Going up one octave means doubling the frequency---``plus one'' in the scale is ``times two'' in the quantity---and going up two octaves means quadrupling the frequency (times two, times two). The octave system is thus a base-two logarithmic scale.
+
+We will instead consider a base ten logarithmic scale, known as the decibel scale, for sound intensities. We pick a reference frequency of $I_0=10^{-12}\,\text{W/m}^2$, taken because it's near the edge of human perception, and then define the sound level $\beta$ for a sound with intensity $I$ as
+\begin{equation}
+  \beta = (10\,\text{dB})\log_{10}(I/I_0)\,,
+\end{equation}
+where dB is `decibels'.\footnote{Properly, the bel, B, is the unit of sound level, where $10\,\text{dB}=1\,\text{B}$. By convention, we work with decibels, similar to how we use kilograms and not grams as the SI base unit of mass.} Here, $\beta$ is the analogue of the octave and $I$ is the analogue of the frequency. If $I$ goes up by a factor of $10$, then $\log_{10}(I/I_0)$ increases by one, and so $\beta$ increases by $10\,\text{dB}$. If $I$ goes up by a factor of $100$, or $10^2$, then $\log_{10}(I/I_0)$ increases by \emph{two}, and so $\beta$ increases by $20\,\text{dB}$.
+
+We can also reverse this relationship, both mathematically and conceptually:
+\begin{equation}
+  I = I_010^{\beta/(10\,\text{dB})}\,.
+\end{equation}
+Now, for every ten decibels $\beta$ increases or decreases by, the corresponding intensity goes up or down by the same factor of ten. E.g., a decrease in beta of $30\,\text{dB}$ is a thousandfold decrease in the intensity.
+
+A scale for decibels, with some examples of sounds typically found at various levels, is given in Table~\ref{tbl:decibels-reference}.
+
+\begin{table}
+  \begin{tabular}{|c|c|}
+    \hline
+    \textbf{Sound level (dB)} & \textbf{Example sound} \\\hline\hline
+    120 & \\\hline
+    110 & \\\hline
+    100 & \\\hline
+     90 & \\\hline
+     80 & \\\hline
+     70 & \\\hline
+     60 & \\\hline
+     50 & \\\hline
+     40 & \\\hline
+     30 & \\\hline
+     20 & \\\hline
+     10 & \\\hline
+      0 & Limit of human perception\\\hline
+  \end{tabular}
+  \caption{}\label{tbl:decibels-reference}
+\end{table}
+
 
 \section{Example and exercise}
 

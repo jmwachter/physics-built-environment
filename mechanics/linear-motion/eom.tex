@@ -4,16 +4,49 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Knowing the acceleration of an object lets us predict how it moves.
 \end{abstract}
 \maketitle
 
-State the constant acceleration assumption.
+\section{General solutions}
 
-Derive the velocity eqation.
+Section~\ref{sec:rates-of-change} showed us how to move between position, velocity, and acceleration; given any one of them, plus some starting information, we can determine the others. Commonly when solving for the trajectory of an object in physics, we start by writing down the acceleration as a function of other quantities, most generally including position, velocity, and time:
+\begin{equation*}
+  \vec a = f(\vec s,\vec v,t)\,,
+\end{equation*}
+where $f$ is an arbitrary function. This is known as the \emph{equation of motion} of the system (in what's called differential form), and solving this equation gets us $\vec s(t)$, an equation which predicts the object's position at any time $t$.
 
-Derive the position equation.
+Many interesting physics problems involve more complicated expressions for $f$. If we want to account for drag, such as air resistance, we need terms which depend on $\vec v$; for stretchy materials, terms in $\vec s$; and so on. Some of these terms lead to analytically-tractable problems, meaning we can write down our $\vec s(t)$ in terms of elementary mathematical functions. Many of them, however, require computational solutions, such as the general case of solving for the motion of a fluid (the \emph{Navier--Stokes} equations). However, if you can write down a function for your object's acceleration, you can solve for its motion by one method or another!
 
-Note that non-constant acceleration is tractable analytically and always computationally.
+\section{Simple case: constant acceleration}
+
+We will work with a simpler case to illustrate the general principles of solving an equation of motion. The resulting $\vec s(t)$ will also be useful in a number of practical situations.
+
+Our simple case is the assumption that $\vec a$ is a constant. Since $\vec a$ is a vector, this means that both magnitude \emph{and} direction are fixed.
+
+If $\vec a$ is a constant, the instantaneous and average acceleration are one and the same. So we can rewrite $\vec a = \Delta\vec v/\Delta t$ as
+\begin{equation*}
+  \Delta\vec v = \vec a\Delta t\,.
+\end{equation*}
+Now, we can always set our starting time to be zero, so $\Delta t = t-0 = t$. Defining $\vec v_0$ as our starting velocity (the velocity when $t=0$), $\Delta v = \vec v - \vec v_0$, where $\vec v$ is our current velocity. Thus,
+\begin{equation}\label{eqn:constant-a-v}
+  \vec v(t) = \vec v_0 + \vec at\,.
+\end{equation}
+Or, for a constant acceleration, the velocity is linear in time.
+
+For our next step, the velocity is not constant, so we can't set the instantaneous and average velocities to be equal. However, recall from Sec.~\ref{sec:rates-of-change} \ldots. So we obtain
+\begin{equation*}
+  \Delta\vec s = \vec v_0t + \frac12\vec at^2\,,
+\end{equation*}
+where $\Delta\vec s = \vec s-\vec s_0$ and so
+\begin{equation}\label{eqn:constant-a-s}
+  \vec s(t) = \vec s_0 + \vec v_0t + \frac12\vec at^2\,.
+\end{equation}
+
+Equations~(\ref{eqn:constant-a-v},\ref{eqn:constant-a-s}) together are sometimes called the \emph{kinematics equations}, although properly they're the \emph{constant-acceleration} kinematics equations.
+
+\section{Example and exercise}
+
+\ldots
 
 \end{document}

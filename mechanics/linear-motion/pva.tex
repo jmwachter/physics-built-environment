@@ -4,14 +4,65 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Descriptions of an object's state of motion
 \end{abstract}
 \maketitle
 
-Position
+This section is heavy on definitions. One thing to pay attention to is similarities in the relationships between different quantities; if a mathematical relationship between quantities $a$ and $b$ is the same as between $b$ and $c$, then the physical relationship is as well. We can use intuition developed for one case when applied to the other.
 
-Velocity
+\section{Instantaneous quantities}
 
-Acceleration
+\begin{definition}\index{Position}
+  An object's \textbf{position} is its location in physical space, measured from a ``zero point'' which we are free to choose. Position is measured in units of length, most commonly meters. Position uses many different symbols depending on context, but for a general position, we'll use $\vec s$.
+\end{definition}
+
+Note that position is a vector: you specify \emph{how far} an object or location is (magnitude), \emph{from some other point} (direction). ``Twenty-five miles east of Boston'' is a vector, as is ``three feet above the floor''. In these cases, the ``zero points'' we've chosen are Boston and the floor, respectively---at those locations, the position vector is zero.
+
+\begin{definition}\index{Velocity}
+  Velocity is the rate of change of position with respect to time. It is measured in units of distance per time, most commonly meters per second, m/s. Velocity generally uses the symbol $\vec v$.
+\end{definition}
+
+Mathematically, we represent the velocity--position relationship as
+\begin{equation}
+  \vec v = \frac{d}{dt}\vec s\,.
+\end{equation}
+Here, the $d/dt$ is called the \emph{rate of change operator}. ``Operator'' tells us that it acts upon whatever symbol follows it; a rate of change operator $d/dq$ will find the rate of change \emph{with respect to} the quantity $q$. In this way we see that the $(d/dt)\vec s$ is a mathematical way of writing ``the rate of change of position with respect to time'', which is precisely the definition in words we gave for velocity. We'll investigate rates of change graphically more in Sec.~\ref{sec:rate-of-change}. For compactness, we'll often write $\vec v = d\vec s/dt$, i.e., writing the rate of change of position like a fraction.
+
+Note that because time has units (of seconds), $d/dt$ has units of \emph{inverse} time, or 1/s. Thus we go from meters, m, for position to meters per second, m/s, for velocity.
+
+Note as well that velocity is also a vector. The rates of changes of vectors are themselves vectors. Velocity encodes both how quickly the position is changing as well as which direction it's changing in. ``The bus is traveling 60 mph westbound on I-90'' is a velocity, and ``the bus is traveling 60 mph eastbound on I-90'' is a \emph{different} velocity, since the direction has changed. The magnitude of velocity---just the 60\,mph in the example above---is called \emph{speed}.
+
+\begin{definition}\index{Acceleration}
+  Acceleration is the rate of change of velocity with respect to time. It is measured in units of distance per time squared, most commonly meters per second squared, m/s$^2$. Acceleration generally uses the symbol $\vec a$.
+\end{definition}
+
+Mathematically, we represent the acceleration--velocity relationship as
+\begin{equation}
+  \vec a = \frac{d}{dt}\vec v\,.
+\end{equation}
+Note that this is the same mathematics as the velocity--position relationship! We'll use this idea to great effect in the coming sections. 
+
+All of the quantities we've discussed so far are quantities measured at any specific instant in time; $\vec v = d\vec s/dt$, evaluated at some $t$, tells you ``what's the velocity of this object \emph{right now?}''. Thus they are called the \emph{instantaneous} velocity or acceleration. If it's not necessary to distinguish the instantaneous quantities from their average quantities, as discussed below, we drop the ``instantaneous'' qualifier and just refer to ``velocity'' or ``acceleration''.
+
+\section{Average quantities}
+
+Sometimes, we're less interested in the instantaneous velocity or acceleration and more interested in the \emph{average}, or, the typical value over some span of time. For travel, for example, average speed is more important than a detailed accounting of instantaneous speed; if you know you can walk about six kilometers per hour on average, you can get to the coffee shop one kilometer away in about ten minutes.
+
+Let's start with average velocity. Now we just care about the total distance traveled and the total time it took. Let $\Delta\vec s$ be the difference in positions and $\Delta t$ be the difference in times (or, the time span over which we're averaging). Then,
+\begin{equation}
+  \vec v_\text{avg} = \frac{\Delta\vec s}{\Delta t}\,.
+\end{equation}
+Recalling that the acceleration--velocity relationship is the same as the velocity--position relationship, we can see immediately that
+\begin{equation}
+  \vec a_\text{avg} = \frac{\Delta\vec v}{\Delta t}\,.
+\end{equation}
+
+An important caveat about the average velocity in particular: $\Delta\vec s$, a vector, is \emph{displacement}, not \emph{distance}. The distinction is as follows. Start walking in a straight line until you've gone ten feet. Stop, turn ninety degrees, and walk another ten feet. Keep this up for two more $90^\circ$ turns and 10-ft walks until you get back to your starting point. Your \emph{distance} traveled is forty feet, but your \emph{displacement}---the difference in where you started and where you ended---is zero. So $\Delta\vec s=0$ for this square walk and thus your average velocity was also zero.
+
+When it's relevant, you can define an average speed as
+\begin{equation}
+  v_\text{avg} = \frac d\,,
+\end{equation}
+where $d$ is the distance traveled and $t$ is the time elapsed.
 
 \end{document}

@@ -4,20 +4,34 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Medium-free propagation at a universal constant.
 \end{abstract}
 \maketitle
 
-What exactly is oscillating? Why, the electromagnetic fields!
+We have referred to light as \emph{electromagnetic radiation} or \emph{electromagnetic waves}. With sound waves, we called them compression waves and then showed how compression (of the medium) led to propagation. The naming convention thus suggests that electromagnetism is connected to the propagation of light.
 
-Speed of light as a universal constant.
+Indeed, when we talk about what it is that's oscillating for a propagating light wave, the answer is ``the electromagnetic field''. We can understand how this happens, in a high-level sense, by noting that an electric field changing in time produces a magnetic field---this is the principle by which electromagnets, as well as old-style computer memory, work---and vice versa.
 
-Index of refraction (we'll see why it's called that later). Give some common values.
+Now imagine a tiny oscillation of an electric field at some point in space; for concreteness, we'll say it follows a sine wave pattern. The magnetic field induced by the change of this field then follows a cosine wave pattern, since the rate of change of a sine is a cosine. Then the changing magnetic field induces a changing electric field, and so on and so forth. Each such induction forms the next link in the chain, and all together we have constructed a propagating wave.
 
-Distinguish ``same for all observers'' vs ``same in all media''
+None of this requires any medium for the light to propagate through! Because the fields create each other as they change, light can propagate in completely empty space. Light is a \emph{transverse} wave, meaning that the oscillations of the electric and magnetic fields are perpendicular to the direction in which the wave travels; this alone is not enough to guarantee the medium-free propagation---a vibrating string is also a transverse wave, and there the string is the medium---but it is true that any medium-free wave must be transverse.
 
-Reflection and transmission. Still sums to 1 (neglecting absorption). Connection to insolation.
+Light also has another interesting property: the speed of light is a universal constant. We should be clear about what this oft-stated fact means:
+\begin{enumerate}
+  \item Observers in two different \emph{frames of reference} (such as a passenger on a train, and a person waiting at a railroad crossing as the train speeds by) will measure the same speed of propagation of a light wave.
+  \item The speed of light in vacuum, $c\approx 2.99\cdot 10^8\,\text{m/s}$, is the maximum allowable speed of any object in our universe.
+\end{enumerate}
+Importantly, lightspeed being a universal constant does not mean that all light waves everywhere always travel at the same speed. As light passes between different media, such as air and water, its speed is changed according to the medium's \emph{index of refraction:}
+\begin{equation}\label{eqn:lightspeed-n}
+  c_n = \frac{c}{n}\,,
+\end{equation}
+where $n$ is the index of refraction and $c$ is the speed of light in vacuum. Thus $n\geq 1$ always. We'll see how this index gets its name in Sec.~\ref{sec:refraction}. For most media we encounter in our daily lives, $n$ is close enough to $1$ that we can't detect the difference in lightspeed ($n\approx 1.5$ for water, for example, and $n$ is so close to $1$ for air that we usually just use the vacuum speed for light waves traveling in air).
 
-Energy must be conserved, so wavelength is what changes from medium to medium
+But! The product of wavelength and frequency is wave speed, and that rule isn't different depending on the medium the wave propagates through. Instead, we observe that frequency is directly connected to energy, and energy must be conserved; thus, the frequency of a wave will not change as it passes from medium to medium. This means that the wavelength must. Since we've determined $c_n=\lambda_n f$ and $f=c/\lambdas$, by combining with Eq.~(\ref{eqn:lightspeed-n}) we find
+\begin{equation}
+  \lambda_n = \frac{\lambda}{n}\,.
+\end{equation}
+I.e., the wavelength is reduced by the exact same factor as the speed.
+
 
 \end{document}
