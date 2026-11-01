@@ -4,14 +4,81 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Light bends according to its angle of incidence and the medium it's passing through.
 \end{abstract}
 \maketitle
 
-Snell's law.
+Let us now turn to light passing between two different media. This was briefly touched on in Sec.~\ref{sec:wave-description-light}, when we introduced the idea that the local speed of light (in a medium) is $c_n = c/n$, where $n$ was called the index of refraction. Refraction is the bending of light, as the title of this section alludes to, and here we'll derive how it comes about.
 
-Critical angles.
+The bending of light as it passes through different media is something we can easily observe: all one needs is a transparent vessel filled with water. A glass or a sports bottle works well. Then, by looking through the filled vessel, we can see the world beyond appears distorted. This is due to the bending, or refraction, of light rays as they pass through the water. (For reference, water typically has an index of refraction of $n\approx 4/3$.)
 
-Diver's window.
+Let's start with two different media with indices of refraction $n_1$ and $n_2$, respectively. Let the boundary between these media be perfectly flat, and send a ray starting in Medium 1 at this boundary. Some of the light ray is reflected according to our aforementioned law of reflection, but some is transmitted into Medium 2, at some angle not equal to the angle of incidence. The question we wish to answer is: by how much is the ray bent?
+
+\section{Fermat's principle and Snell's law}
+
+We can answer this question by invoking Fermat's principle, named after the French mathematician Pierre de Fermat, and also called the \emph{principle of least time}. Meaning no disrespect to Pierre, the second name is the more useful one, because it explains the principle: light traveling between two points travels the path which completes the journey in the least amount of time.
+
+If the two points are in the same medium, then the fastest path is clearly a straight line. But if the points are in two different media, then the answer is not as immediate. If a ray travels a distance $D$ through a medium, it takes time $D/c_n=Dn/c$ to do so. We would therefore prefer to cover more distance traveling in the medium with a lower $n$, but not so much distance that it overwhelms the benefit gained from the lower $n$. The precise balancing of these competing desires---optimizing the product $Dn$---will let us derive a general law for refraction.
+
+Consider the setup shown in Fig.~\ref{fig:fermat-principle}.
+\begin{figure}
+  \centering
+  %\includegraphics[scale=1.00]{fermat-principle}
+  \caption{Our setup for applying Fermat's principle to derive Snell's law, the law of refraction.}\label{fig:fermat-principle}
+\end{figure}
+We are looking for the path joining two opposite points on a rectangle, bisected by a plane separating the region into two media of different indices of refraction. The horizontal distance of each point from the intermedium boundary is $a$, and the total vertical distance is $b$. Let the point at which the ray crosses the boundary be a height $h$, so that the distance traveled in the first medium is the hypotenuse of a triangle with base $a$ and height $h$ and the distance traveled in the second medium is the hypotenuse of a triangle with base $a$ and height $b-h$. The value of $h$ which minimizes the quantity
+\begin{equation*}
+  t = t_1 + t_2 = \frac{D_1n_1}{c} + \frac{D_2n_2}{c} = \frac{\sqrt{a^2+h^2}n_1}{c} + \frac{\sqrt{a^2+(b-h)^2}n_2}{c}
+\end{equation*}
+is the $h$ an actual ray of light would take.
+
+The mathematical techniques of optimiziation to solve this problem require the use of calculus. Carrying them out tells us that the minimum-time path is achieved when
+\begin{equation*}
+  \frac{hn_1}{c\sqrt{a^2+h^2}} = \frac{(b-h)n_2}{c\sqrt{a^2+(b-h)^2}}\,.
+\end{equation*}
+Note that geometrically, $\sin\theta_1 = h/\sqrt{a^2+h^2}$ and $\sin\theta_2 = (b-h)/\sqrt{a^2+(b-h)^2}$, where $\theta_1$ and $\theta_2$ are the angles of incidence and refraction, respectively. Thus, the minimum-time condition becomes
+\begin{equation}
+  n_1\sin\theta_1= n_2\sin\theta_2\,,
+\end{equation}
+where we have cancelled out the common $c$ denominator. This is known as Snell's law, or the law of refraction. Note that although we originally derived this law assuming the ray passes from Medium 1 into Medium 2, it works just as well in reverse.
+
+The law of refraction tells us that if $n_1>n_2$, it must be that $\sin\theta_1<\sin\theta_2$, and vice versa. Sine always increases as its argument goes from $0$ to $\pi/2$ (or $90^\circ$), which are the least and greatest possible angles of incidence, corresponding to ``head on'' and ``grazing''. Thus if $n_1>n_2$, $\theta_1<\theta_2$; if $n_1<n_2$, $\theta_1>\theta_2$. This is sometimes said as, light ``bends towards the normal'' of the higher-$n$ medium.
+
+\section{Total internal reflection}
+
+There is another phenomenon we can explain with the law of refraction, which is sometimes referred to as the \emph{diver's window}. When underwater and looking up, one can see into the air directly above, but looking off an an angle, eventually one sees only reflections of the bottom of the body of water. Experimentaly, this angle is about $48^\circ$ on either side of the diver. How does this come about?
+
+Return to the law of refraction and note a rewriting:
+\begin{equation*}
+  n_1\sin\theta_1= n_2\sin\theta_2\quad\rightarrow\quad \sin\theta_2 = \frac{n_1}{n_2}\sin\theta_1\,.
+\end{equation*}
+However, as mentioned above, the maximum value sine can take on is $1$, when the corresponding angle is $90^\circ$. Holding $n_1>n_2$ fixed and increasing $\theta_1$, there is some maximum value it can be before $\sin\theta_2$ would have to be greater than $1$---an impossibility, and thus beyond this maximum value of $\theta_1$, no transmission (and refraction) of the light takes place, only reflection. This is known as \emph{total internal reflection}. Since that maximum value occurs at $\sin\theta_2=1$, we can find the \emph{critical angle} as
+\begin{equation*}
+  \theta_c = \arcsin\left(\frac{n_2}{n_1}\right)\,,
+\end{equation*}
+assuming we start in Medium 1 and wish to travel into Medium 2. Any ray of light incident at an angle greater than $\theta_c$ will be reflected back into the medium it started in.
+
+An illustration of rays of light which are refracted, critically refracted, and experiencing total internal reflection are shown in Fig.~\ref{fig:total-internal-refraction}.
+\begin{figure}
+  \centering
+  %\includegraphics[scale=1.00]{total-internal-refraction}
+  \caption{Light rays passing from a medium of higher index of refraction to lower index of refraction. Light rays with an incident angle greater than the critical angle experience total internal reflection, and none of them are transmitted to the lower-$n$ medium.}\label{fig:total-internal-refraction}
+\end{figure}
+For $n_1=4/3$ and $n_2=1$ for the case of light passing from water into air, we find $\theta_c\approx 48.6^\circ$, close to the experimental value quoted above.
+
+In our earlier argument which said that at some point $\sin\theta_2$ had to be greater than $1$, we assumed $n_1>n_2$. If instead $n_2>n_1$, that argument fails; there is no $\theta_1$ so large that it could force $\sin\theta_2$ to be greater than $1$. Similarly, if we try to find a critical angle $\theta_c$ with $n_2>n_1$, the arcsine formula does not return a real number. Put another way, there is no critical angle, and thus no total internal reflection phenomenon, if $n_2>n_1$.
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
 
 \end{document}

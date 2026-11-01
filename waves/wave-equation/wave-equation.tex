@@ -73,14 +73,13 @@ Now, here's the important point linking the two pairs: for both of them to ident
 \end{equation*}
 Good! This is exactly what we wanted. It does have one final wrinkle to iron out: the argument to a sine (or cosine) needs to be dimensionless. Right now, our function has dimension of distance. So we need to divide it by a distance to make it dimensionless. The natural choice for a physical quantity with units of distance for a wave is the wavelength, $\lambda$. Recalling as well that $v=\lambda/T$, this yields $g(t,x)=t/T-x/\lambda$, or
 \begin{equation}\label{eqn:wave-sinusoid}
-  A(t,x) &= A_0\sin\left(2\pi\left[\frac{t}{T}\mp\frac{x}{\lambda}\right]\right)\,.
+  A(t,x) = A_0\sin\left(2\pi\left[\frac{t}{T}\mp\frac{x}{\lambda}\right]\right)\,.
 \end{equation}
 Our $g(t,x)$ function is in the square brackets. We've multiplied it by $2\pi$ to match the natural periodicity of the sine function; this way, if $t$ changes by $T$ or $x$ changes by $\lambda$, the overall argument to the sine will change by $2\pi$. The symbol $\mp$ is shorthand for ``minus or plus'', and when working with this equation, you'll choose one specifically.
 
 But wait! What gives? We only had a $-$ before. Well, that was for propagation in the $+x$ direction, and if you have a wave moving $+x$, it's right to choose the $-$ in the wave function. But there's also the wave moving in the $-x$ direction to consider. We can do the exact same derivation as above, just replacing all $x$ by $-x$, switching the direction (this is called \emph{reflection symmetry}). Then, $-(-x)=+x$, and so for a $-x$-traveling wave, pick the $+$ in the wave function.
 
 The derivation of the $g$-function is illustrated in Fig.~\ref{fig:wave-g-function}.
-
 \begin{figure}
   \centering
   %\includegraphics[scale=1.00]{wave-g-function}
@@ -96,5 +95,9 @@ The derivation of the $g$-function is illustrated in Fig.~\ref{fig:wave-g-functi
     \ldots
   \end{explanation}
 \end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
 
 \end{document}

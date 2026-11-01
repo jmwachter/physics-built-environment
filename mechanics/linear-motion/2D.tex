@@ -4,16 +4,49 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Two one-dimensional motions, combined.
 \end{abstract}
 \maketitle
 
-Vector notation.
+Say we want to throw a ball, but not just straight up or straight down. We need to track its horizontal motion as well as its vertical motion. But since we're in the free-flight assumption, the only acceleration---that due to gravity---is accounted for in the vertical equations of motion. The horizontal equations of motion, in the $x$ coordinate, are very simple:
+\begin{align*}
+  v_x(t) &= v_{0x}\,,\\
+  x(t) &= x_0 + v_{0x}t\,.
+\end{align*}
+Or, the velocity in the horizontal direction is constant! The vertical equations of motion, meanwhile, are \emph{exactly the same} as they were when the only motion was vertical. In this particular case, where the acceleration is a constant, we say that the horizontal and vertical equations of motion are \emph{independent} of one another. This means that their equation of motion solutions don't depend on the initial or current values of the other.
 
-Decomposition into two equations; independence as a separate assumption (true iff no drag, etc.)
+In particular, this means that the time-to-maximum-height equation still holds, as does the time-to-return-to-initial-height equation. So if we were to ask ``how far does an object travel if it's launched over flat ground?'', we can translate that into ``what's the value of $x(t_\text{air})-x_0$?''. We can use the airtime because ``flat ground'' implies that the object will land once $y(t)=y_0$ again, and the ``how far'' tells us that we want the difference of $x(t)$ and $x_0$.
 
-Range equation as building on the free flight section
+Before proceeding, note that instead of talking about the initial velocity's $x$ and $y$ components, $v_{0x}$ and $v_{0y}$, we can instead talk about its initial speed and angle, $v_0$ and $\theta$. This angle is usually taken to be the angle measured counter-clockwise from the $+x$ direction, such that $\theta=0$ is ``entirely in $+x$'' and $\theta=\pi/2$ is ``entirely in $+y$''. You can translate between these two conventions with
+\begin{equation*}
+  v_{0x} = v_0\cos\theta\,,\; v_{0y} = v_0\sin\theta\,,\quad\leftrightarrow\quad v_0 = \sqrt{v_{0x}^2 + v_{0y}^2}\,,\;\theta = \arctan\left(\frac{v_{0y}}{v_{0x}}\right)\,.
+\end{equation*}
 
-Note that going to higher dimensions is straightforward
+Now, plugging in $t=t_\text{air}=2v_{0y}/g$ and defining the \emph{range} as $R=x(t_\text{air})-x_0$:
+\begin{equation*}
+  R = \frac{2v_{0x}v_{0y}}{g} = \frac{2v_0^2\cos\theta\sin\theta}{g} = \frac{v_0^2\sin(2\theta)}{g}\,.
+\end{equation*}
+Note that every one of the three forms of $R$ is equivalent; it's just what information you have and what form you want to work with. The last form is a simplification using the trigonometric identity $\sin(2\theta) = 2\cos\theta\sin\theta$ which will help us answer our next question.
+
+Given this equation, and assuming $v_0$ is fixed, what angle should you launch your object to achieve the maximum possible value of $R$? And, what is that value?
+
+In general, solving such an \emph{extremization} question requires tools from calculus. For our case, we can solve it by inspection. The only free parameter here is the launch angle, $\theta$, and in the third form of $R$ given above, it only appears in $\sin(2\theta)$. The largest value sine can take on is one, which happens at an angle of $\pi/2=90^\circ$. But since the argument here is $2\theta$, the optimal angle must be \emph{half} of that: $\theta = \pi/4 = 45^\circ$.
+
+We can explain this result as follows. A shallower angle puts more of the initial velocity in the $x$ direction and less in the $y$ direction. So the object travels farther horizontally each second, but spends fewer seconds in the air. A steeper angle has the opposite behavior: the object travels less horizontal distance each second, but spends more seconds in the air. Perfectly splitting the difference strikes the right balance between horizontal speed and airtime, and thus maximizes the horizontal distance.
+
+%Symmetry! Shifts! Graphs!
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
 
 \end{document}

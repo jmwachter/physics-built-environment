@@ -54,6 +54,39 @@ We can apply the same procedure to the left- and right-most cases of Fig.~\ref{f
 
 \section{Inverting the rate of change}
 
-\ldots
+The graphical examples above show us how to move ``down'' the rate of change chain, as it were---from position to velocity, from velocity to acceleration. But we're not limited to downwards motion---given acceleration versus time, we can construct velocity; given velocity versus time, we can construct position. The formal mathematical technique here is \emph{integration}, or \emph{antiderivation}, but we'll just need plots and geometry.
+
+To start with, let's rearrange the instantaneous velocity expression:
+\begin{equation*}
+  \vec v\,dt = d\vec s\,.
+\end{equation*}
+This says ``if you travel with a velocity $\vec v$ for a tiny span of time $dt$, you'll move a distance $d\vec s$''. Now consider our velocity versus time plot again. A tiny span in time is like a tiny segment along the horizontal axis; let that be the base of a rectangle, and let the height of the rectangle be the (average) value of $\vec v$ during that tiny time span. Thus $d\vec s$ is like the area of that rectangle.
+
+Repeat this process for sequential tiny spans of time. Then if you add up the areas of all of the rectangles---add up all of the $d\vec s$-es---you'll get the final $\vec s$. Or, $\vec s$ is given by the \emph{area under the curve} of $\vec v$. This generally holds for any relationship like the one between velocity and position; namely, we can find $\vec v$ given some $\vec a$ as the area under the curve in a plot of $\vec a$ versus $t$. This is the essential idea behind the Riemann integral, which is how integration is commonly introduced in calculus.
+
+\begin{warning}
+  When finding the area under a curve, area between the curve and the horizontal axis is treated as positive if the curve is above the axis but negative if the curve is below the axis. Or, you're adding up the areas of rectangles with ``negative height'', thus, ``negative area''.
+\end{warning}
+
+This process is illustrated for a few cases in Fig.~\ref{fig:velocity-time-plots-integration}.
+
+\begin{figure}
+  \centering
+  %\includegraphics[width=\linewidth]{velocity-time-plots-integration}
+  \caption{Velocity versus time for various types of motion. The position at each time $t$ is obtained as the area under the velocity curve up to time $t$.}\label{fig:velocity-time-plots-integration}
+\end{figure}
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
 
 \end{document}

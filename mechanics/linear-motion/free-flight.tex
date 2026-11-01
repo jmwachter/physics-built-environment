@@ -4,16 +4,96 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Motion with gravity as the only source of acceleration.
 \end{abstract}
 \maketitle
 
-Discuss pointlike approximation.
+A simple but illustrative example of the constant-acceleration kinematics equations is when we assume we're near the surface of the Earth (or other planetary object) and the only thing changing the object's state of motion is gravity.
 
-Dropping objects
+\begin{definition}\index{Free flight}
+  Free flight describes the motion of an object when the acceleration is the constant acceleration due to gravity. That acceleration therefore points downwards and has magnitude $g$.
+\end{definition}
 
-Tossing objects both up and down
+While this model works well for a lot of objects, like thrown balls and dropped markers, you might immediately object to its general applicability. Dropping a sheet of paper, for example, one immediately sees that there must be other sources of acceleration present---the sheet falls much more slowly than the marker, and so their accelerations must be different. This distinction is sometimes explained by saying we neglect air resistance. This is true, but why are we neglecting air resistance?
 
-Symmetry! Shifts! Graphs!
+\begin{definition}\index{Pointlike approximation}
+  When we ignore the details of an object's shape and physical size, accounting only for its mass, we say we are taking the \emph{pointlike approximation} for that object.
+\end{definition}
+
+This is why we can neglect air resistance: we're pretending there's no physical extent to our objects, so there's nothing to resist the motion through the air! Such pretense is maybe defensible for a ball, but clearly wrong for a sheet of paper. And even for the ball, it only applies at low speeds. But that's okay---we're starting with a simple model which more advanced work can build on.
+
+\section{Entirely vertical motion}
+
+Let's begin with an object which only moves up or down. We'll adopt the convention that up is the positive $y$ direction and down is the negative $y$ direction. So our constant-acceleration kinematics equations become
+\begin{subequations}\begin{align}
+  v_y(t) &= v_{0y} - gt\,,\\
+  y(t) &= y_0 + v_{0y}t - \frac12 gt^2\,.
+\end{align}\end{subequations}
+Note that since we're working with the \emph{components} of the acceleration, position, and velocity vectors, we don't use the arrow hats. Our convention tells us that positive values point up and negative values point down.
+
+Now take the case of a dropped object. ``Dropped'' implies ``from rest'', meaning $v_{0y}=0$. We use our freedom to set our zero point of position to say that $y=0$ means ``on the ground'', and so $y_0$ is the height we drop the object from. Now,
+\begin{align*}
+  v_y(t) &= - gt\,,\\
+  y(t) &= y_0 - \frac12 gt^2\,.
+\end{align*}
+The interpretation of these equations is: the object starts at rest ($v_y(0)=0$) and falls down, increasing its speed as it does. You can see this by plugging in any value of $t>0$: $v_y(t)<0$, and more negative the larger $t$ gets; and $y(t)<y_0$, meaning the object is lower than it started.
+
+We might want to know how long such an object will fall for before hitting the ground. Put another way, we want to know the $t$ at which $y(t)=0$. We apply this condition to the second equation above and solve:
+\begin{equation*}
+  0 = y_0 - \frac12 gt^2\quad\rightarrow\quad \frac12 gt^2 = y_0\quad\rightarrow\quad t^2 = \frac{2y_0}{g}\quad\rightarrow\quad t = \sqrt{\frac{2y_0}{g}}\,.
+\end{equation*}
+This result tells us that as the starting height increases, the time it takes for the object to fall also increases. But it increases as the square root of the starting height, meaning that an object which starts four times higher than another will only take twice as long to reach the ground.
+
+We might also want to know how high an object will go if it's thrown straight up into the air, and how long it takes to get there. Now we're asking two questions, and so we'll need both equations to answer them. Let's assume we know the initial velocity in this case---the speed at which we release the object, pointing straight up---and the initial height.
+
+Grab a nearby object and toss it, as straight up as you can. Watch its motion carefully. At the very top of the object's motion---the point we're interested in---it is, if for just an instant, at rest. As the object moves upwards, $v_y(t)>0$; as the object moves downwards, $v_y(t)<0$. In-between moving upwards and moving downwards, it must be that $v_y(t)=0$.
+
+This is the condition we want to solve for. Plug it in to our first kinematic equation and solve:
+\begin{equation*}
+  0 = v_{0y}-gt\quad\rightarrow\quad gt = v_{0y}\quad\rightarrow\quad t = \frac{v_{0y}}{g}\,.
+\end{equation*}
+This gives us the \emph{time to maximum height}, sometimes written as $t_\text{max}$. And now that we know it, finding the maximum height is as straightforward as plugging this expression into the second kinematic equation: $y_\text{max} = y(t_\text{max})$. So,
+\begin{equation*}
+  y_\text{max} = y_0 + v_{0y}\left(\frac{v_{0y}}{g}\right) - \frac12 g\left(\frac{v_{0y}}{g}\right)^2 = y_0 + \frac{v_{0y}^2}{g} - \frac12 g\frac{v_{0y}^2}{g^2} = y_0 + \frac{v_{0y}^2}{g} - \frac{v_{0y}^2}{2g} = y_0 + \frac{v_{0y}^2}{2g}\,.
+\end{equation*}
+This is sometimes rewritten in ``max change in height'' form, $\Delta y_\text{max} = y_\text{max}-y_0$, as
+\begin{equation*}
+  \Delta y_\text{max} = \frac{v_{0y}^2}{2g}\,.
+\end{equation*}
+
+Now, here's a fun observation. We solved above for the time it took a dropped object to reach the ground, and we solved here for the time it took a tossed object to reach its zenith. Now we're going to show that these times are \emph{exactly the same!}
+
+To do this, note that for the thrown object, $t_\text{max} = v_{0y}/g$ and so $v_{0y} = gt_\text{max}$. Substituting this into the $\Delta y_\text{max}$ expression gives
+\begin{equation*}
+  \Delta y_\text{max} = \frac{g^2t_\text{max}^2}{2g} = \frac{gt_\text{max}^2}{2}\quad\rightarrow\quad t_\text{max} = \sqrt{\frac{2\Delta y_\text{max}}{g}}\,.
+\end{equation*}
+Then, note that for the dropped object, $\Delta y_\text{drop} = -y_0$ (since the final height is $0$), so we can write $t_\text{drop}=\sqrt{-2\Delta y_\text{drop}/g}$. Finally, observe that $\Delta y_\text{drop}$ and $\Delta y_\text{max}$ represent the same change in height, just in opposite directions---``fall from three meters'' versus ``tossed up three meters'', for example. So if we're thinking of motion along the same vertical span of distance, $\Delta y_\text{drop}=-\Delta y_\text{max}$. Thus $t_\text{drop}=t_\text{max}$.
+
+This completes the proof. You should now be able to show that the initial velocity of the tossed object is the same in magnitude but opposite in direction as the final velocity of the dropped object. (Hint: both should go like $gt$, but are the signs the same?)
+
+This is an example of \emph{symmetry}. A drop is like a toss in reverse, and so swapping ``initial'' and ``final'' labels, and judiciously changing signs, lets us change from one type of motion to another.
+
+Another example of symmetry is this: say we toss an object straight up, and now we want to know how long it will take before the object returns to its initial height. In equations, we want to find the time(s) at which $y(t)=y_0$. Plugging in $t=0$ gives one (obvious) solution. The other solution we can get by writing the vertical position equation as
+\begin{equation*}
+  y(t) = y_0 + t(v_{0y} - \frac12 gt)
+\end{equation*}
+and solving for $0=t(v_{0y} - \frac12 gt)$. The $t=0$ solution, already discussed, is one way to make this term zero; the other is if the term in parentheses is zero, or
+\begin{equation*}
+  $0 = v_{0y} - \frac12 gt\quad\rightarrow\quad \frac12 gt = v_{0y}\quad\rightarrow\quad t = \frac{2v_{0y}}{g}\,.
+\end{equation*}
+How is this an example of symmetry? Because we didn't have to do any math to get that answer! Instead, note that the question we're asking is ``how long does it take a tossed object to get up to its maximum height, then fall back down from that maximum height?''. But that's just ``time to reach maximum height, plus time to drop'', or $t_\text{max}+t_\text{drop}$. Since those times are equal, the result is just double either one of them, exactly as we found. This time is sometimes called \emph{airtime}, $t_\text{air}$.
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
 
 \end{document}

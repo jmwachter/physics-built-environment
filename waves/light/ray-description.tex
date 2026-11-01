@@ -4,12 +4,61 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Travel along straight paths until the medium changes.
 \end{abstract}
 \maketitle
 
-Photons and photon paths/ray diagrams. Photon energy?
+We started with light as described by \emph{wave optics}, building on the wave equation ideas developed throughout this part of the text. But for light, there's also an incredibly useful description in \emph{geometric optics}. This short section serves as a transition into the geometric optic model.
 
-Reflection, very simply. Ray laws?
+Geometric optics treats light like a ray in the geometric sense of a straight, half-infinite line: a well-defined starting point, but no ending point. Here the idea is that light, once emitted by some source, travels in a straight line forever. The image of the sun's rays, either as drawn in a child's illustration or piercing through the clouds, is an apt comparison.
+
+Importantly, the ray description rarely illustrates all possible paths of all light leaving a source. What is drawn is a representative set of light-paths from the source, sufficient to explain the physics of interest. Some illustrations are shown in Fig.~\ref{fig:ray-illustration} for a pointlike source, a diffuse circular source, and a far-away source.
+\begin{figure}
+  \centering
+  %\includegraphics[scale=1.00]{ray-illustration}
+  \caption{The ray description of light illustrated for a local point source (left), a diffuse source (center), and a distant source (right).}\label{fig:ray-illustration}
+\end{figure}
+Note that taking, for example, the point source illustrated, the number of lines chosen leaving the source is more or less arbitrary. I could have drawn it with twice the number of lines, or half, and not changed the underlying message: Light is leaving this source and moves radially outwards equally in all directions. Similarly, the number of lines drawn
+
+The diffuse source in the center warrants some additional discussion. Here, the central idea is that every location on the surface of a diffuse source acts like it's a point source, sending light in all directions. This is how most sources of light we interact with behave---if every point on an object's surface only sent light out directly away from the surface, we'd only be able to see the parts of the surface pointing directly towards us. We'll revisit this when we talk about scattering below.
+
+\section{Reflection}
+
+Of course, light rays aren't really half-infinite. They eventually strike some object or surface and are absorbed, reflected, or scattered. The case of absorption we won't get into except in passing below, and to note that it's how light is collected by our retinas and converted to electrical signals which are interpreted by our brains as images. The case of reflection we'll cover the essentials of now, and in more detail in Sec.~\ref{sec:lenses-mirrors}.
+
+The basic law of reflection is very simple: for a ray incident on a perfectly reflective surface, such as a mirror, \emph{the angle of incidence is equal to the angle of reflection}, with reference to the tangent line of the surface at the point of contact. This is shown in Fig.~\ref{fig:law-reflection}.
+\begin{figure}
+  \centering
+  %\includegraphics[scale=1.00]{law-reflection}
+  \caption{The law of reflection for a ray of light incident on a flat reflective surface (left) and a curved reflective surface (right).}\label{fig:law-reflection}
+\end{figure}
+Note that the angle of incidence is defined with respect to the \emph{normal}, or, the line perpendicular to the reflective surface. Thus, $\theta_i=0$ is ``head-on'', or, a ray traveling directly into the surface. In such a case, the ray bounces straight back along the path it traveled in along.
+
+%Many surfaces are reflective, but not perfectly so. In such cases, the reflected ray is split into many different directions, as in a scattering process disucssed below, but still following the same general direction of the perfect-reflection angle of reflection.
+
+\section{Scattering}
+
+If a surface is not reflective, then incident light is instead scattered. In the case of a perfectly diffuse surface---a good approximation to most matte or non-reflective surfaces we encounter---then upon contact, the ray is split into many rays and sent in all directions. Or, the point of contact between the incident ray and the surface acts like a new point source from which the scattered light is emitted.
+
+Scattering is how most light interacts with most objects around us, as illustrated in Fig.~\ref{fig:ray-scattering}.
+\begin{figure}
+  \centering
+  %\includegraphics[scale=1.00]{ray-scattering}
+  \caption{Scattering of a ray of light by a diffuse surface.}\label{fig:ray-scattering}
+\end{figure}
+Note that although the total intensity of the light is maintained, the color of the light is affected during the scattering process. Certain wavelengths of incident light are more strongly absorbed than others, and the less-absorbed wavelengths are the ones which are then emitted. It's these less-absorbed wavelengths to which we ascribe the color of an object---if we were to send light of all (visible) wavelengths at a ``blue'' object, then all wavelengths except the blue wavelengths (say, $600\,\text{nm}$ or so) are strongly absorbed, and the blue-wavelength rays are what are re-emitted as scattering.
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
 
 \end{document}
