@@ -4,14 +4,98 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Interference in two or more dimensions
 \end{abstract}
 \maketitle
 
-Two-slit experiment; derive from interference principles. Talk about approximations for different regimes.
+When discussing the general principles of waves and interference, we stuck to one-dimensional waves. Now we'll extend this idea to two dimensions and see that the same principles apply. Even though we'll do this in the context of light waves, it should be emphasized that interference for waves moving in more than one dimension applies to any wave motion. Diffraction-type effects specifically can be seen in certain harbors, when water waves diffract around jetties.
 
-N-slit case and diffraction gratings.
+A general principle for interference can be stated as follows. Consider two identical waves which start \emph{in phase}; therefore, if they were combined, they would be undergoing total constructive interference. Now let the two waves travel different distances before they overlap and thus combine by the superposition principle. Because the wave's phase necessarily advances as it travels, a difference in distances traveled \emph{might} translate into a difference in phase, meaning that the waves might undergo total destructive interference, total constructive interference, or something in-between.
 
-Application to blue jay and other animal coloration; connection to design?
+Define the difference in distances to be $\Delta L$, the \emph{path length difference}. Now, compare the difference in distances to one wavelength of the wave: $\Delta L/\lambda$. If this value is an integer value, then the two waves remain in phase---one might be a full cycle ahead of or behind the other, or two, or ten, but the periodicity of the wave function means that only relative differences matter. Thus they totally constructively interfere. In the context of light waves, this results in a bright spot.
+
+If the value is a half-integer value---$\pm 1/2$, $\pm 3/2$, and so on---then the waves are now perfectly out of phase. Thus they will undergo complete destructive interference, which in the context of light waves, results in a dark spot.
+
+\section{The two-slit experiment}
+
+Take a monochromatic light source of wavelength $\lambda$ and shine it at a screen; on the far side of a screen, place a wall at a distance $D$ from the screen. Cut two small slits into this screen, separated by a distance $d\gg\lambda$, and ensure that the slits themselves have a width $\lesssim\lambda$. With such a setup, we may invoke the following:
+
+\begin{definition}\index{Huygens--Fresnel principle}
+  The \emph{Huygens--Fresnel principle} states that each point along a wavefront may be treated as a spherical point source of further wave motion.
+\end{definition}
+
+As with the spherical sources we discussed in Sec.~\ref{sec:sound-level}, the waves are emitted equally in all directions. Graphically, we represent a spherical point source as a dot (the source itself) surrounded by equally-spaced concentric circles, representing the peaks of the waves being sent out by the source. By necessity of static images, this represents a time slice of the motion, but we could animate it by making the concentric circles all grow in radius at the same rate.
+
+The Huygens--Fresnel principle we apply here to the slits themselves. As the light shines onto the small slits, all propagation is blocked except for the small portion which lines up perfectly with the slits plus very near neighbors which bend around the edges of the slits. Thus the propagation of the light on the far side of the screen is the propagation of two spherical point sources, initially in phase (because the light was in phase when it left the original source), separated by a distance $d$.
+
+An animated example of two-slit diffraction can be seen in Fig.~\ref{fig:two-slit-gif}.
+\begin{figure}
+  \centering
+  %\includegraphics[width=\linewidth]{two-slit-gif}
+  \caption{An animation of two-slit diffraction and subsequent inteference patterns projected onto a far wall. The color of each point indicates the amplitude of the wave, with red and blue indicating maximum positive and negative extent of the wave, respectively.}\label{fig:two-slit-gif}
+\end{figure}
+Note that there are points of maximum constructive and destructive interference throughout the space, but for light, we can only observe what patterns reach the wall. There we see alternating bright and dark spots. We can explain their spacing using the interference principle introduced above.
+
+Let $y=0$ be the point on the wall equidistant from the two slits, and so $\Delta L=0$. This explains the bright spot seen at this point. In slightly more detail, we can show using Pythagoras' theorem that the path length from either slit to the $y=0$ point is $\sqrt{(d/2)^2+D^2}$, and so when the waves from the slits arrive there, they're still in phase.
+
+Now, begin to move along the wall in the $+y$ direction. Now one of the slits gets slightly closer, and the other gets slightly farther away. The path length difference becomes nonzero, and once we reach $\Delta L=\lambda/2$, we'll find our first dark spot---total destructive interference. Again using Pythagoras' identity, this occurs when
+\begin{equation*}
+  \Delta L = \frac{\lambda}{2}\quad\rightarrow\quad \sqrt{(y+d/2)^2+D^2} - \sqrt{(y-d/2)^2+D^2} = \frac{\lambda}{2}\,.
+\end{equation*}
+This is a rather non-trivial equation to solve! We can make things simpler with an approximation commonly used in physics:
+\begin{equation*}
+  (1+\epsilon)^q \approx 1+n\epsilon\qquad\text{if}\,\epsilon\ll 1\,.
+\end{equation*}
+This says that any power of $1+x$ is well-approximated, very close to $1$, by a straight line whose slope is the power in question.
+
+If we let $\epsilon = ((y\pm d/2)/D)^2$, valid so long as $D\gg d$ and $D\gg y$, then with $q=1/2$ we apply our approximation and find
+\begin{align*}
+   \sqrt{(y+d/2)^2+D^2} &= D\sqrt{1+\left(\frac{y+d/2}{D}\right)^2} \approx D\left[1+\frac12\left(\frac{y+d/2}{D}\right)^2\right] = D + \frac{y^2+d^2/4+yd}{2D}\,,\\
+   \sqrt{(y-d/2)^2+D^2} &= D\sqrt{1+\left(\frac{y-d/2}{D}\right)^2} \approx D\left[1+\frac12\left(\frac{y-d/2}{D}\right)^2\right] = D + \frac{y^2+d^2/4-yd}{2D}\,.
+\end{align*}
+Taking the difference, everything except for the $\pm yd/2D$ terms cancels. Thus, we're looking for the case where $yd/D = \lambda/2$ to find our first dark spot.
+
+But note that the left-hand side is just our estimate of $\Delta L$, the path length difference! We can apply it regardless of which bright or dark spot we're looking for. In general,
+\begin{equation}\label{eqn:two-slit-1}
+  \frac{yd}{D\lambda} = \frac{n}{2}
+\end{equation}
+gives the position of a bright spot for $n$ even and the positionof a dark spot for $n$ odd. Finally, note $y/D = \tan\theta$ for $\theta$ the angle pointing from the spot on the screen in-between the slits to our $y$ location; then,
+\begin{equation}\label{eqn:two-slit-2}
+  \frac{d\sin\theta}{\lambda} = \frac{n}{2}
+\end{equation}
+finds the angular position of the bright and dark spots. This second form is a better approximation for larger $n$, since sine is a non-linear function and we can observe the spacing between the bright and dark spots steadily grows.
+
+\section{Many slits and diffraction gratings}
+
+We can generalize the two-slit setup above to any number of slits and conduct a similar sort of analysis of where the bright and dark spots fall. Interestingly, if we're only interested in the bright spots, the result doesn't change: the angle $\theta_m$ associated with the $m$th bright spot is given by
+\begin{equation*}
+  \sin\theta_m = \frac{m\lambda}{d}\,.
+\end{equation*}
+Here, it is assumed that the many slits are all regularly spaced a distance $d$ away from one another. 
+
+If instead of light being shone onto a screen with slits cut into it, we shine light onto a surface which is grooved with regular spacing $d$, then upon reflecting off that surface a similar effect to diffraction arises. Such a grooved structure is called a \emph{diffraction grating}, and you likely have one close at hand: the LCD display of a phone has small, regularly-spaced structures which, under the right conditions, diffract incident light, as shown in Fig.~\ref{fig:cell-phone-diffraction}.
+begin{figure}
+  \centering
+  %\includegraphics[width=\linewidth]{cell-phone-diffraction}
+  \caption{The fine structure in a phone's screen acts like a diffraction grating. Since the angle of diffraction is wavelength-dependent, the colors of white light are bent differently and a rainbow effect is seen.}\label{fig:cell-phone-diffraction}
+\end{figure}
+Because the angle of diffraction depends on the wavelength of the light, and becuase white light is a mixture of all colors of light, each with different wavelengths, diffraction of white light leads to a separation effect. The diffracted light is seen as a rainbow, with red light (long wavelength) showing up at larger angles than blue light (short wavelength).
+
+This effect is seen in nature, as well. The blue color of the blue jay is something of an optical trick: the jay's feathers contain microscopic structures in a regular pattern which separate light out---diffract it, just as we saw with the phone screen---and reflect back only the blue. And muscle fibers, in certain cases, are able to act as diffraction gratings! This is one reason why deli meat might appear to have a rainbow sheen on it---the white light is diffracted and bounced back differently depending on its wavelength. Interesting, but still a bit disturbing to see a rainbow slice of ham.
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
+
+\end{document}
 
 \end{document}

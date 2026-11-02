@@ -4,14 +4,49 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Varying the path length of a light wave enhances some colors while suppressing others
 \end{abstract}
 \maketitle
 
-Derive the face-on case. Get a better explanation for phase shift vs no phase shift on reflection.
+Following directly on from the example of the blue jay, we might be tempted to ascribe diffraction to all sorts of spectacular colors seen in nature. Staying in the avian world, can the iridescence of a peacock be explained by diffraction? No---but it \emph{can} be explained by interference! This different mechanism, the \emph{thin film effect}, still relies on the same idea of two waves which travel different distances meeting up again, and so we'll still rely on
+\begin{equation*}
+  {\Delta L}{\lambda} = \frac m2
+\end{equation*}
+(where $m$ is an integer) to find total contructive ($m$ even) and total destructive ($m$ odd) interference.
 
-Give the ``grid of possibilities''.
+The name, \emph{thin film}, might give a hint as to the origin of this effect. To explain it, we need three different media, with indices of refraction (as discussed in Sec.~\ref{sec:wave-description-light}) $n_1$, $n_2$, and $n_3$ respectively. Assume, without loss of generality, that the wave of light starts in Medium 1, then travels into Medium 2,then travels into Medium 3. The situation is illustrated in Fig.~\ref{fig:thin-film}
+\begin{figure}
+  \centering
+  %\includegraphics[scale=1.00]{thin-film}
+  \caption{A light wave passes face-on from Medium 1 through Medium 2 to Medium 3, with reflections and transmissions occuring at both boundaries.}\label{fig:thin-film}
+\end{figure}
 
-Point out that not-face-on effectively increases the path length!
+But! When the wave strikes the interface between Medium 1 and Medium 2, something important happens: some of the wave is transmitted, and some of the wave is reflected. (This reflection is why you can see a ghostly image of yourself in a window you're looking through, in the right circumstances.) Then the same thing happens at the interface between Medium 2 and Medium 3. So back in Medium 1, what we see bounce back is not one wave, but \emph{two}: the reflected wave from the 1--2 boundary, and the reflected wave from the 2--3 boundary.\footnote{There's even more reflection going on here! The wave reflected from the 2--3 boundary, when it strikes the 2--1 boundary, has some of it transmitted and some of it reflected, which then goes back to the 2--3 boundary, then back to the 2--1 boundary...but each reflection weakens the amplitude of the light, and so we can safely ignore this formally infinite sequence of reflections.} These waves have traveled different distances, thus $\Delta L\neq 0$, thus the possibility for interference effects!
+
+There are two considerations to make before writing any equations out. One we've seen before: the speed of light changes depending on the medium's index of refraction, as $c_n=c/n$. And so too does the wavelength of the light propagating in that medium change, as given in Eq.~(\ref{eqn:lambda-n}): $\lambda_n = \lambda/n$. So our path length difference must be calculated not in terms of $\lambda_n$, not $\lambda$.
+
+That's one modification. The second is more novel to us. When light reflects off of a boundary between two media, if it's passing from a lower index of refraction medium to a higher index of refraction medium, it picks up a half-wavelength phase shift upon reflection. That is, it moves one hundred and eighty degrees out of phase! In the other case---passing from high index of refraction to low---no such phase shift occurs.
+
+Now we can write our equation. Assume $\lambda$ is the wavelength of the light in Medium 1, usually assumed to be air (with $n_1=1$). Let $d$ be the thickness of the Medium 2 layer, such that the physical path length difference is $2d$. Then, if a phase-shifting reflection occurs, we must add an effective $\lambda/2$ to the path length difference. So we have $\Delta L=2d$ if no phase-shifting reflection occurs, and $\Delta L=2d+\lambda/2$ if it does. So,
+\begin{equation}
+  \frac{2dn}{\lambda} = \frac m2\quad\rightarrow\quad d = \frac{m\lambda}{4n}\,,\\
+  \frac{2dn+\lambda n/2}{\lambda} = \frac m2\quad\rightarrow\quad d = \frac{(m-1)\lambda}{4n}\,.
+\end{equation}
+lets us predict the thickness of the ``film'' of Medium 2 necessary to produce total constructive or destructive interference for light of a given wavelength. Since $m$ can be any positive integer value, there are in fact many thicknesses for any wavelength which could lead to a thin-film effect. Very often we just consider the thinnest cases, $m=1$ or $m=2$ as appropriate. We maintain our original interpretation of $m$ even giving constructive interference, and $m$ odd giving destructive interference.
+
+Because the two cases---with or without a phase shift on reflection---differ only in if there's an $m$ or an $m-1$ present, we observe a nice symmetry in this result: a thickness which would lead to total \emph{constructive} interference for a phase-changing reflection is the same as a thickness which could lead to total \emph{destructive} inference for a non-phase-changing reflection.
+
+We close by noting that this derivation was done assuming a face-on incidence of the light wave. That's in part to make the analysis simpler, and in part because we haven't yet covered what would happen when light strikes a boundary between two media at an angle---we'll cover it in the next section. But we point out now that if the light does come in at an angle, the path length difference due to passing through Medium 2 and back again is longer, just like it's faster to cross a street by walking straight across it than walking across at an angle. This angular dependence helps explain the rainbow effect in oil slicks: depending on the path the light took to reach your eyes, it entered and exited the oil film at a different angle, and thus different wavelengths of light are enhanced or suppressed.
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
 
 \end{document}

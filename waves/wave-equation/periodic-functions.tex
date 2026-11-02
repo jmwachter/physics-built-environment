@@ -8,7 +8,7 @@
 \end{abstract}
 \maketitle
 
-Before we discuss waves, here's a refresher on periodic functions, particularly trigonometric functions. If you're comfortable with sine, cosine, and their relationships, you can skim the later parts of this section or skip them entirely.
+Before we discuss waves, we should discuss periodic functions. Many of the periodic functions we discuss will be trigonometric functions, so you may wish to review Sec~\ref{sec:trig} for a refresher.
 
 \section{Properties of periodic functions}
 
@@ -31,10 +31,12 @@ In addition, the rate of change of a periodic function with respect to the perio
 
 \section{Trigonometric functions}
 
-Perhaps the most commonly-encountered periodic functions are the trigonometric functions sine and cosine, $\sin(x)$ and $\cos(x)$. The period for these functions is $2\pi$: $\sin(x-2\pi)=\sin(x)=\sin(x-2\pi)$ for any value of $x$ (and so on for larger shifts in either direction). Cosine and sine are themselves shifted copies of each other, but a quarter-period different: $\cos(x)=\sin(x+\pi/2)$ or equivalently $\sin(x)=\cos(x-\pi/2)$.
+Perhaps the most commonly-encountered periodic functions are the trigonometric functions sine and cosine, $\sin(x)$ and $\cos(x)$. The period for these functions is $2\pi$: $\sin(x-2\pi)=\sin(x)=\sin(x-2\pi)$ for any value of $x$ (and so on for larger shifts in either direction). Cosine and sine are themselves shifted copies of each other, but a quarter-period different: $\cos(x)=\sin(x+\pi/2)$, or equivalently $\sin(x)=\cos(x-\pi/2)$.
 
-Some other useful properties of sine and cosine include: \ldots
+We often work with functions where the argument is not simply $x$, but rather a combination of variables, in which case the periodicity is a bit more involved. Consider by way of example $\sin(2\pi f)$, where $f$ is now our variable. This is like $\sin(x)$ but with $x=2\pi t$. Now, if $t$ changes by $\pm 1$, $\pm 2$, etc., $x$ changes by $\pm 2\pi$, $\pm 4\pi$, and so on. We therefore say that the periodicity is one.
 
-Some trig rules which are useful here (shifts, reflections, multiplication...)
+As an even more involved example, consider $\sin(2\pi t/T)$, where $T$ is a constant and $t$ is the variable. Now this is like $\sin(x)$ with $x=2\pi t/T$. But our outlook has not changed: we want to know when $x$ has changed by multiples of $2\pi$, which is now equivalent to $t$ changing by multiples of $T$. You can check that $t$ changes by $\pm T$, $\pm 2T$, and so on, $x$ changes $\pm 2\pi$, $\pm 4\pi$, etcetera. So now the periodicity is $T$.
+
+Thus we can have arbitrarily complicated functions as the argument to our sines and cosines, as long as we remember that we're looking for changes in multiples of $2\pi$ for the entire argument.
 
 \end{document}
