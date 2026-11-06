@@ -4,14 +4,45 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Force accumulated over time.
 \end{abstract}
 \maketitle
 
-Force accumulated over a time
+When defining work done by a force, we allowed the force to act over a distance and added up all of those effects. However, we can just as well think about adding up the effect of the force at each instant in time. This has the advantage of being a bit simpler than the work equation: in each tiny slice of time $dt$, the force has some value $\vec F$, and upon adding up all of the tiny products $\vec F\,dt$ we obtain the \emph{impulse},
+\begin{equation}
+  \vec I = \vec F_\text{avg}\Delta t\,,
+\end{equation}
+where $\Delta t$ is the length of the total time span and $\vec F_\text{avg}$ is the average value of the force over that time span. If the force is constant, $\vec F = \vec F_\text{avg}$. If $\Delta t$ is a very short period of time, we can use $\vec F_\text{avg}\approx \vec F$ to good accuracy. This is how the impulse equation is often used (and probably how it got its name): thinking about the effect of short but strong interactions, such as a foot kicking a ball, on the motion of an object.
 
-Give the equation
+So, what is the impulse? Another way to write the impulse equation is to note that $\vec F\,dt = d\vec I$, and so
+\begin{equation}
+  \frac{d\vec I}{dt} = \vec F\,.
+\end{equation}
+By the techniques of Sec.~\ref{sec:rates-of-change}, this means that if we know the force as a function of time, we can find the area under its curve to get $\vec I$. But we also know that this area under the curve usually represents the \emph{change} in some quantity. So, what change does the impulse represent?
 
-Impulse must be equal to a change in...what?
+To answer this, now treat $\vec F$ as the net force acting on an object, and recall $\vec F_\text{net} = m\vec a$. Recall also that $\vec a = d\vec v/dt$. So,
+\begin{equation*}
+  \vec F_\text{net} = m\frac{d\vec v}{dt}\quad\rightarrow\quad m\,d\vec v = \vec F_\text{net}\,dt\,.
+\end{equation*}
+Now, if we accumulate these tiny values over a span of time, the right-hand side is just the impulse discussed above. The right-hand side becomes $m\Delta\vec v$. That is,
+\begin{equation}
+  \vec I = m\Delta\vec v\,.
+\end{equation}
+So we have another connection to kinematics: a force, applied over some period of time, can change the state of motion of an object.
+
+The work approach and the impulse approach to how forces affect a system's state of motion are complementary---regardless of which one you use, you'll predict the same physical outcomes. It's just a matter of what information you have on hand and what approach is simpler for the problem you're studying.
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
 
 \end{document}

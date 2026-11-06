@@ -4,22 +4,122 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Reflection and refraction combined.
 \end{abstract}
 \maketitle
 
-Ray tracing in detail for a simple lens shape.
+Now that we understand the geometric rules for reflection and refraction---what angles to draw light rays at given a boundary between two media---we are equipped to discuss two of the most widespread applications of geometric optics: lenses, and mirrors.
 
-Lensmaker's equation.
+The loose distinction is as follows. For lenses, we're concerned with the refracted (transmitted) rays; we imagine the lens material, be it glass or plastic or something else, to be transparent and to let the majority of the light pass through, albeit with its trajectory changed. For mirrors, we're concerned with the reflected rays; the mirror is effectively opaque to light and nothing passes through.
 
-Convex vs concave lenses.
+%discuss: lenses in art & architecture include ``focus the light on this point'' (U.S. soldier's memorial?), ``oops I set this house on fire''
+%discuss: mirrors in art & architecture include things like Cloud Gate in Chigago and The Shard (beam) in London
 
-Magnification, real and virtual images, applications.
+\section{Lenses}
 
-Ray tracing in detail for a simple mirror shape.
+The case of lenses is a bit more involved, so let's tackle it first. We'll begin with a simple \emph{thin lens}, here meaning that the thickness along the direction the light passes through is much less than the width or height of the lens in the perpendicular plane. Now let the lens have a lenticular shape, like two gently-curving bumps placed back-to-back, as shown in Fig.~\ref{fig:convex-lens}.
+\begin{figure}
+  \centering
+  %\includegraphics[scale=1.00]{convex-lens}
+  \caption{A thin convex lens, with some example rays coming from the left being refracted. All refracted rays pass through a special point known as the \emph{focus} of the lens.}\label{fig:convex-lens}
+\end{figure}
 
-Convex vs concave mirrors.
+We assume all of our rays are traveling horizontally to start with---this is the same plane wave assumption we used in Sec.~\ref{sec:diffraction}, just in the language of rays. A ray which strikes the lens square in the middle has an angle of incidence of zero, and thus is not refracted. It continues on in a straight line. A ray which strikes the lens a bit above the middle has a small angle of incidence---remember, $\theta_i$ is measured relative to the perpendicular direction of the interface between the media!---and thus has a small refracted angle. The farther above the middle our ray strikes the lens, the more it is refracted.
 
-Applications.
+The art in lensmaking is to make the curvature of the lens just right so that regardless of how it strikes the lens, every refracted ray meets at a single point on the far side of the lens. This point is called the \emph{focus} of the lens, and the distance from the center of the lens to the focus is called the \emph{focal length}. The utility of this coincidence of rays is shown in the left-hand panel of Fig.~\ref{fig:convex-lens-image}, where a pointlike source on the left-hand side of the lens is reconstructed on the right-hand side of the lens.
+\begin{figure}
+  \centering
+  %\includegraphics[scale=1.00]{convex-lens-image}
+  \caption{(Left panel) A thin convex lens with a point source on the left reconstructs an image of the point source on the right. (Right panel) A thin convex lens with an object on the left creates an image of that object on the right, although the orientation and size may be altered.}\label{fig:convex-lens-image}
+\end{figure}
+Now, we see the symmetric rule to the one illustrated in Fig.~\ref{fig:convex-lens}. There, a ray horizontal on the left-hand side was bent through the focus on the right-hand side. Now, it must also be that a ray which passes through the focus on the left-hand side becomes horizontal on the right-hand side. Thus by tracing two rays from any point source---one horizontal, and one passing through the near-side focus---we can find where the image of that point source is reconstructed on the far side based on where the refracted rays meet up.
+
+Since an object emitting light via scattering (as with most objects we see) is like a collection of pointlike sources in the shape of the object, an object on one side of a lens can be reconstructed on the far side of the lens, as illustrated in the right panel of Fig.~\ref{fig:convex-lens-image}. Such a reconstruction is called an \emph{image} (of the object); it is, loosely, what one sees when looking through the lens at the object (and later, looking into a mirror which reflects the object). Trace the rays from any point on the original object to see that it matches the corresponding point on the image! You may notice that this reconstructed image is both a different size \emph{and} flipped upside-down compared to the original. We'll discuss these effects more below.
+
+\subsection{Concavity vs. convexity}
+
+Our analysis above made two assumptions about the lens: that it was thin, and that it was \emph{convex}, meaning that it ``bulged out'', being thinnest at the edges and thickest in the middle. This is the classic lens design (and indeed ``lenticular'' as an adjective refers to this shape). However, we can also design \emph{concave} lenses, meaning that they're thickest at the edge and thinnest at the center---``bulged in''.
+
+What does this change in geometry gain us? First, consider again a set of parallel, horizontal incoming rays. The ray which strikes dead middle is, as before, unchanged in its trajectory. The ray slightly above that one strikes at a small incident angle, but now it's on the other side of the perpendicular line compared to the convex lens case. So instead of this ray being bent down by refraction, it's bent \emph{up}. The ray slightly above this one is also bent up, and moreso due to a larger angle of incidence. And so on and so forth.
+
+Instead of focusing all the rays into the focal point on the far side of the lens, the concave lens spreads the rays out on the far side, such that if you projected them \emph{backwards}, they'd all meet at the focal point on the \emph{near} side of the lens. This situation is illustrated in Fig.~\ref{fig:concave-lens}.
+\begin{figure}
+  \centering
+  %\includegraphics[scale=1.00]{concave-lens}
+  \caption{A thin concave lens, with some example rays coming from the left being refracted. All refracted rays behave as if they traveled along straight lines from  the near-side focal point of the lens.}\label{fig:concave-lens}
+\end{figure}
+For this reason, convex and concave lenses are called \emph{converging} and \emph{diverging} lenses, respectively. This terminology is in fact slightly more general---if a lens would focus all incoming rays to the far-side focal point, it's a converging lens, and if it would spread them such that they lie on straight lines emenating from the near-side focal point, it's a diverging lens.
+
+The ray-tracing for a thin concave lens is shown in Fig.~\ref{fig:concave-lens-image}.
+\begin{figure}
+  \centering
+  %\includegraphics[scale=1.00]{concave-lens-image}
+  \caption{(Left panel) A thin concave lens with a point source on the left reconstructs an image of the point source also on the left. (Right panel) A thin concave lens with an object on the left creates an image of that object also on the left, although the size may be altered.}\label{fig:concave-lens-image}
+\end{figure}
+Note that now, the intersection of rays happens on the same side of the lens as the actual object. And, it's no longer inverted, as in the convex lens case.
+
+\subsection{Properties of images}
+
+Regardless of if we use a concave or a convex lens, if the lens is thin, we can use the \emph{thin-lens equation:}
+\begin{equation}
+  \frac{1}{d_o} + \frac{1}{d_i} = \frac{1}{d_f}\,.
+\end{equation}
+Here, $d_o$ is the distance of the object from the lens, $d_i$ is the distance of the image from the lens, and $d_f$ is the focal length. We will always write $d_o$ as positive, and adopt the convention that $d_i>0$ for images on the opposite side of the lens as the object, and $d_i<0$ for images on the same side of the lens as the object. And, we write $d_f>0$ for a converging lens, and $d_f<0$ for a diverging lens.
+
+Let's now analyze the thin-lens equation some more. First, we observe that $d_f$ is a fixed property of the lens---inherent to its geometry. As we move $d_o$ (where the object is located relative to the lens), $d_i$ changes accordingly. Start assuming a converging lens and $d_o>d_f$. Then
+\begin{equation*}
+  d_i = \frac{1}{1/d_f-1/d_i} = \frac{d_fd_o}{d_o-d_f}\,.
+\end{equation*}
+Thus, $d_i>0$. Now, move the object towards the lens, until $d_o<d_f$. The equation doesn't change, but now $d_o-d_f<0$, and so $d_i<0$. The image has switched sides! For our drawings in Figs.~\ref{fig:convex-lens-image},\ref{fig:concave-lens-image}, we assumed that $d_o>|d_f|$ always. If that's not true, the drawing (and location of the image) would change.
+
+A final property of a lens to discuss is its \emph{magnification}, written as $m$ and not to be confused with mass. This is defined as the ratio of the image size to the object size, or,
+\begin{equation*}
+  m = \frac{h_i}{h_o}\,,
+\end{equation*}
+where $h_i$ is the height of the image with respect to the horizontal axis, and $h_o$ the height of the object. We will always set up our object such that $h_o>0$---it's above the horizontal---and thus $h_i<0$ means the image is inverted with respect to the object, as in Fig.~\ref{fig:convex-lens-image}, and $h_i>0$ means it is not inverted.
+
+However, note that the size of the object (height with respect to the horizontal) can be related to is distance from the lens by simple geometry. In Fig.~\ref{fig:convex-lens-image}, draw a line from the actual point source to its image and see that this line passes directly through the center of the lens. Thus on each side of the lens we have a triangle of base $d$ and height $h$, with the appropriate subscript. Accounting for the negative sign of $h_i$ in this case, then, we find
+\begin{equation}
+  m = \frac{h_i}{h_o} = -\frac{d_i}{d_o}
+\end{equation}
+as the more general expression for the magnification.
+
+\section{Mirrors}
+
+The derivation of how mirrors operate proceeds similarly to lenses, but a bit simpler. We don't have to worry about refraction, only reflection.
+
+Recall for the simple case of a flat mirror that the angle of reflection is just equal to the angle of incidence. This is also true for curved mirrors; the equality is now with respect to the \emph{normal} or \emph{perpendicular} direction of the mirror at the point where the ray strikes it. (Review Fig.\ref{fig:law-reflection}, in Sec.~\ref{sec:ray-description-light}, for an illustration of this.)
+
+We can now apply this idea to both a concave and a convex mirror, with the same meanings as when discussing lenses. Tracing for the case of many horizontal rays for both concave and convex mirrors is shown in Fig.~
+\begin{figure}
+  \centering
+  %\includegraphics[scale=1.00]{concave-convex-mirrors}
+  \caption{(Left panel) A concave mirror focuses all incoming rays to a point on the same side as the incoming rays. (Right panel) A convex mirror diverges all incoming rays, such that they appear to emenate from a point on the far side of the mirror compared to the incoming rays.}\label{fig:concave-convex-mirrors}
+\end{figure}
+Here we spot a first difference between lenses and mirrors: a concave mirror is a converging mirror (cf. con\emph{vex} lens is a converging lens), and a convex mirror is a diverging mirror (cf. con\emph{cave} lens is a diverging lens).
+
+As with the lenses, we can think about how objects are reconstructed by mirrors by tracing rays from all points along the object and looking for where those reflected rays (or their backwards projections) intersect. We show this reconstruction for objects, for concave and convex mirrors, in Fig.~\ref{fig:concave-convex-mirrors-objects}
+\begin{figure}
+  \centering
+  %\includegraphics[scale=1.00]{concave-convex-mirrors-image}
+  \caption{In both cases, the object is outside of the focal length of the mirror in question. (Left panel) A concave mirror produces a magnified, inverted image on the same side of the mirror as the object. (Right panel) A convex mirror produces a smaller, same-orientation image on the opposite side of the mirror as the object.}\label{fig:concave-convex-mirrors-images}
+\end{figure}
+Note well! We are keeping our objects outside of the focal distances of these mirrors. As with the lenses, if we were to move the objects to be between the foci and the mirrors, we'd have to re-do the ray tracing.
+
+For mirrors, we may use the thin-lens equation without modification; in terms of interpretation, $d_f<0$ for convex mirrors (diverging mirrors, consistent with $d_f<0$ for a diverging lens) and $d_f>0$ for concave mirrors (converging mirrors, consistent with $d_f>0$ for a converging lens). Similarly, we may use the magnification equation.
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+%% Have them do the rest of the sketches! 4 in total
+\begin{exercise}
+  \ldots
+\end{exercise}
 
 \end{document}

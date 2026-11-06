@@ -1,19 +1,147 @@
 \documentclass{ximera}
 
-\title{Interactions}
+\title{Interactions}\label{sec:forces-definitions}
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Two objects in conversation.
 \end{abstract}
 \maketitle
 
-Conceptual definition.
+\section{General properties}
 
-Connection to energy conservation.
+A force is how we quantify the interaction between two objects. Forces are sometimes loosely described as a ``push or a pull''; this is a good starting point, but many subtleties are on the road ahead. What's good about it is that this idea nicely captures that \emph{forces are vectors}; with any push (or pull) you both have to specify \emph{how hard} and \emph{in what direction}.
 
-Work, again!
+\begin{definition}\index{Force}
+  A \emph{force} is a measure of the action of one object upon another. Forces are typically written $\vec F$, with subscripts indicating the kind of force. Forces are measured in newtons, N, equivalent to kilogram-meters per second squared (kg\,m/s$^2$).
+\end{definition}
 
-F equals ma
+We can also immediately test out the interaction part of forces. Note that my first definition was \emph{the interaction between two objecrts}, but then in the box above, \emph{the action of one object on another}. Try out the following: place your hand on any flat, solid surface, such as a desk or a wall. First rest your hand lightly, then push with moderate intensity, then push hard. As your push increases in strength, the force \emph{you} exert on the \emph{surface} increases, but what you're feeling in your hand is the force the \emph{surface} exerts on \emph{you}. The two are clearly correlated in magnitude, but note that they're opposite in direction---if you push down on the desk, the resulting push of the desk on you you feel upwards.
+
+\begin{definition}\index{Force-pair law}
+  The \emph{force-pair law} says that in any interaction between Object A and Object B, the force of Object A on Object B is equal in magnitude, but opposite in direction, to the force of Object B on Object A. In an equation,
+  \begin{equation}\label{eqn:force-pair-law}
+    \vec F_{A,B} = -\vec F_{B,A}\,,
+  \end{equation}
+  where the notation $\vec F_{A,B}$ should be read as ``the force on Object A due to an interaction with Object B''.
+\end{definition}
+
+In the force-pair law, the minus sign in front of a vector is an instruction to reverse its direction, or multiply each component of that vector by $-1$.
+
+\section{Connection to energy}
+
+We are interested in the effects of forces on the state of an object subject to those forces. As a first investigation, let's consider what happens when we apply a force to an object which is displaced. This could be a box pushed along a floor, or a book taken down from a shelf, or a plane being lifted into the air by complex aerodynamic effects---all we care about is that there's a force, $\vec F$, and a displacement, $\Delta\vec s$.
+
+Think first about any tiny step along the path of the object, $d\vec s$. What could be the role of the force in this motion? Consider a toy train set. The toy train can only move along a prescribed path, and so a tiny push perpendicular to the path (the train tracks) does not affect the motion along the tracks. A tiny push forwards or backwards causes a train initially at rest to begin moving in that direction; or, if the train is already moving, speeds the train up (if the push is in the direction of motion) or slows the train down (if the push is against the direction of motion).
+
+So what we care about is the part of the force parallel to the direction of motion. Geometrically, if we think of $d\vec s$ as forming the base of a triangle and $\vec F$ as the hypotenuse, then we project $\vec F$ onto the direction of $d\vec s$ with $F\cos\theta$, where $\theta$ is the angle between $\vec F$ and $d\vec s$. If we allow this force to act for more distance, the overall effect should be greater, and so all told we say that the quantity
+\begin{equation}\label{eqn:work-from-force}
+  W = F\Delta s\cos\theta
+\end{equation}
+informs us how a force of magnitude $F$ acting with relative angle $\theta$ on an object over a displacement $\Delta s$ affects something about the object's state of motion.
+
+\begin{warning}
+  The formula I've given in Eq.~(\ref{eqn:work-from-force}) is only valid if the quantity $F\cos\theta$ does not change with displacement. If the force has a constant magnitude and always makes the same angle with respect to the object's motion, this condition is satisfied.
+\end{warning}
+
+But wait! We've seen $W$ for a quantity before! In Sec.~\ref{sec:work}, we used $W$ to represent work, the energy exchanged between an object and its environment. Is this just a case of physics re-using letters?
+
+No! This new expression tells us the work done on an object due to a force (an interaction with another object). We can first check the units: force times distance has units of newton-meters, and converting to base SI units,
+\begin{equation*}
+  \text{N}\,\text{m} = \frac{\text{kg\,m}}{\text{s}^2}\,\text{m} = \text{kg\,m}^2}{\text{s}^2} = \text{J}\,.
+\end{equation*}
+Or, one newton-meter is equivalent to one joule, the unit of energy. So dimensionally it's correct.
+
+We can also check that the behavior of our work equation makes physical sense. Note that if $-90^\circ<\theta<90^\circ$, $\cos\theta>0$, whereas otherwise, $\cos\theta<0$. So if $\vec F$ and $\Delta\vec s$ are generally in the same direction---a ``push forward'', even if it's off at an angle---then $W>0$, and so energy is added to the system. E.g., the object speeds up. But if $\vec F$ and $\Delta\vec s$ are generally in the opposite direction---a ``pull back''---then $W<0$, and so energy is removed from the system (e.g., the object slows down).
+
+Thus we have a connection between forces and conservation of energy.
+
+As a final note, despite my warning above, we can still find the work done by some force acting on an object even if $F\cos\theta$ isn't constant. Then, we think about the tiny amount of work done over a tiny step along the path, $dW = F\cos\theta\,ds$. Then we accumulate all of these tiny works---add them up along the path---to get the total work. Note that we can rewrite this expression as $dW/ds = F\cos\theta$, or, $F\cos\theta$ is the slope of $W$ plotted with respect to $s$. Thus, by the techniques of Sec.~\ref{sec:rates-of-change}, we know that if we plot $F\cos\theta$ as a function of $s$, we can find the area under the curve to find the total work.
+
+\section{Conservative forces}
+
+Let's take a slight detour which will pay dividends. I'm going to introduce a specific force model quite familiar to all of us: gravity. In this model, valid very close to the surface of the Earth, the force of gravity has a \emph{magnitude} given by
+\begin{equation*}
+  F_g = mg\,.
+\end{equation*}
+Here, $m$ is the mass of an object and $g\approx 9.81\,\text{m/s}^2$ is the \emph{local acceleration due to gravity} (for the Earth). The \emph{direction} of the gravitational force is ``down'', almost by definition.
+
+Now consider the motion of an object near the surface of the Earth. Let it begin at some height $y_1$, which perhaps represents it sitting on the ground, and moves to some new height $y_2$, which perhats represents it being moved onto a table. Thus $y_1<y_2$. Assuming the object moves straight upwards, then, $\Delta s = y_2-y_1$ and the angle $\theta$ between $\vec F_g$ and $\Delta\vec s$ is $\pi$, or $180^\circ$. Thus, the work done by gravity is
+\begin{equation*}
+  W_g = F_g\Delta s\cos\pi = -mg(y_2-y_1)\,.
+\end{equation*}
+If we define the change in height as $\Delta h=y_2-y_1$, then we see that $W_g = -mg\Delta h = -U_g$. So it seems that the work done by the force of gravity is just the negative of the change in gravitational potential energy!
+
+Here we must be very careful. If we're calculating the work done by gravity, then we're treating gravity as an external force (outside of our system), and thus we shouldn't track the change in gravitational potential energy separately. If we're instead treating gravity as an internal force (inside of our system), then the interaction is captured in the gravitational potential energy term, and we shouldn't calculate its work. Or:
+\begin{align*}
+  \Delta E &= 0\quad\rightarrow\quad \Delta K + \Delta U_g = 0\qquad\text{(Gravitational force internal to the system)}\\
+  \Delta E &= W_g\quad\rightarrow\quad \Delta K = W_g 0\qquad\text{(Gravitational force external to the system)}\\
+\end{align*}
+These are consistent with one another: If $W_g = -\Delta U_g$, then the second line above gives $\Delta K = -\Delta U_g$, or $\Delta K + \Delta U_g=0$, which is the first line above.
+
+We can take this a step further. Instead of lifting the object straight up from $y_1$ to $y_2$, first translate it an arbitrary distance $\Delta \vecx$ along the ground, then lift it, then translate it back $-\Delta\vec x$, such that it ends up at the same final point as if it were lifted straight up from $y_1$ to $y_2$. What's the work done by gravity now?
+
+\emph{Exactly the same}. During the translations, we're moving parallel to the ground. But $\vec F_g$ points straight down always. So the angle between $\vec F_g$ and $\Delta\vec s$ is $\pi/2$, or $90^\circ$, during the whole translation. But $\cos(\pi/2)=0$, and so no work is done.
+
+\begin{definition}\label{Conservative force}
+  A conservative force is one which varies only with a distance. It can be associated to a potential energy with $-dU/ds = F$, where $s$ is the relevant direction in which the force points; alternately, the potential energy may be defined as the negative of the work done by the force during a displacement.
+\end{definition}
+
+The gravitational force is thus a conservative force. We'll see other conservative forces later on.
+
+\section{Connection to kinematics}
+
+Next, we'll show how to go from conservation of energy to kinematics equations via forces. Doing so requires extending some of our ideas about rates of change; we'll introduce these extensions as needed.
+
+First, start with the conservation of energy equation, $\Delta E=W$. Then think about tiny changes on both sides: $dE = dW$. Then, think about these tiny changes with respect to some tiny motion $ds$: $dE/ds = dW/ds$. We already know that the term $dW/ds$ gives us (some part of) forces acting on the system from the outside. What is $dE/ds$?
+
+Treat $E=K+U$ as the sum of the kinetic energy of a single object and all the potential energies in the system. (Our approach generalizes to multiple objects, but let's keep it simple for now.) Recall the formula $K = \frac12mv^2$, and recall that $v=ds/dt$. Then we can write
+\begin{equation*}
+  \frac{dE}{ds} = \frac{dK}{ds} + \frac{dU}{ds} = \frac12 m\frac{d}{ds}\left(\frac{ds}{dt}\right)^2 + \frac{dU}{ds}\,.
+\end{equation*}
+We know from above that the $dU/ds$ term is just the negative of some conservative force acting within the system. So let's focus on the first term, which comes from $dK/ds$. We've moved the $m/2$ outside of the rate of change operator because it's a constant, and so it simply multiplies the overall rate of change. The second term is a bit trickier. We've been treating rate of change operators a bit loosely so far, as if they were fractions; so we might be tempted to do some cross-cancellation of these numerators and denominators to get our answer. But note that our rate of change operator is now $d/ds$, not ``a tiny change of one thing over a tiny change of another''. The treat-them-like-fractions line won't work.
+
+Instead, let's use the treat-them-like-fractions technique one more time to rewrite
+\begin{equation*}
+  \frac{d}{ds} = \frac{dt}{ds}\frac{d}{dt}\,.
+\end{equation*}
+Now, we're acting on $(ds/dt)^2$ with a \emph{time} rate of change operator, which feels a bit more comfortable; we already saw that $(d/dt)(ds/dt) = d^2s/dt^2$ when discussing the kinematics equations. But the wrinkle now is that we're applying $d/dt$ to $ds/dt$ \emph{squared}.
+
+The resolution is a general principle of rate-of-change operators. If you have two quantities, say $P$ and $Q$, which both depend on $x$, then the rate of change of their product is
+\begin{equation*}
+  \frac{d(PQ)}{dx} = \frac{dP}{dx}Q + P\frac{dQ}{dx}\,.
+\end{equation*}
+Or, you apply the rate of change operator to the first while holding the second constant, then to the second while holding the first constant, then sum the two contributions to the total rate of change. In this way we account for the contributions of each rate of change individually. 
+
+In our case, $x\rightarrow t$ and $P,Q\rightarrow ds/dt$. Since the product is in this case a square, the resulting expression is quite simple: twice the original quantity times its rate of change. Thus,
+\begin{equation*}
+  \frac{d}{ds}\left(\frac{ds}{dt}\right)^2 = \frac{dt}{ds}\frac{d}{dt} \left(\frac{ds}{dt}\right)^2 = \frac{dt}{ds}\left(2\frac{ds}{dt}\frac{d^2s}{dt^2}\right) = 2\frac{d^2s}{dt^2}\,,
+\end{equation*}
+where in the last step we cancelled out cross terms, $(dt/ds)(ds/dt)=1$. So finally returning to $dK/ds$, and multiplying by the $m/2$ we pulled out before,
+\begin{equation*}
+  \frac{dK}{ds} = m\frac{d^2s}{dt^2}\,.
+\end{equation*}
+But, we know that $d^2s/dt^2$ is equal to the acceleration of the object. So,
+\begin{equation*}
+  \frac{dE}{ds} = \frac{dW}{ds}\quad\rightarrow\quad ma -F_\text{cons} = F_\text{n.c.}\quad\rightarrow\quad ma = F_\text{cons}+F_\text{n.c.}\,.
+\end{equation*}
+Here, $F_\text{cons}$ is the sum of all conservative forces acting within the system, and $F_\text{n.c.}$ is the sum of all nonconservative forces acting on the system. In total, that has to be \emph{all} forces, also called the \emph{net force}. Finally, we note that while this argument was done for any one direction, it works in all directions, and thus we can promote the acceleration and forces to vectors. Or,
+\begin{equation}
+  m\vec a = \vec F_\text{net}\,.
+\end{equation}
+This is sometimes called \emph{Newton's second law of motion}, and it gives us a connection between forces and kinematics.
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
 
 \end{document}
