@@ -92,6 +92,31 @@ The direction of the static frictional force is ``opposite to the direction the 
 
 \section{Tension}
 
+Tension is the physical phenomenon by which we transfer applied forces over distances and around corners. It arises within ``ropes and chains'', a broad and somewhat loose category of objects covering ropes, chains, strings, cables, wires, ribbons...effectively anything long and thin which isn't rigid and doesn't stretch (appreciably) when pulled on, which can be bent and turned and coiled arbitrarily but which can't be pushed.
+
+With such an object---which I'll keep calling a rope for simplicity---consider what happens when we tie one end of the rope to an object, say a box, pull the rope taut, and then apply a force to the non-tied end. We would expect the box to move, assuming we've applied a strong enough force to overcome static friction. But how does us pulling on one end of the rope cause the box---which we aren't touching---to move?
+
+Think of the rope as being made up of a sequence of small, interlocked, effectively massless segments. (A very fine chain is a good analogy here.) Our pull applies a force to the first segment---the first link in the chain---and since the rope is taut, that pull is transfered to the second segment. But the second link pulls on the third, and the third on the fourth, and so on. In this way, the applied force is transfered along the length of the rope.
+
+In terms of forces, if we apply a force $\vec T$ to the first segment, then it applies the same force to the second segment---but by the force-pair law, the second segment applies the same magnitude and opposite direction force to the first segment. Thus the net force on the first segment is zero. Indeed, the net force on every segment is zero, and the only objects feeling a net effect are the box (force $\vec T$, pointing along the rope towards us) and us (force $-\vec T$, pointing along the rope towards the box). This is sketched in Fig.~\ref{fig:tension}.
+\begin{figure}
+  \centering
+  %\includegraphics[width=0.75\textwidth]{tension}
+  \caption{Tension, $T$, is propagated along a rope such that the net force at any point in the rope is zero, and the ends of the rope exert a force of magnitude $T$ inwards along the rope on the objects they're attached to.}\label{fig:tension}
+\end{figure}
+Because of this effect, we often talk about the tension \emph{in} a rope, $T$, with the understanding that 1) every point along the rope feels this tension, and 2) the rope applies a force of this magnitude to the objects connected to it at either end, in a direction pointing inwards along the rope's length.
+
+Importantly, this chain of pulls applies even if the rope is not in a straight line. If it's bent over a beam or a pulley, for example, such that one side hangs straight down and the other side is down at an angle, then the tension magnitude is still the same everywhere throughout the rope; it acts straight up on the side which hangs straight down, and up at an angle on the side which is down at an angle. This is sketched in Fig.~\ref{fig:tension-angle}.
+\begin{figure}
+  \centering
+  %\includegraphics[width=0.75\textwidth]{tension-angle}
+  \caption{Tension allows forces to be bent around arbitrary angles, even multiple times, as in a pulley system.}\label{fig:tension-angle}
+\end{figure}
+
+Note that we assume our ropes to be massless, which really just means their weight is negligible in comparison to the magnitudes of other forces involved in the problem. While that's usually the case for ropes which are in fact light strings or wires, if the ``rope'' is actually a heavy chain or a thick cable, we may need to account for the mass of the ``rope''.
+
 \section{Generic forces}
+
+A final type of force we often encounter is a force which is not directly connected to any of the interactions above, but which is still important for solving for the motion of the system. Examples would be pushes or pulls applied by some external agent, such as a person pushing a couch, or a simple stand-in for a more complex physics effect, such as the force applied to a projectile by a strong wind. In these cases, we usually write $\vec F_\text{ID}$, where `ID' is an identifier for the force---$\vec F_\text{push}$ or $\vec F_\text{wind}$ in the examples just given. For these kinds of forces, we must either be given their magnitudes and directions as part of the problem setup, or we'll be asked to solve for their magnitudes and directions as part of the problem solution.
 
 \end{document}
