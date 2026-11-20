@@ -4,12 +4,49 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    An angular analogue to momentum, and how it connects to angular forces.
 \end{abstract}
 \maketitle
 
-L equals r cross p
+As a final analogy, let's go back to linear momentum: $\vec p = m\vec v$. If we were to translate this to our angular quantities, the right-hand side would become $I\vec\omega$, and the left-hand side would be a new quantity, the angular momentum.
+\begin{equation}
+  \vec L = I\vec\omega\,.
+\end{equation}
+This definition is good for any rotating object. A useful additional expression is for the angular momentum of a pointlike object with momentum $\vec p$ moving a distance $\vec r$ from some point of rotation. Then,
+\begin{equation}
+  L = rp\sin\theta\,,
+\end{equation}
+by the same reasoning that got us the angular force (torque) magnitude equation for an individual force. And the direction of $\vec L$ in this case is found following the same convention: sketch out $\vec r$ and $\vec p$, joining the tail of $\vec p$ to the head of $\vec r$, and determining the counterclockwise or clockwise rotation from the bend of the result.
 
-Conservation of angular momentum
+We can do even more with angular momentum! Let's start from our first definition, in Eq.~(\ref{eqn:L-general}), and assume $I$ is a constant. Then, find the rate of change with respect to time of both sides:
+\begin{equation*}
+  \frac{d\vec L}{dt} = \frac{d(I\vec\omega)}{dt}\quad\rightarrow\quad \frac{d\vec L}{dt} = I\frac{d\vec\omega}{dt}\quad\rightarrow\quad \frac{d\vec L}{dt} = I\vec\alpha = \vec\tau_\text{net}\,.
+\end{equation*}
+This is the same relationship we observed between linear momentum and force, so long as we interpret $\vec L$ here as the angular momentum of the entire system of objects. So the generalized second law of motion for rotation becomes
+\begin{equation}
+  \frac{d\vec L_\text{sys}} = \vec\tau_\text{net,ext}\,.
+\end{equation}
+Recall ``ext'' here indicates external torques, or torques caused by interactions between objects inside of the system with objects outside of the system.
+
+Thus, in the absence of a net external torque, the angular momentum of the system is conserved! Or, if $\vec\tau_\text{net,ext}=0$, then $\vec L_{sys,i} = \vec L_{sys,f}$.
+
+The conservation of linear momentum law is most often applied to collisions between objects, or to rocketry. The conservation of angular momentum law is most commonly applied to spinning systems which change something about their distribution of mass, and thus change their $I$. The classic example is an ice skater who starts a spin, then tucks their arms and legs in and thus spins faster. That is, they start with some $I_i$ and change to some $I_f<I_i$. But since the ice skater is the system, the forces and torques which achieved this change---from the ice skater's muscles---are internal. Thus angular momentum is conserved. So,
+\begin{equation*}
+  I_i\vec\omega_i = I_f\vec\omega_f\quad\rightarrow\quad \vec\omega_f = \frac{I_i}{I_f}\vec\omega_i\,.
+\end{equation*}
+Since $I_f<I_i$, $I_i/I_f>1$, and so $\omega_f>\omega_i$.
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
 
 \end{document}

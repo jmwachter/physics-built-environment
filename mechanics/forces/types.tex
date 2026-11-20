@@ -12,23 +12,85 @@ Having introduced some of the most important concepts behind forces, this sectio
 
 \section{Gravitational force}
 
+Gravitational force is a \emph{long-range} force, meaning that it doesn't require the interacting objects to be in physical contact with one another. (You can test this by jumping---the gravitational interaction with the Earth brings you back down!). Gravity is an interaction between any two objects with mass. Yes, \emph{any} two objects! The most important one is usually the one between our object and the Earth, but you also exert a gravitational force on the Earth (by the force-pair law), and there's a gravitational interaction between you and the Moon---you and your neighbor---your neighbor and the Moon! It's just that, as we'll see in the more complicated model, gravity is \emph{very} weak, so typically it's only very massive objects that exert meaningful gravitational force.
+
 \subsection{The simple model}
+
+This model is good very close to the surface of a large (typically celestial) body, such as the Earth (the most common use case!), but also including the Moon, other planets and planetoids in our solar system, and so on. It describes the action of the large celestial body on a smaller mass, $m$. Here, the magnitude of the force of gravity is given by
+\begin{equation}
+  F_g = mg\,,
+\end{equation}
+where $g$ is the \emph{local gravitational acceleration}, a quantity that needs to be calculated for each celestial body individually. For the Earth, $g=9.81\,\text{m/s}^2$ is the typically-quoted value.
+
+The direction of the gravitational force in the simple model is ``down'', effectively by definition.
 
 \subsection{The more detailed model}
 
-% MORE detailed, but not MOST detailed
+This model is good on almost all length scales except the very tiniest, and all mass scales except super-massive (really, super-\emph{dense}). It's good enough to be the model we use to send rockets and probes all around the solar system, and to predict the motion of distant stars!
+
+Now, consider two objects, with masses $m_1$ and $m_2$. Let $r$ be the distance between them, and let $\hat r_{12}$ be the unit vector pointing from Object $1$ towards Object $2$. Then, the force of gravity \emph{on} Object 1 \emph{due to} Object 2 is
+\begin{equation}
+  \vec F_{g,12} = \frac{Gm_1m_2}{r^2}\,\hat r_{12}\,,
+\end{equation}
+where $G=6.673\cdot 10^{-11}\,\text{N\,m}^2/\text{kg}^2$ is the \emph{gravitational constant}, a universal constant---it doesn't change based on the bodies chosen. And right away, we can see that from the force-pair law,
+\begin{equation}
+  \vec F_{g,21} = -\vec F_{g,12} = - \frac{Gm_1m_2}{r^2}\,\hat r_{12} = \frac{Gm_1m_2}{r^2}\,\hat r_{21}\,,
+\end{equation}
+which follows because 1) $\hat r_{12}=-\hat r_{21}$---changing which thing you're pointing from/towards just flips the direction---and 2) which object was Object 1 and which was Object 2 was totally arbitrary, so changing the labeling shouldn't change the equation.
+
+If you squint, you might note that you can relate the simple and more-detailed models as follows. Fix $m_1=M$, the mass of the large celestial body, and let $m_2=m$. Fix $r=R$, the radius of the large celestial body. Then, the magnitude of the more-detailed model becomes
+\begin{equation*}
+  F_g = \frac{GM}{R^2}m \equiv gm
+\end{equation*}
+if $g=GM/R^2$. Try looking up the Earth's mass and (average) radius and calculating $g$ this way! How close is it to the quoted value above? They'll be a little different, because the $g=GM/R^2$ makes some assumptions about the Earth being perfectly spherical and homogeneous, and the $g=9.81\,\text{m/s}^2$ value is a rough average over many different points on the Earth's surface.
 
 \section{Linear restoring force}
 
+The linear restoring force says that as you stretch, squish, or deform an object, it opposes that stretch, squish, or deformation proportionally to the amount it's been stretched, squished, or deformed. If the displacement of the object from its resting position is $\vec\Delta s$, then
+\begin{equation}
+  \vec F_\text{sp} = -k\vec\Delta s
+\end{equation}
+gives the linear restoring force law, where the $-$ makes the force point in the opposite direction as $\vec\Delta s$ and $k$ is called the \emph{stiffness}, or sometimes the \emph{spring constant}. We saw $k$ when we introduced the elastic potential energy, $U_\text{sp} = \frac12 k(\Delta s)^2$. Just like the `sp' there was short for `spring', the linear restoring force law is sometimes called the spring force, or Hooke's law for one of the first scientists to describe it.
+
+Now that we've talked about forces, we can give the units of stiffness as newtons per meter, N/m. That gives stiffness the nice interpretation of ``how much force it takes to deform this object a particular distance''.
+
+\section{Normal force}
+
+Normal force is our first force without a formula, yet it's a critical force to understand. Normal forces are \emph{contact} forces; they arise only when two objects are in physical contact. They are also \emph{reactive}, which we've already illustrated in the force-pair demonstration: the force of the table on your hand in that demo was the normal force! (And, strictly speaking, the force of your hand on the table is also a normal force.)
+
+The `normal' in `normal force' doesn't mean `typical'; it means `perpendicular'. This is because the normal force always points directly away from the surface which exerts it. So when you pushed straight down on the table, the table pushed straight up; if you push down at an angle on the table, the normal force \emph{still} points straight up (the second force you might feel, resisting the sideways motion of your hand, we'll cover in a second). If you push on a wall, the normal force pushes back perpendicular to the wall. And so on.
+
+One of the most common ways we encounter normal forces are as constraint forces. If you rest a mug on a table, it's the normal force of the table on the mug that counteracts the downwards force of gravity on the mug and lets the mug sit there at rest.
+
 \section{Frictional force}
+
+We'll use two simple models for friction in this course, as described below. But I would be remiss to not point out how complex and interesting friction can become, getting down to microphysics and molecular interactions. Friction is an active field of study in physics!
 
 \subsection{A simple kinetic friction model}
 
+Our first model is for kinetic friction, also called sliding friction. Kinetic friction arises when two objects which are in contact slide relative to one another. Then, the magnitude of the kinetic frictional force is
+\begin{equation}
+  F_k = \mu_k N\,,
+\end{equation}
+where $N$ is the magnitude of the normal interaction (discussed above) between the two objects and $\mu_k$ is the \emph{coefficient of kinetic friction}, which approximates all of those complicated surface and molecular interactions discussed above with a single, dimensionless number. You can think of it as representing the relative strength of the friction interaction.
+
+The coefficient of kinetic friction depends on the two surfaces involved in the interaction. Many reputable sources publish tables of frictional coefficients; look them up as needed!
+
+The direction of the kinetic frictional force is ``opposite the direction of motion''. When a baseball player slides into a base, then, the direction of kinetic friction acting on the player is ``away from the base'', because their motion is ``towards the base''.
+
 \subsection{A simple static friction model}
 
-\section{Tension}
+Our second model is for static friction. Static friction arises when two objects are in contact with one another and are \emph{not} sliding relative to one another, but \emph{could} be. If that's a bit confusing, consider the following. Place a book flat on a table and give it a very gentle sideways push, so gentle that the book doesn't start moving. But why doesn't it? You've applied a force to it, and we know that the normal or gravitational forces are pointing up (away from the table's surface) and down, respectively, so they can't counter a horizontal force. The answer is static friction---a ``cling'' between the book and the table that prevents it from moving.
 
-\section{Normal force}
+Yet, if you push hard enough, the book does move. So static friction's magnitude is ``whatever it needs to be to prevent motion, up to some maximum value''. Or,
+\begin{equation}
+  F_s = \mu_s N\,,
+\end{equation}
+where $\mu_s$ is the coefficient of \emph{static} friction, typically a different value than $\mu_k$, even for the same two surfaces.
+
+The direction of the static frictional force is ``opposite to the direction the object would slide in, in the absence of static friction''. It's a very philosophical sort of force, static friction. But if you think of the direction kinetic friction would point in once sliding starts, that's the direction of static friction.
+
+\section{Tension}
 
 \section{Generic forces}
 

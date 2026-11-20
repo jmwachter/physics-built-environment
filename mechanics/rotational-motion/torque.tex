@@ -4,18 +4,66 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Newton's Laws for rotational motion (or lack thereof!).
 \end{abstract}
 \maketitle
 
-Get the tau equals I alpha by analogy
+We've done a lot of rotational physics so far by analogies and parallelism. For example, we noted that the position--velocity--acceleration relationships hold regardless of if you're talking about linear quantities or angular quantities. And, we saw that there's even a ``rotational mass'' analogue in the moment of inertia. Let's push the parallelism one step further here.
 
-Net torque
+Take the aforementioned mass and acceleration analogues, $I$ and $\vec \alpha$, and take their product: $I\vec\alpha$. This is in parallel to $m\vec a$. But the second law of motion tells us that $m\vec a = \vec F_\text{net}$. So we guess that there should be some quantity whose net value is equal to the ``rotational mass times rotational acceleration''.
 
-The cross product equation for individual torques
+\begin{definition}\index{Torque}
+  \emph{Torque}, or ``angular force'', is a measure of how interactions can affect the rotational state of motion of an object. Its typical symbol is $\vec\tau$, and its units are newton-meters, N\,m.
+\end{definition}
 
-tau equals r F sine theta
+Thus,
+\begin{equation}
+  \vec\tau_\text{net} = I\vec\alpha
+\end{equation}
+is the second law for rotational motion. As with forces, torques add linearly (superimpose), so we can find $\tau_\text{net}$ simply by finding all of the individual torques acting on an object, then summing them.
 
-[?] can I easily explain the tensor nature of this stuff? Should I try?
+To find the individual torques, we need three pieces of information. Let's think about what they might be using the act of opening a door---something which changes the rotational state of motion of the door, and so must involve a torque!
+
+Find yourself a door and open it as you would naturally. Observe where you place your hand, and which direction you push or pull in.
+
+You probably grabbed the handle (or if it's a swing door, placed your hand near the edge of the door). Now go back and try again, pushing the door open, but placing your hand in the middle of the door. Then try one more time, placing your hand close to the hinges. Observe how the ease of opening the door changes.
+
+Finally, go back to the original/natural position, farther from the hinges (at the handle or edge of the door). But this time, don't push or pull straight on the door---try it at an angle. Try a little angle, then a steep angle, pushing or pulling almost parallel to the door. How does the ease of opening the door change?
+
+Now think: what are the three important elements in the ease of opening the door?
+
+After you've thought on it, here's my list:
+\begin{enumerate}
+  \item How far the force is applied from the rotational point (here: how far from the hinges you pushed). Farther out is easier. Call the displacement from the rotational point to where the force is applied $\vec r$.
+  \item The angle between the force applied, $\vec F$, and the displacement, $\vec r$. Angles closer to $90^\circ$, or $\pi/2$, are easier, and an angle of $0^\circ$ or $180^\circ$ ($\pi$) are impossible. (Here, that would be like pushing or pulling the door towards or away from the hinges---no rotation results!)
+  \item The strength of the force applied. If you push harder, the door opens more easily!
+\end{enumerate}
+Putting this all together, we arrive at
+\begin{equation}
+  \tau = rF\sin\theta\,.
+\end{equation}
+Note that this only gives us the \emph{magnitude} of the torque. For the direction, we need to consider $\vec r$ and $\vec F$ in combination. To do this, sketch out the object, draw $\vec r$ as it really appears on the object, and add the tail of $\vec F$ to the head of $\vec r$. You'll get a bent shape, and the direction this bent shape bends in tells you the direction of $\vec\tau$, clockwise or counterclockwise in the plane defined by the vectors $\vec r$ and $\vec F$. For the door example, this plane is the plane parallel to the floor; the door rotates about the vertical axis (its hinges), and the plane perpendicular to the rotation axis is the plane of rotation.
+
+A sketch of various $\vec r$ and $\vec F$ combinations, and the resulting $\vec\tau$ direction, is shown in Fig.~\ref{fig:rF-examples}.
+\begin{figure}
+  %\includegraphics[width=0.75\textwidth]{rF-examples}
+  \caption{Various $\vec r$ (displacement) and $\vec F$ (force) pairs, and their resulting $\vec\tau$ (torque) directions. The plane of rotation is the plane of the page in all cases. The axis of rotation points directly at us (for counterclockwise rotation) or directly away from us (for clockwise rotation).}\label{fig:rF-examples}
+\end{figure}
+Once you've determined the plane of rotation, and thus the clockwise/counterclockwise direction for $\vec\tau$, you can find the axis of rotation---sometimes also given as the direction of $\vec\tau$---in a straightforward manner. If you're looking dead on at a counterclockwise rotation, the axis of rotation points directly at you; if you're looking dead on at a clockwise rotation, and axis of rotation points directly away from you.
+
+This does have the interesting property that people on opposite sides of a torque---or any rotation, really---disagree about the clockwise/counterclockwise nature of the rotation, but agree about the axis of rotation. Imagine you and a friend are on opposite sides of a transparent analog clock. You're looking at the side where you can read all the numbers properly, and your friend is looking at all the numbers from the backside. You say that the clock hands go around clockwise---of course!---but your friend says that they go around \emph{counterclockwise}. Yet you both agree on the axis of rotation: it's pointing towards your friend. For this reason of consistency, the vector direction of $\vec\tau$ and other rotational quantities are often given as the axis of rotation.
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
 
 \end{document}

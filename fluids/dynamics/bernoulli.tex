@@ -4,16 +4,57 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Energy conservation for fluids.
 \end{abstract}
 \maketitle
 
-Start from ``energy conservation for fluids''.
+\section{Derivation}
 
-Rewrite in the more useful form w pressure, density, etc.
+Continue to consider a parcel of fluid with some volume $V$. Let it flow at a speed $v_1$ through a pipe which starts off horizontally with some cross-sectional area $A_1$, then bends upwards, rises some height $\Delta h=h_2-h_1$, then levels off again all while narrowing to a cross-sectional area $A_2$. This situation is illustrated in Fig.~\ref{fig:bernoulli-setup}.
+\begin{figure}
+  \centering
+  %\includegraphics[width=0.75\textwidth]{bernoulli-setup}
+  \caption{A pipe which rises in height and narrows, thus increasing its speed. By energy conservation considerations, we conclude that the pressure must have dropped. Combining these, we arrive at Bernoulli's equation, Eq.~(\ref{eqn:bernoulli}).}\label{fig:bernoulli-setup}
+\end{figure}
 
-Discuss ``pressure head'', ``dynamic head'', and so on
+From the previous section, we know that the parcel must have increased in speed due to the narrowing of the pipe. Now, consider: a fluid parcel is matter in motion. Thus it must have some kinetic energy; with the mass of the parcel as $\rho V$, we can straightforwardly define $K_1=\frac12\rho Vv_1^2$ and $K_2=\frac12\rho Vv_2^2$ as the parcel's kinetic energies at the start and end of the flow described above. And, since the parcel has increased in height, it must also have increased its gravitational potential energy: $\Delta U = U_2-U_1$, where $U_1 = \rho Vgh_1$ and $U_2 = \rho Vgh_2$.
 
-Bring in viscosity and loosely identify it with friction/nonconservation
+We know what to do now, right? It's conservation of energy!
+
+\ldots Except, we just said that $K$ increased \emph{and} $U$ increased. If energy's to be conserved, something must have \emph{decreased}. How do we balance the books here?
+
+It's the fluid nature of the fluid to the rescue! Remember pressure? We gave a definition there of ``change in energy per change in volume''. And, if we remember our ideal gas law from Sec.~\ref{sec:gases}, the product $PV$ has units of energy. This is the additional energy term: $P_1V$ at the lower point in the flow, and $P_2V$ at the higher point, where $P_2<P_1$. All together, then,
+\begin{equation*}
+  P_1V + \rho Vg h_1 + \frac12\rho Vv_1^2 = P_2V + \rho Vg h_2 + \frac12\rho Vv_2^2
+\end{equation*}
+That's nice, but squinting, we can see that the $V$ isn't adding anything---we can factor it out and divide both sides by $V$ to cancel it everywhere. This is actually a good thing! It shouldn't matter how big a parcel of fluid we're tracking. With this edit, then, we arrive at \emph{Bernoulli's equation:}
+\begin{equation}\label{eqn:bernoulli}
+  P_1 + \rho g h_1 + \frac12\rho v_1^2 = P_2 + \rho g h_2 + \frac12\rho v_2^2
+\end{equation}
+This is akin to energy conservation for fluids. We can write it equivalently as
+\begin{equation*}
+  \Delta P + \rho g\Delta h + \frac12\rho \Delta(v^2) = 0\,,
+\end{equation*}
+so long as we're careful to note $\Delta (v^2)$ is $v_2^2-v_1^2$, and not $(v_2-v_1)^2$. (Hence the parentheses.)
+
+Although we can see that every term in Bernoulli's equation has units of pressure, they're sometimes referred to as \emph{heads}. In this parlance, $P$ is the pressure head, $\rho g h$ is the gravitational head, and $\frac12\rho v^2$ is the dynamic head. ``Head loss'', then, is not a state of panic or a reference to some political business of 1790s France, but \emph{energy} loss, such as to viscous or compression effects in our system.
+
+By combining the continuity equation with Bernoulli's equation, we can solve a range of fluid dynamics problems. Let's see a few now.
+
+%Bring in viscosity and loosely identify it with friction/nonconservation
+
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots % do the water dispenser problem!
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
 
 \end{document}

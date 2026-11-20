@@ -4,16 +4,93 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    A generalized quantity of motion, and a generalized connection to force.
 \end{abstract}
 \maketitle
 
-Connection to force and impulse
+\section{A new quantity of motion}
 
-p equals mv
+Which would you rather catch: a baseball, or a brick?
 
-Conservation of momentum
+I ask my students this every semester, and the majority answer baseball. Which is fair---I'd pick the same under most circumstances. But then we can modify the question a bit: would you rather catch a brick dropped into your hands from a height of a few inches, or catch a baseball thrown by a major-league pitcher?
 
-Fundamentally a vector quantity!
+Now the answers tend to switch. This isn't a trick question on my part; it's good, intuitive thinking on the part of the students! With no more information about the problem---and maybe a general idea that a baseball is something you do catch, while a brick isn't---people tend to pick the less massive (colloquially, \emph{lighter}) object. You get similar results if you ask tennis ball vs. bowling ball.
+
+But when you start picking at the situations, a pattern emerges: there's a balance people strike between the mass of the object and the velocity of the object. Both matter, and the larger either is, the less likely we are to want to catch the object!
+
+How can we combine mass and velocity? We can't add them, because they're different quantities. We can multiply them, though! So as a na\"ive first guess, we might say we're interested in the quantity $m\vec v$ of an object. Then we might ask, how do we know that's the right combination? Why not $2m\vec v$? Why not $m^2\vec v$? And so on.
+
+Well! Recall that we just talked about impulse, and found it to be $\vec I = m\Delta\vec v$. So the product ``mass times velocity'' has already naturally arisen from our discussion of forces acting over time. That gives us some confidence that our na\"ive guess is right.
+
+\begin{definition}\index{Momentum}
+  The \emph{momentum} of an object is a measure of its tendency to resist changes to its state of motion. An object of mass $m$ moving with velocity $\vec v$ has momentum
+  \begin{equation}
+    \vec p = m\vec v\,.
+  \end{equation}
+  Momentum has units of kilograms times meters per second, kg\,m/s.
+\end{definition}
+
+So now, we see that impulse is really the change in momentum: $\vec I = \Delta\vec p$. By inverting the impulse--force equation, going from ``adding up many $\vec F\,dt$'' to ``the rate of change of some quantity with respect to time'', we get
+\begin{equation}\label{eqn:dpdt-F}
+  \frac{d\vec p}{dt} = \vec F_\text{net}\,.
+\end{equation}
+This is the more general form of $\vec F_\text{net} = m\vec a$, and it works even if the mass is changing in time---as is the case with rockets, for example!
+
+\section{A new conservation law}
+
+The more general form of Eq.~(\ref{eqn:dpdt-F}) also inspires a general law, very useful in all fields of physics. Note that if the net force is zero, then the momentum does not change in time: $d\vec p/dt=0$.
+
+\begin{warning}
+  A net force of zero does not mean there are no forces acting! It just means that when you sum together all of the forces present (using vector mathematics!), you get zero.
+  
+  For example, when you're standing still, the net force on you is zero, but there are at least two forces on you (gravity pulling you down, and the normal force of the surface you're standing on pushing you up). They just happen to add together to make zero.
+\end{warning}
+
+This is the \emph{law of conservation of momentum}. Before we can state it in its most precise form, let's extend our results a bit.
+
+Now consider a system of two objects, each with their own net force:
+\begin{equation*}
+  \frac{d\vec p_1}{dt} = \vec F_\text{1,net}\,,\quad\frac{d\vec p_2}{dt} = \vec F_\text{2,net}\,.
+\end{equation*}
+There are two kinds of force acting on each object: forces from outside of the system, and forces between objects in the system. Or, rather, the force each object exerts on the other:
+\begin{equation*}
+  \frac{d\vec p_1}{dt} = \vec F_\text{1,ext} + \vec F_\text{1,2}\,,\quad\frac{d\vec p_2}{dt} = \vec F_\text{2,ext} + \vec F_\text{2,1}\,.
+\end{equation*}
+Next, we'll do something very similar to what we did when studying energy. We're going to add together the momenta of each object and define the result as the momentum of the system: $\vec p_\text{sys} = \vec p_1 + \vec p_2$. If we then want to know what the rate of change of the momentum of the system is, we just add the rates of change of the constituent momenta:
+\begin{equation*}
+  \frac{d\vec p_\tex{sys}}{dt} = \frac{d\vec p_1}{dt} + \frac{d\vec p_2}{dt} = \vec F_\text{1,ext} + \vec F_\text{1,2} + \vec F_\text{2,ext} + \vec F_\text{2,1}\,.
+\end{equation*}
+For convenience, say $\vec F_\text{sys,ext} = \vec F_\text{1,ext} + \vec F_\text{2,ext}$. Then, note that our force-pair law tells us that $\vec F_\text{1,2} + \vec F_\text{2,1} = 0$. So all together,
+\begin{equation*}
+  \frac{d\vec p_\tex{sys}}{dt} = \vec F_\text{sys,ext}\,.
+\end{equation*}
+The change of the system's momentum only cares about the total external force acting on the system! If there is no net external force, then the momentum of the entire system is conserved.
+
+\begin{definition}\index{Conservation of momentum}
+  The \emph{law of conservation of momentum} says that if the net external force acting on a system is equal to zero, then the total momentum of the system does not change in time.
+\end{definition}
+
+\begin{warning}
+  Like with energy, the system momentum being conserved doesn't mean that the momenta of its constituent objects can't change. Two plus two and one plus three both equal four! The most interesting applications of momentum conservation are when the individual object momenta \emph{do} change.
+\end{warning}
+
+%\section{Collisions}
+
+%PUNT THIS until later...we don't cover it in PHYS1000 anyhow
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
+
+\end{document}
 
 \end{document}

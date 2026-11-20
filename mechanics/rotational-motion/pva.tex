@@ -1,15 +1,79 @@
 \documentclass{ximera}
 
-\title{Rotational position, velocity, acceleration}
+\title{Angular position, velocity, acceleration}
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Same mathematics, same physical relationships.
 \end{abstract}
 \maketitle
 
-Linear motion, but in greek!
+\emph{Note:} we'll introduce several potentially-new-to-you symbols in this section. Angular quantities typically use Greek characters as their symbols; the ones we'll meet in this section are $\theta$ (``theta'', makes a `th' sound), $\omega$ (``omega'', makes an `oh') sound, and $\alpha$ (``alpha'', makes an `ah' sound).
 
-Same mathematics (relationships), so same equations
+\section{Angular position}
+
+Take a line, and wrap it in a circle. Regardless of where you are around the circle, you're always the same distance from the center: $R$, the radius. Instead of talking about the linear distance---the distance we'd measure in meters---you are from some point on the circle, it's just as easy to talk about what angle, $\theta$, you've moved around the circle. So $\theta = \pi/2$ radians (or $90^\circ$) means you've gone one-quarter of the way around, $\theta = \pi$ radians (or $180^\circ$) means you've gone halfway around, and $\theta = 2\pi$ radians (or $360^\circ$) means you've gone all the way around and ended up back where you started.
+
+\begin{warning}
+  We will preferentially work in radians for angular quantities, rather than degrees. Many physics and mathematics equations naturally assume radians, and they won't work if you use degrees. Going forward, I'll suppress ``radians'', and just write things like $\theta=\pi/2$. If values are given in degrees, you'll have to convert to radians, using
+  \begin{equation*}
+    \theta(\text{rad}) = \frac{\pi}{180^\circ}\theta(\text{deg})\quad\leftrightarrow\quad \theta(\text{deg}) = \frac{180^\circ}{\pi}\theta(\text{rad})\,.
+  \end{equation*}
+\end{warning}
+
+One utility of this angular position measure can be seen as follows. In addition to the path you're walking around at some fixed radius $R$, there could be other concentric circular paths with greater or smaller radii, and other walkers on those paths. But $\theta=\pi/2$ means that everyone is one-quarter of the way around their circle, and so long as you all agreed ahead of time on what $\theta=0$ means (the origin of your coordinates), then when all the walkers are at the same $\theta$, they're all arranged in a straight line from the origin. This means we can think of a whole set of points rotating together, like the hand of an analog clock sweeping out the seconds, which will be very useful for studying the rotation of rigid bodies. This effect is illustrated in Fig.~\ref{fig:angular-position}.
+\begin{figure}
+  \centering
+  %\includegraphics[width=0.75\textwidth]{angular-position}
+  \caption{Objects moving on concentric circles of different radii which have nonetheless all traveled the same angular distance.}\label{fig:angular-position}
+\end{figure}
+
+Now consider one last feature of this angular position measure. Say you and a friend both start at $\theta=0$ on the same circle, but start walking in different directions. Eventually, you've both walked ``one quarter of the way around the circle'', but you're on opposite sides! Of course, just like linear position, angular position has direction. Within the plane of the circle, the only two allowed directions are ``clockwise'' and ``counterclockwise'', opposites. We assign positive $\theta$ to one direction and negative $\theta$ to the other; most typically, ``counterclockwise'' maps to positive $\theta$ and ``clockwise'' to negative. So in the example given, you might be at $\pi/2$ and your friend is at $-\pi/2$, and the distance between the two of you is $\pi/2-(-\pi/2)=\pi$, half the circle, just as observed.
+
+Angular position therefore has both magnitude (how far around the circle you've gone) and direction (which way around the circle you went). Thus it is a vector! Here on out, we'll write $\vec\theta$ for angular positions.
+
+A final note on angular position specifically: it exhibits the same periodicity we saw in our discussion of periodic functions (Sec.~\ref{sec:periodic-functions}). So $\vec\theta = 2\pi$ is the same as $\vec\theta = 0$, or $\vec\theta = -2\pi$ (going around the circle the opposite way). Moreover, any difference of an integer multiple of $2\pi$ means we're at ``the same point''; so if you went $\vec\theta=\pi$ around the circle and your friend went $\vec\theta=-\pi$, you're at the same position---halfway around the circle---which we can see is the same because the difference is $\pi-(-\pi) = 2\pi$. The only time the absolute value of the angular position matters is if we're asking ``how far'' rather than ``where''; that is, if we're asking about the angular \emph{distance}. Going around the circle ten times is different in terms of distance traveled than going around once.
+
+\section{Angular velocity and acceleration}
+
+Now ask: how fast do you go around the circle? ``How fast'' is short for ``what's the rate of change of position with respect to time'', and it doesn't matter if we're thinking of linear or angular positions to apply this idea! So we can define an angular velocity as the rate of change of angular position with respect to time,
+\begin{equation}
+  \vec\omega = \frac{d\vec\theta}{dt}\,,
+\end{equation}
+as well as an angular acceleration as the rate of change of angular velocity with respect to time (or the second rate of change of angular position with respect to time):
+\begin{equation}
+  \vec\alpha = \frac{d\vec\omega}{dt} = \frac{d^2\vec\theta}{dt^2}\,.
+\end{equation}
+Angular velocity is measured in radians per second, and angular acceleration is measured in radians per second squared. So an object which completes one full circle every second has an angular speed of $\omega = 2\pi\,\text{rad/s}$, and an object which changing its angular velocity by a tenth of a radian per second each second has an angular acceleration magnitude of $\alpha = (1/10)\,\text{rad/s}^2$.
+
+Angular velocity and acceleration are vectors, just like angular position; angular velocity's direction tells you which way around the circle you're spinning, and angular acceleration's direction tells you in which direction around the circle your angular velocity is changing. Unlike angular position, angular velocity and acceleration are \emph{not} periodic.
+
+\section{Angular kinematics}
+
+Note the following parallel:
+\begin{equation*}
+  \vec\omega = \frac{d\vec\theta}{dt}\,,\;\vec\alpha = \frac{d\vec\omega}{dt}\quad\leftrightarrow\quad \vec v = \frac{d\vec s}{dt}\,,\;\vec a= \frac{d\vec v}{dt}\,.
+\end{equation*}
+Regardless of if it's linear or angular quantities, the mathematical relationships are the same. That means that we can solve for $\vec\omega$ given $\vec\theta$ as a function of time, just as we can solve for $\vec v$ given $\vec s$ as a function of time; or, we can solve for $\vec\omega$ given $\vec\alpha$ as a function of time, just as we can solve for $\vec v$ given $\vec a$ as a function of time. In short, the ideas of rates of change and acculumation of change follow from the mathematical relationship.
+
+In particular, this means that constant-acceleration kinematics looks the same for angular quantities, just with the symbols updated! If $\vec\alpha$ is a constant, then
+\begin{align*}
+  \vec\omega &= \vec\omega_0 + \vec\alpha t\,,\\
+  \vec\theta &= \vec\theta_0 + \vec\omega_0t + \frac12\vec\alpha t^2\,.
+\end{align*}
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
+
 
 \end{document}

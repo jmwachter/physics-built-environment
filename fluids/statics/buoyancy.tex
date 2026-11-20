@@ -4,10 +4,76 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    A difference in pressures throughout a fluid gives rise to a net force.
 \end{abstract}
 \maketitle
 
-Argue/derive my way to the buoyancy equation.
+\section{Buoyancy}
+
+Let's continue on with our program of submerging objects and thinking about how they're affected by the fluid around them. This time, though, let's submerge not a flat sheet but a full box, with top and bottom surface area $A$ and height $h$, as shown in Fig.~\ref{fig:submerged-box}.
+\begin{figure}
+  %\includegraphics[width=0.75\textwidth]{submerged-box}
+  \caption{An illustration of how we derive Eq.~(\ref{eqn:buoyancy}). A submerged three-dimensional object feels different pressures on its top and bottom surfaces, which leads to an overall upwards force.
+\end{figure}
+Let the density of the fluid be $\rho_f$, and let the density of the box be $\rho_o$, such that its mass is $m=\rho_o V = \rho_o Ah$.
+
+Now, let the top of the box be at height $z$, assumed to be below the surface ($z<0$), and let the bottom of the box be at $z-h$. Making use of Eq.~(\ref{eqn:linear-pressure}), we can find the pressure at the top and at the bottom of the box:
+\begin{align*}
+  P_\text{t} &= P_0 - \rho_f gz\,,\\
+  P_\text{b} &= P_0 - \rho_f gz + \rho_f g h\,.
+\end{align*}
+So, $P_\text{b} = P_\text{t} + \rho g h$ (which is exactly what Eq.~(\ref{eqn:linear-pressure}) predicts if we treat the pressure at the top of the box, $P_\text{t}$, as the reference pressure, $P_0$). We can translate this into the \emph{force} felt at the top and bottom by multiplying through by $A$, the surface area of the top/bottom of the box:
+\begin{align*}
+  F_\text{t} &= P_0A - \rho_f gAz\,,\\
+  F_\text{b} &= P_0A - \rho_f gAz + \rho_f g h\,.
+\end{align*}
+Now, $F_\text{t}$ points downwards, in the $-z$ direction, and $F_\text{b}$ points upwards, in the $+z$ direction. But we can see that $F_\text{b}>F_\text{t}$. So the net force from the fluid points upwards, with magnitude $F_\text{b}-F_\text{t}$, or
+\begin{equation}\label{eqn:F-buoy}
+  F_\text{buoy} = \rho_f g V\,.
+\end{equation}
+This is called the \emph{buoyancy force}, where we used $Ah=V$. In this case, $V$ is the entire volume of the box, since it's submerged; if the box were only partially submerged---if it \emph{floats}---then $V$ is the volume of the box which is submerged. Since $\rho_f V$ has units of mass, one way to interpret the buoyancy force is as ``equal in magnitude to the weight of the fluid displaced by the object''.
+
+Note that we ignored the pressures on the sides of the box when deriving the buoyancy force. Since the pressure is inwardsly-directed all around the box, the forces on the faces of the box cancel out. Fluid pressure can't make a submerged object move left or right, just up or down!
+
+\section{Floating versus sinking}
+
+We know what a floating or a sinking object looks like. How do we find the criterion mathematically?
+
+Consider an object subject only to gravitational force and buoyancy force. Its net force then has magnitude
+\begin{equation*}
+  F_\text{net} = -mg + \rho_f gV_s\,,
+\end{equation*}
+where a positive net force means ``up'' and negative means ``down''. Here, $V_s$ indicates ``the volume of the object which is \emph{s}ubmerged''.
+
+Now, let the object's density and volume be represented by $\rho_o$ and $V_o$, respectively. So we can rewrite this expression as
+\begin{equation*}
+  F_\text{net} = -\rho_o g V_o + \rho_f gV_s = (\rho_f V_s - \rho_o V_o)g\,.
+\end{equation*}
+An object will float if we can find some values for which $F_\text{net}=0$. Or, it floats if $\rho_f V_s = \rho_o V_o$. Since the most $V_s$ can be is $V_o$---the object is totally submerged---then floating will be achieved if and only if $\rho_f \geq \rho_o$. Or, an object floats if it is \emph{less dense} than the fluid it's submerged in! Moreover, the precise fraction of the object which is submerged can be found as
+\begin{equation*}
+  \frac{V_s}{V_o} = \frac{\rho_o}{\rho_f}\,.
+\end{equation*}
+So if the object is half as dense as the fluid, half of its volume will be below the surface when it floats.
+
+This is where \emph{average} density really matters. A ship might be made out of metal, certainly denser than water, but the ship is also filled with large pockets of air, which bring its average density down below the density of water.
+
+For a totally-submerged object, the net force then is just
+\begin{equation*}
+  F_\text{net} = (\rho_f - \rho_o)V_og\,.
+\end{equation*}
+So a less-dense object will have an upwards net force, and will rise to the surface; a more-dense object will have a downwards net force, and will continue to sink.
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
 
 \end{document}

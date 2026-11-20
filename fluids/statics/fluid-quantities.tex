@@ -8,10 +8,66 @@
 \end{abstract}
 \maketitle
 
-Density and pressure in some detail. Give some common densities.
+\section{Density and pressure}
 
-Viscosity in passing
+Our ultimate goal is to describe the motion of fluids. When describing the motion of solid objects, we thought of forces acting on masses; that framework fails for fluids (go try and push a lake!). Rather than think of properties of a specific molecule in a fluid, or some small part of a fluid, we'll think about bulk properties of the fluid---physical quantities that can be applied everywhere in the fluid.
 
-Discuss constant-density (incompressible) assumption!
+The first of these is our ``replacement'' for mass.
+
+\begin{definition}\index{Density}
+  A material's \emph{density} is its mass per unit volume. It has units of kilograms per cubic meter, kg/m$^3$, and its typical symbol is $\rho$, ``rho'', Greek `r'.
+\end{definition}
+
+Densities for various fluids are given in Table~\ref{tbl:densities} below.
+\begin{table}
+  \begin{tabular}{|cc|cc|}\hline
+  \textbf{Fluid} & \textbf{Density (kg/m$^3$)} & \textbf{Fluid} & \textbf{Density (kg/m$^3$)} \\\hline\hline
+  A & B & C & D\\\hline
+  E & F & G & H\\\hline
+\end{table}
+These are typical or average densities, assumed to hold at standard temperature and pressure conditions. If a fluid is (or is assumed to be) \emph{incompressible}, then its density is a constant. We will mostly work with incompressible fluids, although compressibility is important in many real systems, such as heat engines (and recall that in Sec.~\ref{sec:gases} we saw changing volume while mass didn't change, and so density was implicitly changing). We connect an average density to the total mass $M$ of the fluid with
+\begin{equation}\label{eqn:density-average}
+  \rho_\text{avg} = \frac MV\,,
+\end{equation}
+where $V$ is the volume of the fluid.
+
+Next up is our replacement for force. This one we've seen before!
+
+\begin{definition}\index{Pressure}
+  \emph{Pressure} is a measure of how the total energy of a system changes with variations in volume. It can also be understood as a quantity of force per unit area. Pressure's most common symbol is $P$ or $p$. Pressure has many different units; in base SI units, it's kilograms per meters per seconds squared, kg\,(m\,s$^2$). Another common unit is the pascal, Pa, equivalent to one newton per squared meter, N/m$^2$.
+\end{definition}
+
+One way to understand the first definition of pressure given above is to consider opening a bottle of soda which has been gently jostled versus one which has been shaken vigorously. The former, with a lower pressure, might fizz and expand a bit upon opening (a small change in volume); the latter, with a higher pressure, will explode everywhere.
+
+Pressure can vary throughout a fluid, such as in the ocean, where pressure increases as one descends due to the additional mass of water above. An important principle for pressure and fluids is that \emph{at a stable fluid boundary, the pressure is equal on both sides}. This means that at the surface of the ocean, the pressure of the ocean water is equal to the pressure of the atmosphere. If the pressures were unequal, one would be ``pushing harder'' than the other, and the boundary wouldn't be stable.
+
+As with density, we can define an average pressure:
+\begin{equation}\label{eqn:pressure-avg}
+  P_\text{avg} = \frac FA\,,
+\end{equation}
+where $F$ is the total force applied and $A$ is the area the force is applied across.
+
+Note that both density and pressure use ideas from our study of solid objects, but ``spread out'' over the fluid. The density is the quantity that describes how mass is spread out through a volume; pressure, how a force is spread out over a surface. But we should keep in mind that we can talk about densities and pressures for solid objects just as well as fluids; it's just that mass and force are typically more useful.
+
+\section{Other fluid quantities}
+
+There are a few other important properties of fluids worth mentioning, although we won't see them explicitly in any equations we discuss.
+
+The first is \emph{compressibility}. You can perhaps guess that this is related to the discussion of (in)compressible fluids above. A fluid's compressibility is a measure of the relative rate of change of volume with respect to pressure; or, the fraction by which the volume changes in response to a change in pressure. Compressibility has units of inverse pascals.
+
+The second is \emph{viscosity}. Viscosity is, informally, the ``thickness'' of a fluid; honey has a higher viscosity than water. More formally, it measures how the fluid resists shear, or lateral, pressures; this is why honey poured onto a plate spreds out more slowly and even stacks up, to some degree, while water poured onto a plate would splash out immediately. (Try it yourself! Bring a towel.) All of the fluids we will discuss will be treated in an ideal world where there is no viscosity, although all fluids do possess it; this is the \emph{inviscid approximation}. Viscosity has units of pascals times seconds, or mass per length per time. While viscosity is another important real-world effect, its presence greatly complicates equations, and so we'll leave viscous flows to a specialized course.
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
 
 \end{document}

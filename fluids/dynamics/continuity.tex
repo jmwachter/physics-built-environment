@@ -4,12 +4,60 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Conservation of flow.
 \end{abstract}
 \maketitle
 
-Derive it. Use the people-moving analogies.
+\section{Flow rate and fluid pictures}
 
-Discuss impact of allowing compressibility.
+Fluids are things that flow. This was our definition before. Now, we're set for them to flow. Perhaps the first definition we should then make is some quantity which expresses the idea of flowing.
+
+\begin{definition}\index{Flow rate}
+  A volumetric \emph{flow rate} is the change in a volume of fluid per unit time. Its most common symbol is $Q$, and its units are cubic meters per second, m$^3$/s.
+\end{definition}
+
+Interpreting what $Q$ represents can be a little tricky. Let's consider two different approaches.
+
+First, think of being at a specific, fixed point in a flow and measuring the fluid as it flows by---taking a measurement at a particular location in a pipe carrying water, for example. This is the \emph{Lagrangian} picture of fluids. In this case, it's proper to interpret the flow rate as ``rate of change of volume with respect to time''; we would use the Lagrangian picture, for example, when calculating the outflow from a tank as it drains.
+
+Second and alternately, think of an actual volume of fluid, which may be part of a larger flow---a specific cupful of water moving through a pipe, for example. Imagine that we can meaningfully and consistently track this volume of fluid, which I'll call a \emph{parcel} of fluid, throughout its trajectory. This is the \emph{Eulerian} picture of fluids. Here, it's less straightforward to call $Q$ a ``rate of change'' of anything, since we're following the volume along.
+
+We'll use the Eulerian viewpoint for two important derivations, one in this section and one in the following section. There's no requirement that we do so; I just happen to think that the Eulerian version builds intuition better.
+%We'll typically adopt the Lagrangian picture throughout the rest of this chapter. Both pictures have their uses, but the Eulerian viewpoint is most helpful when considering compressible, viscid, or \emph{rotational} (roughly, swirling) fluids. Our analyses will be for incompressible, inviscid, and irrotational fluids. However, there is one more productive use for us of the Eulerian picture, which we'll see below.
+
+\section{Derivation}
+
+Consider a pipe like the one shown in Fig.~\ref{fig:continuity-equation}. The pipe has a circular cross-section; upstream, this cross-section has area $A_1$, but at some point the pipe pinches in radially and ends up with a smaller cross-sectional area, $A_2$.
+\begin{figure}
+  \centering
+  %\includegraphics[width=0.75\textwidth]{continuity-equation}
+  \caption{A pipe which goes from having a large cross-sectional area to a smaller one. If the fluid flowing in the pipe is incompressible, then however much fluid enters the pipe in a given instant must exit the pipe in that same span of time. From this we derive the continuity equation.}\label{fig:continuity-equation}
+\end{figure}
+We'll consider this pipe to be flowing entirely horizontally, so we can neglect gravitational effects.
+
+Now, our Eulerian derivation. Consider a disk-shaped volume $V$ which fills the pipe,, passing through the region of the pipe with area $A_1$. This volume must have some thickness $d_1$, such that $V=A_1d_1$. Now, define a time $t$ which is exactly the amount of time it takes this volume to travel one ``thickness distance'', i.e., how long it takes for the back face of the disk to move up to the position of the front face of the disk. This means that the volume is moving with a speed $v_1=d_1/t$, and the \emph{flow rate} is $Q_1 = V/t = A_1v_1$.
+
+Next, let the volume move through the bottleneck and into the region where the cross-sectional area narrows to be $A_2$. The volume hasn't changed, but the shape has---the disk's cross-sectional area has shrunk, so its thickness must increase: $V=A_2d_2$, where $d_2>d_1$. And here's an important note: \emph{the time it takes the volume to travel one thickness distance cannot change}. We can imagine a sequence of volumes just like this one, all flowing along the pipe right after the other. Each moves into the space vacated by the next, and each must make space for the one behind it. If they had different ``thickness distance times'', different $t$, then one volume would move into the space occupied by its neighbor. Since we've assumed our fluid is incompressible, that can't happen.
+
+As a consequence, $Q_2 = V/t = A_2v_2$, where $v_2=d_2/t>v_1$. Thus the fluid speeds up as it enters the narrower region. And, $Q_1=Q_2$ in general. Thus we have derived the \emph{continuity equation},
+\begin{equation}{eqn:continuity}
+  Q_1 = Q_2 \quad\leftrightarrow\quad A_1v_1 = A_2v_2\,.
+\end{equation}
+This is one of our two central equations in fluid dynamics. It's \emph{almost} like a conservation law: the rate of change of volume with respect to time is the same at every point along the flow.
+
+While we derived the continuity equation going from a broader pipe to a narrower one, the reverse argument works just as well. The important interpretation comes when considering how cross-sectional area affects fluid speed; if the area increases, the speed decreases, and if the area decreases, the speed increases.
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots 
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
 
 \end{document}

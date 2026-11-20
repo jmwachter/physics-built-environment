@@ -4,12 +4,82 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    The tendency of an object to resist change to its rotational state of motion.
 \end{abstract}
 \maketitle
 
-Gotta be some way to argue up for it, even w/o knowing torque yet...
+\section{The energy connection}
 
-order is still flexible here!
+Let's keep thinking about objects moving in circles. In particular, consider the kinetic energy of an object with mass $m$ and speed $v$ traveling around a circle of radius $R$:
+\begin{equation*}
+  K = \frac12 mv^2\,.
+\end{equation*}
+This is, of course, just the same kinetic energy you'd get for an object of mass $m$ and speed $v$ traveling in a straight line. But because it is traveling in a circle, we can make some interesting connections to the angular kinematic quantities.
+
+First, note that the linear distance traveled can be related to the angular distance traveled via the arclength formula, $s=R\theta$. Then, take the rate of change with respect to time of both sides of this formula. The radius is assumed constant, so
+\begin{equation*}
+  \frac{ds}{dt} = \frac{d(R\theta)}{dt}\quad\rightarrow\quad \frac{ds}{dt} = R\frac{d\theta}{dt}\quad\rightarrow\quad v = R\omega\,.
+\end{equation*}
+Tada! The angular velocity and the linear velocity have the same relationship. Strictly speaking, this is the \emph{tangential} component of the linear velocity, i.e., the part of the velocity which is tangent to the circle the object travels around. For purely circular motion, all of the velocity is tangential.
+
+Then, substitute $v=R\omega$ in the kinetic energy expression:
+\begin{equation*}
+  K = \frac12m(R\omega)^2 = \frac12 mR^2\omega^2\,.
+\end{equation*}
+If we understand the kinetic energy in words as ``one half times the mass times the velocity squared'', then with $\omega$ the angular velocity, whatever $mR^2$ is must be the angular analogue of mass.
+
+\begin{definition}\index{Moment of inertia}
+  The \emph{moment of inertia} is a measure of an object's tendency to resist changes to its rotational state of motion. It can be considered as an angular analogue of mass. The formula for an object's moment of inertia is determined by its geometry and the axis of rotation, but the units are always kilograms times meters squared, kg\,m$^2$. The symbol for moment of inertia is $I$.
+\end{definition}
+
+Since we were thinking here of a pointlike particle going around in a circle, the formula for the moment of inertia of a pointlike particle of mass $m$ moving in a circle of radius $r$ must be
+\begin{equation}\label{eqn:I-point}
+  I = mr^2\,.
+\end{equation}
+
+\section{Calculating the moment of inertia}
+
+Of course, many objects are not pointlike. Being able to find their moments of inertia will be important for studying their rotational motions. Let's sketch the general approach for doing such a calculation now.
+
+The core idea is to treat any object as being made up of many tiny (pointlike) objects, all with small masses and distributed throughout the object (and thus at different distances, $r$, from any axis of rotation). Then we add up the many small moments of inertia for these small masses: we sum $dI = dm r^2$, where the $r$ is changing as we move through the body.
+
+To fully take advantage of this idea requires more tools from calculus, but it's a straightforward extension of our ``rates of change'' idea, with here the rate of change being over the geometry of the object instead of time. To understand the broad strokes, we introduce the idea of \emph{density}: mass divided by volume, thus something with units of kilograms per meter cubed, and given the symbol $\rho$ (`rho', makes an `r' sound). An object's density can change throughout the object, but is often considered to be uniform. Then, the tiny amount of mass $dm$ in a tiny volume $dV$ is just $dm=\rho\,dV$, and so
+\begin{equation*}
+  dI = \rho r^2\,dV\,.
+\end{equation*}
+Thus, to find an object's moment of inertia, we add up across its entire volume, weighting each tiny piece by the density of the object at that point.
+
+Note that $r$ is not something inherent to the object, but rather measures the distance from the axis of rotation to the relevant point in the object. Thus an object doesn't have a single moment of inertia; rather, it has a moment of inertia for a rotation about a given axis. The most important moments of inertia are \emph{center of mass} moments of inertia, which are $I$ calculated for objects spinning about an axis which passes through their center of mass (roughly, their balancing point). You can look up the formulae for moments of inertia of many common shapes rotating about different axis, and a short list is given in Sec.~\ref{sec:some-I-values} below.
+
+\section{The parallel-axis theorem}
+
+One reason why center-of-mass moments of inertia are so important is that once we have one, we can find the moment of inertia of that object with respect to any parallel axis, as illustrated in Fig.~\ref{fig:parallel-axis}.
+\begin{figure}
+  \centering
+  %\includegraphics[width=0.75\textwidth]{angular-position}
+  \caption{An object rotating about an arbitrary axis has a moment of inertia found by summing the object's center-of-mass moment of inertia for a parallel axis, plus the pointlike moment of inertia.}\label{fig:parallel-axis}
+\end{figure}
+The parallel-axis theorem puts this into an equation:
+\begin{equation}\label{eqn:parallel-axis}
+  I_\parallel = I_\text{cm} = Md^2\,,
+\end{equation}
+where $M$ is the total mass of the object and $d$ is the distance from the object's center of mass to the axis it's rotating about. Or, the parallel-axis moment of inertia is the composition of extended body rotation, the $I_\text{cm}$ part, and pointlike motion, the $Md^2$ part.
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
+
+\section{Some common moments of inertia}\label{sec:some-I-values}
+
+\ldots
 
 \end{document}
