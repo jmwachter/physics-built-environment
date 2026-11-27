@@ -16,15 +16,59 @@ As a result, both linear and angular momentum are conserved. In the case of only
 
 This last case is very much of interest to problems in the built environment! We want bridges to say up, balconies to stay anchored to walls, staircases to remain safe under stress. A lot of the finer details for realistic problems depend on structural engineering and properties of materials we don't get into in this text---but, as ever, we're laying the foundation for what's to come.
 
-The best way, in my mind, to understand statics is to apply statics. Let's look at some worked examples
+The best way, in my mind, to understand statics is to apply statics. Let's look at some worked examples!
 
 \section{A simple cantilever bridge}
 
-(stick w two fixed points)
+A cantilever bridge is perhaps the simplest bridge one could make: a bridge bed supported at two points. (More involved bridges might have more than two points, but two is the minimum.) A plank laid across a river is a cantilever bridge; so too is the Forth Bridge, a railway bridge across the Firth of Forth and a national symbol of Scotland, which contains many more advanced engineering techniques, such as trusses, to distribute the weight and stresses better. Yet the basic principle applies.
 
-\section{A simple harp bridge}
+As our simple model of a cantilever bridge, consider the sketch of Fig.~\ref{fig:cantilever}.
+\begin{figure}
+  \centering
+  %\includegraphics[width=0.75\textwidth]{cantilever}
+  \caption{A simple model of a cantilever bridge. The bridge bed is treated as a horizontal rod of mass $M$ and length $\ell$, and the two cantilevers at either end exert an upwards normal force.}\label{fig:cantilever}
+\end{figure}
+This model treats the bridge bed as a horizontal thin rod with a mass $M$ and a length $\ell$.\footnote{You might object: wouldn't a plank be better, especially given the example just given above? The answer is, if we're only concerned with rotations in the plane of the page, a rod versus a plank doesn't matter; the moment of inertia is the same.} At the two extreme ends of the bridge bed are a cantilever each, which exert an entirely upwards normal force on the bed. We assume for this model that the bridge bed does not flex or bend, and it's anchored securely such that it can't slide left or right. Then the question becomes: what forces must the cantilevers exert to keep the bridge from falling down?
 
-\section{Try it yourself: star and fan designs in bridges}
+With this model, we can write down three forces which act on the bridge bed: two upwards forces from the left and right cantilever, $\vec F_L$ and $\vec F_R$, and one downwards force of gravity, $\vec F_g$. Note that there are no horizontal forces present, and so $F_\text{x,net}=0$ is satisfied automatically. Thus the static condition for linear forces becomes just
+\begin{equation*}
+  F_\text{net,y} = 0\quad\rightarrow\quad F_L + F_R - Mg = 0\,.
+\end{equation*}
+This alone isn't enough to solve for the cantilever forces---we need rotational staticness as well!
+
+The rotational static condition is that the net torque is zero, so we need to write out the torques associated to each of the three forces above. Now, consider: we know that torque due to a force depends on the displacement from the point of rotation to the point where that force is applied. In previous sections, the point of rotation was obvious, because something was in motion. But now nothing is in motion, and we want it to stay that way! So what's the point of rotation?
+
+Here is the art of solving statics problems. \emph{The point of rotation is whatever you want it to be, because there must be zero net torque about any possible point.} This is great! It gives us unparalleled freedom in setting up our torque calculations. Namely, we can always choose a point of rotation to work with such that one (or more!) of the torques is automatically zero. By way of example, we could pick the leftmost point of the bridge, right where $\vec F_L$ is applied. Then $\vec\tau_L=0$ because $\vec r_L=0$---the force is applied at the rotation point.
+
+Let's then adopt this leftmost point as our point of rotation. Recall that gravity acts at the center of mass of an object, which for a uniform bridge bed is the geometric center. Thus the displacement from the point of rotation to where gravity is applied is half of the bridge length, or, $r_g=\ell/2$. And, $r_R=\ell$. Then, note that the angle between the displacement and force direction is $\pi/2$ in both cases, and thus the torque magnitudes are $\tau_g=Mg\ell/2$ and $\tau_R=F_R\ell$, respectively. Finally, defining counterclockwise to be the positive direction, we can see from our diagram that the gravitational torque is negative (clockwise) and the right-cantilever torque is positive (counterclockwise). So the static condition for rotational forces is
+\begin{equation*}
+  -\tau_g+\tau_R = 0 \quad\rightarrow\quad -Mg\ell/2+F_R\ell=0 \quad\rightarrow\quad F_R = \frac12 Mg\,.
+\end{equation*}
+That's one of the two questions answered. Plugging back into the linear force static condition, we can solve for the left-cantilever force as well:
+\begin{equation*}
+  F_L + \frac12 Mg - Mg = 0\quad\rightarrow\quad F_L = \frac12 Mg\,.
+\end{equation*}
+Or, the cantilever's forces are equal; each supports half the bridge's weight, $Mg$. Perhaps we could have guessed this from the start! But seeing the process play out is important for being able to understand how to generalize it, as you'll do below.
+
+\section{Try it yourself: a car crosses a cantilever bridge}
+
+Use the exact same setup as the cantilever bridge problem solved above. Now, however, add a car to the bridge, modeled as a pointlike object of mass $m$ at a position of $x$ from the left-hand side of the bridge. Here, $x$ is a free variable, which can be anywhere between $0$ (left-hand side) and $\ell$ (right-hand side), and so your answers will now contain an $x$ term.
+
+Solve again for $F_L$ and $F_R$. Your answers will be in terms of $Mg$, $mg$, $\ell$, and $x$.
+
+\emph{Hint:} there is one additional force, in the form of the weight of the car pressing down on the bridge, and thus one additional torque.
+
+\section{A simple cable-stayed bridge}
+
+Cantilever bridges are only one type of bridge amongst many. A host of bridge designs rely on \emph{tension}, such as through steel cables which connect the bridge bed to the bridge towers. We'll look at a simple tension-based bridge design in this section in the \emph{cable-stayed bridge}, shown in Fig.~\ref{fig:mono}.
+\begin{figure}
+  \centering
+  %\includegraphics[width=0.75\textwidth]{mono}
+  \caption{A simple model of a symmetric cable-stayed mono bridge with only two cables. The bridge bed is treated as a horizontal rod of mass $M$ and length $\ell$, and the central tower has a height $h$.}\label{fig:harp}
+\end{figure}
+As with the cantilever bridge, we have simplified our bridge by treating the bed as a rod of mass $M$ and length $\ell$, and the central tower as a rod of height $h$ (above the bridge bed). We further assume the cables are massless. This is a simplified design on two additional counts: the bridge is symmetric, while actual cable-stayed bridges might have the tower closer to one end of the bridge than the other; and there are only two cables (one on each side), called the \emph{mono design}, where actual cable-stayed bridges usually have many cables. \ldots
+
+\section{Try it yourself: multiple cables in cable-stayed bridges}
 
 \section{A ladder leans against a wall}
 
@@ -40,8 +84,8 @@ address direction of anchored (contact) point
 
 Two cables (or more?...)
 
-\section{Aside: static orbits?}
+%\section{Aside: static orbits?}
 
-(point out that the solar system is ``static''; distinguish stationary, talk about static as not changing in time?...)
+%(point out that the solar system is ``static''; distinguish stationary, talk about static as not changing in time?...)
 
 \end{document}
