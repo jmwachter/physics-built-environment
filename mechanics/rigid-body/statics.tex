@@ -64,25 +64,95 @@ Cantilever bridges are only one type of bridge amongst many. A host of bridge de
 \begin{figure}
   \centering
   %\includegraphics[width=0.75\textwidth]{mono}
-  \caption{A simple model of a symmetric cable-stayed mono bridge with only two cables. The bridge bed is treated as a horizontal rod of mass $M$ and length $\ell$, and the central tower has a height $h$.}\label{fig:harp}
+  \caption{A simple model of a symmetric cable-stayed mono bridge with only two cables, one per side. The bridge bed is treated as a horizontal rod of mass $M$ and length $\ell$, and the central tower has a height $h$.}\label{fig:mono}
 \end{figure}
-As with the cantilever bridge, we have simplified our bridge by treating the bed as a rod of mass $M$ and length $\ell$, and the central tower as a rod of height $h$ (above the bridge bed). We further assume the cables are massless. This is a simplified design on two additional counts: the bridge is symmetric, while actual cable-stayed bridges might have the tower closer to one end of the bridge than the other; and there are only two cables (one on each side), called the \emph{mono design}, where actual cable-stayed bridges usually have many cables. \ldots
+As with the cantilever bridge, we have simplified our bridge by treating the bed as a rod of mass $M$ and length $\ell$, and the central tower as a rod of height $h$ (above the bridge bed). We further assume the cables are massless. This is a simplified design on two additional counts: the bridge is symmetric, while actual cable-stayed bridges might have the tower closer to one end of the bridge than the other; and there are only two cables (one on each side), called the \emph{mono design}, where actual cable-stayed bridges usually have many cables.
+
+Note that there are no supports from below in this model, either! This isn't entirely typical of true cable-stayed bridges, but we want to emphasize that the entirety of the weight can be suspended by the cables, so we'll ignore the supports from, say, the endpoints of the bridge, or where the tower and bridge intersect.
+
+There are again three forces present: the tension in the left and right cables, $\vec T_L$ and $\vec T_R$, and the force of gravity, $\vec F_g$. Note that the tensions are neither fully horizontal nor fully vertical, and so we need some trigonometry to determine the magnitudes of the components. Because of the symmetry of the problem, the angle between each cable and the bridge bed is the same; call it $\theta$. Taking $+x$ to be ``to the right'' and $+y$ to be ``up'', the linear force static condition becomes
+\begin{align*}
+  F_\text{net,x} &= 0\qquad\rightarrow\quad T_L\cos\theta - T_R\cos\theta = 0\,,\\
+  F_\text{net,y} &= 0\qquad\rightarrow\quad T_L\sin\theta + T_R\sin\theta - Mg = 0\,.
+\end{align*}
+Interestingly, with only two unknowns ($T_L$ and $T_R$) and two equations, we can solve this problem right out of the gate. The first equation above tells us $T_L=T_R$, and the second tells us
+\begin{equation*}
+  2T_R\sin\theta - Mg = 0\quad\rightarrow\quad T_R = \frac{Mg}{2\sin\theta}\,.
+\end{equation*}
+Then, with $\sin\theta = h/(\ell^2+h^2)$, we're done. But is this situation static?
+
+Let's go back to the rotational force static condition. The sum of torques must be equal to zero. This time, let's pick the midpoint of the bridge bed as our point of rotation, thus getting $\tau_g=0$ because the force of gravity acts at the point of rotation and so $r_g=0$. The tensions now act equidistant from this point, $\ell/2$ away, and both have an angle of $\theta$ between $\vec r$ and $\vec T$. But, they act in opposite directions: $\tau_L$ is clockwise, and $\tau_R$ is counterclockwise. Thus they have opposite signs. So, picking clockwise as ``positive'',
+\begin{equation*}
+  \vec\tau_\text{net} = 0\quad\rightarrow\quad \tau_L-\tau_R = 0\quad\rightarrow\quad T_L\sin\theta\ell/2-T_R\sin\theta\ell/2 = 0\,.
+\end{equation*}
+This is true when $T_L=T_R$, as we found above, so the bridge indeed is static.
 
 \section{Try it yourself: multiple cables in cable-stayed bridges}
 
+The design analyzed above is for a \emph{mono} design of a cable-stayed bridge. However, many other possible designs exist! The three most typical are the fan, star, and harp designs, as shown in Fig.~\ref{fig:cable-types}.
+\begin{figure}
+  \centering
+  %\includegraphics[width=0.75\textwidth]{cable-types}
+  \caption{Examples of the fan, star, and harp designs for cable-stayed bridges. These are symmetric examples with four cables per side each, but asymmetric designs with more or fewer cables exist as well.}\label{fig:cable-types}
+\end{figure}
+These examples are symmetric, meaning that the bridge bed ends are equidistant from where the (entirely vertical) central tower intersects the bridge bed. Asymmetric examples could shift the location of this intersection, or tilt the central tower, or both. The number of cables per side is likewise a free parameter of the design.
+
+Choose one or more of the fan, star, or harp designs. Let your design be symmetric and have three cables per side. Solve for the tensions in all six cables necessary to keep the bridge bed at rest.
+
 \section{A ladder leans against a wall}
+
+Consider a ladder leaning against a wall, as shown in Fig.~\ref{fig:ladder}.
+\begin{figure}
+  \centering
+  %\includegraphics[width=0.75\textwidth]{ladder}
+  \caption{A simple ladder of length $L$ leans against a wall, making an angle of $\theta$ with respect to the ground.}\label{fig:ladder}
+\end{figure}
+You may have some general sense that the ladder can't be tilted at too extreme of an angle, or else it'll start sliding. This example shows us how to calculate precisely what that angle, called the \emph{critical angle}, is.
+
+Treat the ladder like a thin rod of length $L$ and mass $M$. We know that the ladder will slide along the floor if the angle is too shallow; thus we know that static friction is keeping the ladder in place! (If you put the ladder on a slippery, icy surface, it'd slide more easily.) Let this coefficient of static friction be $\mu_s$. Now, consider: what forces act on the ladder? See if you can write them down.
+
+I say there are \emph{four} forces: gravity (acting downwards at the center of mass/center of the ladder); normal force from the floor (acting upwards at the contact point between the ladder and the floor); static frictional force (acting towards the wall at the contact point between the ladder and the floor); and normal force from the wall (acting outwards from the wall at the contact point between the ladder and the wall).\footnote{You might object: what about the static frictional force between the ladder and the wall? To which I say: perhaps we could say there's one pointing up the wall, helping to keep the ladder from sliding down, but practically it's the ground--ladder friction which is the crucial one. That is, the ladder wouldn't start sliding if only the floor friction were present, but it would if only the wall friction were present.} Label these forces as $\vec F_g=mg$, $\vec N_f$, $\vec F_\text{s}$, and $\vec N_w$. Note that, conveniently, these forces are all entirely horizontal or vertical!
+
+Choose the $+x$ direction to be ``towards the wall'' and the $+y$ direction to be ``up''. Applying the static condition for forces:
+\begin{align*}
+  F_\text{net,x} &= 0\quad\rightarrow\quad F_\text{s} - N_w = 0\,,\\
+  F_\text{net,y} &= 0\quad\rightarrow\quad -mg + N_f = 0\,.
+\end{align*}
+Thus we have $N_f=mg$, or, the floor supports the full weight of the ladder; and $N_w=F_\text{s}$, or, the wall normal force and floor frictional forces are equal in magnitude (and opposite in direction).
+
+Next, take the pivot point to be ``about the ground--ladder contact'' and pick ``clockwise'' to be the positive direction; then, apply the static condition for torques:
+\begin{align*}
+  \tau_\text{net} &= 0\quad\rightarrow\quad \frac{mgL}{2}\sin(\pi/2-\theta) - N_wL\sin\theta\,.
+\end{align*}
+Note that the angle for the gravitational force is the complementary angle in a right triangle with $\theta$ as the other angle; thus, that angle is $\pi/2-\theta$. Note also that gravity acts at the center of mass (center of geometry) of the ladder, $r=L/2$, while the wall normal force acts at the far end of the ladder from the pivot, $r=L$. Finally, note that $\sin(\pi/2-\theta)=\cos\theta$, and thus find $N_w = mg/(2\tan\theta)$.
+
+Combining the static condition results allows us to solve for the static frictional force necessary to keep the ladder from sliding:
+\begin{equation*}
+  F_\text{s} = \frac{mg}{2\tan\theta}\,.
+\end{equation*}
+Can this be achieved? It depends on the angle! We can see that dependence directly in the equation above. Recall also that the static frictional force is ``whatever it needs to be to keep the system in place, \emph{up to some maximum}''. That maximum is $\mu_s N$ in general, and so $\mu_s mg$ in this specific instance. Because $\tan\theta$ decreases as $\theta$ decreases, a very shallow angle (small $\theta$) requires a very large $F_s$ (which goes like $1/\tan\theta$).
+
+Let's see if we can find the precise angle at which $F_\text{s,max}$ is exceeded, which we'll call the \emph{critical angle}, $\theta_c$. Setting $F_\text{s}=F_\text{s,max}=\mu_sN_f=\mu_smg$, we get
+\begin{equation*}
+  \mu_smg = \frac{mg}{2\tan\theta_c}\quad\rightarrow\quad \tan\theta_c = \frac{1}{2\mu_s} \quad\rightarrow\quad \theta_c = \operatorname{arctan}\left(\frac{1}{2\mu_s}\right)\,.
+\end{equation*}
+At any angle \emph{smaller} than $\theta_c$, the ladder will start to slip. As $\mu_s\rightarrow0$---the floor gets perfectly slippery---we find $\theta_c\rightarrow\pi/2$. That is, the smaller $\mu_s$ (the slipperier the floor), the steeper the ladder has to be in order to stay in place.
 
 \section{Try it yourself: a man climbs a ladder}
 
-\section{A sign hangs outside a shop}
+Take the same setup we had for the leaning ladder above and add a man of mass $m$ who's climbed up the ladder, such that he's standing a distance $d$ along the ladder relative to its contact point with the ground.
 
-One side anchored, one cable
+Solve for the critical angle, $\theta_c$, in this situation. Show that as $m\rightarrow 0$ and $d\rightarrow 0$, you get the same answer as we found above.
 
-address direction of anchored (contact) point
+%\section{A sign hangs outside a shop}
 
-\section{Try it yourself: A sign hangs above a road}
+%One side anchored, one cable
 
-Two cables (or more?...)
+%address direction of anchored (contact) point
+
+%\section{Try it yourself: A sign hangs above a road}
+
+%Two cables (or more?...)
 
 %\section{Aside: static orbits?}
 
