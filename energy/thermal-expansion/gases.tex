@@ -4,15 +4,52 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Free to move in a way that solids aren't, with new behaviors as a result.
 \end{abstract}
 \maketitle
 
-Ideal gas law
+I did a bit of prestidigitation in Table~\ref{tbl:thermal-expansion}. Even though it appeared in a section titled \emph{Solids}, I included water and air, neither of which are typically solid (water freezes to ice, sure, but then I'd have listed it as ice). These are a fluid and a gas, respectively. Fluids we'll cover later; gases we'll discuss a bit more now.
 
-\begin{definition}\index{Degree of freedom (thermodynamics)}
- A degree of freedom for a particle represents a way it is able to move, such as translation, rotation, or vibration.
-\end{definition}
+Gases, like solids, change their volume as their temperatures rise or fall. The general relationship we found for solids, $V\propto T$, holds for gases as well. However, there's some more physics going on here.
+
+One of the big differences between a solid and a gas---perhaps a defining difference---is that in a gas, particles are free to move about, whereas for solids, they're linked together. As a result, a gas will usually dissipate into the environment unless we put it into a container. Once the gas is into the container, it tries to get out: the particles in the gas, traveling freely around, bounce off the walls of the container. (If the walls weren't there, the particles would carry on, thus dissipating the gas.) The combined effect of all of these particles striking the walls of the container can be measured, and we call that measurement the \emph{pressure} of the gas. A more precise definition of pressure is coming later, but this conceptual picture works well for now. We'll use $P$ to indicate pressure; it has units of joules per cubic meter, J/m$^3$.
+
+Now, here's an interesting point to consider: the volume of a gas rises with temperature, as said above. But what if the container that the gas is in is so rigid that it won't expand? That is, the gas's temperature rises, but its volume \emph{has} to remain fixed? Well, the particles are trying to get out, and at higher temperatures, they're trying to get out even more vigorously, so it must be that the \emph{pressure} rises. Or, $P\propto T$.
+
+Finally, what if we keep the temperature the same, but add more of the gas to the container? One thing that could happen, if the container is supple enough, is that the volume increases. If we use $N$ to indicate ``number of particles in the gas'', then this means $V\propto N$. (This is what happens when you blow into a balloon to inflate it: you add gas, and the volume grows.) But the other thing that could happen is that if the container walls are again rigid, the pressure grows as the more crowded container feels more and more particles striking its walls: $P\propto N$. (Try blowing into a plastic bottle---you'll feel the pressure build up very quickly, and the volume won't much change!)
+
+Now, any of these things could happen in isolation, or all of them could happen, or some could happen and others not. A single equation captures them all: the \emph{ideal gas law},
+\begin{equation}
+  PV = k_BNT\,,
+\end{equation}
+where $k_B = 1.381\cdot 10^{-23}\,\text{J/K}$ is the Boltzmann constant---certainly a very small number, but recall that $N$ is ``number of particles in the gas'', certainly a very \emph{large} number! Double-check that all of the above proportionalities we discussed hold here.
+
+There's another, equivalent form of the ideal gas law, somewhat more favored by chemists:
+\begin{equation}
+  PV = RnT\,,
+\end{equation}
+$R=8.314\,\text{J/(mol\,K)}$ is the universal gas constant, which serves to make the units on both sides work out, and $n$ is the number of moles of the gas present. Moles, `mol', are a unit measuring ``amount of substance''; there are $6.022\cdot 10^{23}$ molecules in one mole of \emph{any} quantity, and so now the $10^{-23}$ in the Boltmann constant seems less of a concern. One mole of air, for example, occupies a volume of about 25 liters at room temperature.
+
+This means that gases are very flexible, very useful kinds of substances indeed. We can increase their temperature while holding their volume fixed, building up pressure, then release that pressure to do some useful work. Or we can hold their temperature fixed while increasing their volume, causing the pressure to drop. Processes like these will be used in the very next section when we discuss thermal cycles, such as engines and refrigerators.
+
+The units on pressure also suggest a connection to energy. Indeed, we see that $PV$ must have units of energy, and so if (say) pressure stays fixed while volume increases, energy must have been added to the system. Or, if pressure stays fixed while volume decreases, energy must have been \emph{removed} from the system; in such a case we might say that the gas \emph{did work} on its surroundings. This, too, will be helpful when discussing thermal cycles.
+
+\section{Example and exercise}
+
+\begin{example}
+  \ldots
+  \begin{explanation}
+    \ldots
+  \end{explanation}
+\end{example}
+
+\begin{exercise}
+  \ldots
+\end{exercise}
+
+%\begin{definition}\index{Degree of freedom (thermodynamics)}
+% A degree of freedom for a particle represents a way it is able to move, such as translation, rotation, or vibration.
+%\end{definition}
 
 %\section{Changes in gas internal energy}
 

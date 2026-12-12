@@ -4,16 +4,41 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Triangles, with connections to circles.
 \end{abstract}
 \maketitle
 
-Start with the triangle! Examine it, and define different terms from it
+The two most important shapes are the triangle and the circle. This short section focuses on the triangle. (The circle still lurks in the background.)
 
-Cover sine, cosine, tangent, Pythagoras
+We'll be a bit restrictive here and think primarily of \emph{right triangles}, being triangles where two of the edges lie at a right angle to one another; a ``right angle'', or perpendicular, is an angle of ninety degrees or $\pi/2$ radians.\footnote{Physicists often prefer working in radians, as they're more intimately tied to circles and circular motion. There are $2\pi$ radians in a full circle, or, $2\pi\,\text{rad}\equiv 360^\circ$.} These two edges are traditionally labeled $a$ and $b$, and the third edge (at a non-right angle to the others) is labeled $c$. Then comes the Pythagorean identity, likely familiar to you:
+\begin{equation}
+  c^2 = a^2 + b^2\,.
+\end{equation}
+There's a lot of utility in this one equation! Triangles---or at least the mathematics which describe them---crop up in a lot of places.
 
-Shift and reflection formulae
+If we then define $\theta$ as the angle between the edges $a$ and $c$, then $a$ becomes the adjacent side and $b$ the opposite side, as shown in Fig.~\ref{fig:triangle}.
+\begin{figure}
+  \centering
+  %\includegraphics[width=0.75\textwidth]{triangle}
+  \caption{A triangle with hypotenuse $c$, adjacent side $a$, opposite side $b$, and angle $\theta$.}\label{fig:triangle}
+\end{figure}
+Then we may define dimensionless ratios of sides, three in total: $a/c$, $b/c$, and $b/a$. (Any other ratio we could make of two sides is just the inverse of one of these three, and so isn't a new ratio.) We use these ratios to define what we call the cosine, sine, and tangent of the angle $\theta$, written as $\cos\theta$, $\sin\theta$, and $\tan\theta$, respectively. By a bit of mathematics, then, we also find
+\begin{align*}
+  \frac ac &= \cos\theta \quad\rightarrow\quad a = c\cos\theta\,,\\
+  \frac bc &= \sin\theta \quad\rightarrow\quad b = c\sin\theta\,.
+\end{align*}
+But then! Recall Pythagoras. Let's plug in these new expressions for $a$ and $c$:
+\begin{equation*}
+  c^2 = (c\cos\theta)^2 + (c\sin\theta)^2\quad\rightarrow\quad c^2 = c^2\cos^2\theta + c^2\sin^2\theta\quad\rightarrow\quad 1 = \cos^2\theta + \sin^2\theta\,.
+\end{equation*}
+Interesting! So for any angle $\theta$, we have a relationship between the cosine and sine of that angle: the sum of their squares must equal $1$. The edge lengths of the triangle in question don't matter, since they cancelled out. This is one example of a \emph{trigonometric identity}, and they're of great use to us in physics.
 
-Product and sum formulae
+Here's another trigonometric identity. We defined the cosine and sine of $\theta$ in terms of the ratios of edges. But there's a third angle in our triangle, the one between $b$ and $c$. Let's call this angle $\phi$. Now, $\cos\phi = b/c$, but we also know that $\sin\theta=b/c$. So $\cos\phi=\sin\theta$. So what? So, we also have the following nice rule: the sum of the three angles of a triangle must equal to $180^\circ$, or $\pi$ radians.\footnote{For a right triangle, see this as follows. Take your triangle, make a copy and rotate it $180^\circ$, and glue the hypotenuses together. Now you have a rectangle of edge lengths $a$ and $b$. But a rectangle has four right angles for a total of $360^\circ$, or $2\pi$ radians. If that rectangle is made of two identical triangles, then each triangle had to contribute half, or $180^\circ$.} So if $\theta+\phi+\pi/2=\pi$, it must be that $\phi = \pi/2-\theta$. Thus we can say that $\cos(\pi/2-\theta) = \sin\theta$. By the same argument for $\sin\phi = a/c = \cos\theta$, we get $\sin(\pi/2-\theta) = \cos\theta$. These are two examples of the \emph{reflection rules} in trigonometry. Other useful ones to know are
+\begin{equation*}
+  \sin(\pi-\theta) = \sin\theta\,,\quad \cos(\pi-\theta) = \cos\theta\,,\quad \sin(-\theta) = -\sin\theta\,,\quad\text{and}\quad \cos(-\theta) = \cos\theta\,.
+\end{equation*}
+The last two are useful to remember because they inform us that sine is an odd function, while cosine is an even function. The parity of functions is a useful piece of information often used in physics problem-solving.
+
+There are many dozens of trigonometric identities; certainly the point of this section is not to list or explain them all. There are plenty of \href{https://en.wikipedia.org/wiki/List_of_trigonometric_identities}{reputable sources} out there with dictionaries of such identities. The purpose of this section has been twofold: first, to remind you of some useful definitions and the existence of thes identities, and to indicate to you that we'll make productive use of them in the rest of the textbook; second, to point out that these identities don't just come from nowhere! You can derive them from existing equations, principles, and ideas. That point is an important one, because it's central to physics as well as to mathematics.
 
 \end{document}

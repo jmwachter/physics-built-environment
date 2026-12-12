@@ -20,10 +20,60 @@ Thus motivated, as with statics, let's look at dynamics in action. Unlike in sta
 
 Rolling is translation plus rotation. Consider a wheel rolling along the ground. The wheel's center of mass is \emph{translating}---moving left or right---while the wheel itself is \empH{rotating} about that center of mass. Now specialize to the case of \emph{rolling without slipping}, which is what it sounds like: at no point does the wheel's contact point with the ground slip or slide. This means that the contact point of the wheel with the ground is always instantaneously at rest.
 
+\subsection{Rotational--linear connection}
+
 The wheel's center of mass has translational motion and thus a linear velocity, which we'll call $\vec v$. The wheel itself has rotational motion and thus an angular velocity, which we'll call $\vec\omega$. And the wheel has a radius, $R$. How do we link these three?
 
 Here's a thought experiment. Take our wheel and apply paint to its treads. Then, place the wheel down and push it---without slipping!---through one full rotation. You'll have made a line of paint on the ground. How long is that line?
 
-If you said $2\pi R$, or, the circumference of the wheel, well done! This is
+If you said $2\pi R$, or, the circumference of the wheel, you've got it! Another way to think about it is: if we took a rope that wrapped once around the wheel and laid it out straight on the ground, how long would it have to be?
+
+That result lets us make the following observation: We moved a distance $\Delta s = 2\pi R$ after rotating an amount $\Delta\theta = 2\pi$. At least in this case, $\Delta s = R\Delta\theta$. But we recognize that relationship as the arclength formula: for a circle of radius $R$ and an angle $\Delta\theta$, the length along the arc spanned by that angle is $\Delta s$. Since ``length along the arc'' is ``length along the ground'', we can make the general identification and connect linear displacements with angular displacements.
+
+But remember: our goal was to connect linear and angular \emph{velocities}. That requires one step more. Think now about a displacement which happens over some short period of time, $\Delta t$. Then, we can divide both sides of our position-connection equation:
+\begin{equation*}
+  \frac{R\Delta\theta}{\Delta t} = \frac{\Delta s}{\Delta t}\quad\rightarrow\quad R\omega = v\,.
+\end{equation*}
+Thus the angular and linear \emph{speeds} are also connected by the radius. And we can carry out this divides-by-time procedure once more, now thinking about a time interval over which the speeds are changing:
+\begin{equation*}
+  \frac{R\Delta\omega}{\Delta t} = \frac{\Delta v}{\Delta t}\quad\rightarrow\quad R\alpha = a\,.
+\end{equation*}
+So a way of expressing the no-slip condition in equations is to say that, given a circular object of radius $R$ which is rolling, the angular quantities about its center of mass are connected to the linear quantities of its center of mass as
+\begin{equation}
+  s = R\theta\,,\quad v=R\omega\,,\quad a=R\alpha\,.
+\end{equation}
+Note well! This connects \emph{magnitudes}. The directions of our vectors we must put in from the knowledge of the system at hand.
+
+\subsection{Equations of motion}
+
+Let's use this result to solve for the motion of a wheel. Consider, by way of example, a standard road bicycle. The gearing system connects the pedals to the rear wheel, and so that's the drive wheel; when the cyclist pushes on the pedals, the chain transfers that push to the rear wheel as an \emph{applied torque}, $\vec\tau_\text{app}$, which causes the wheel to begin to rotate. If there were no friction, the wheel would spin in place, and the contact point of the wheel with the ground would slide \emph{backwards} (relative to the cyclist's direction). Thus, a static frictional force between the wheel and the ground must act in the \emph{forward} direction. It is this static frictional force which actually causes the bike to move forward!
+
+Let's write the linear equations of motion. The forces acting on the wheel are the aforementioned static frictional force, $\vec F_\text{s}$; the normal force of the ground on the wheel, $\vec N$, which points straight up; and the \emph{combined weight} of the wheel \emph{plus} the amount of the bicycle's remaining weight which it has to support. We'll wrap all of this up into a single force, $\vec W$, which points straight up. This is all illustrated in Fig.~\ref{fig:bike-wheel}
+\begin{figure}
+  \centering
+  %\includegraphics[width=0.75\textwidth]{bike-wheel}
+  \caption{The forces and torques acting on the rear drive wheel of a bicycle as the cyclist begins pedalling.}\label{fig:bike-wheel}
+\end{figure}
+
+With $+x$ ``forward'' and $+y$ ``up'', we get
+\begin{align*}
+  F_\text{net,x} &= ma_x \quad\rightarrow\quad F_\text{s} = ma_x\,,\\
+  F_\text{net,y} &= 0 \quad\rightarrow\quad N-W = 0\,.
+\end{align*}
+Thus, we find $a_x = F_\text{s}/m$. Moreover, with $F_\text{s,max} = \mu_s N = \mu_s W$, we can find the maximum possible acceleration of the cyclist: $a_{x,\text{max}} = \mu_s W/m$.
+
+Now let's write the angular equations of motion. We pick the center of the wheel---the axle---as the rotation point. There are \emph{two} torques acting on the wheel: the applied torque, which acts in the clockwise direction, and the torque due to the static frictional force, which acts in the counterclockwise direction. The angle between $\vec R$ and $\vec F_\text{s}$ is a right angle, and so the torque magnitude from static friction is $RF_\text{s}$. Thus,
+\begin{equation*}
+  \tau_\text{net} = I\alpha\quad\rightarrow\quad \tau_\text{app} - RF_\text{s} = I\alpha\,.
+\end{equation*}
+Without the no-slip connection, this is the end of the story. What the rolling physics adds is: we can find a constraint on $\tau_\text{app}$! Or, we can tell the cyclist the hardest they can pedal before their wheel starts to slip. To see this, let $\alpha=a_x/R$, and thus $\alpha_\text{max} = a_{x,\text{max}}/R$. This defines $\tau_\text{app,max}$ as
+\begin{equation*}
+  \tau_\text{app,max} - RF_\text{s,max} = \frac{Ia_{x,\text{max}}}{R}\quad\rightarrow\quad \tau_\text{app,max} = \mu_sWR\left(\frac{I}{mR^2}+1\right)\,.
+\end{equation*}
+Follow the algebra of the last step through carefully---we've used our definition for $F_\text{s,max}$ and grouped like terms.
+
+This equation tells us some interesting things about the maximum applicable torque. For one, it's linearly dependent on the maximum torque due to static friction, $\mu_sWR$, and that value is multiplied by something which depends on the ratio of the wheel's moment of inertia over $mR^2$, which is the moment of inertia of a hoop. So the ratio $I/mR^2$ is like an \emph{index} which measures the ``hoopiness'' of the wheel. If the wheel \emph{is} a hoop, this ratio is $1$; for anything else, this ratio is less than one, since any other shape necessitates moving some mass closer to the axle and thus lowering $I$. So the most the applied torque could possibly be is $2\mu_sWR$.
+
+The equations for $\tau_\text{app,max}$ and $a_{x,\text{max}}$ together inform a bicycle designer's approach! If we want a large acceleration, we need 1) a good grip, or large $\mu_s$, and 2) a very light wheel relative to the rest of the bike (which makes $W/m$ large). Similarly, we want the drive wheel to be as close to a hoop as possible. What are some other design principles you can infer from the equations derived here?
 
 \end{document}

@@ -4,20 +4,80 @@
 
 \begin{document}
 \begin{abstract}
-    %HOLD
+    Directed numbers.
 \end{abstract}
 \maketitle
 
-Directed number concept
+Vectors are an indispensible tool in physics and interesting mathematical objects in their own right. The study of vectors and vector spaces underpins some of our most essential technologies, such as wireless communication, and the language of vectors is necessary to understand natural phenomena from weather to the motion of planets.
 
-Component notation
+Our conceptualization of vectors will be very application-focused. We'll see some of their mathematical beauty, but always with an eye towards the practical. Our definition of a vector will reflect that.
+\begin{definition}\index{Vector}
+  Vectors are quantities with both a \emph{magnitude} and a \emph{direction}. We indicate them with an arrow decoration above, e.g., $\vec a$ is a vector. Note that the magnitude is sometimes called the vector's \emph{length}.
+\end{definition}
+Some familiar examples of vectors include velocity and force. For velocity, the magnitude is ``how fast are you going?'' (a.k.a., the speed), and the direction is ``which way are you going?'' (east, southwest, up, etc.). For force, the magnitude is ``how hard are you pushing or pulling?'', and the direction is ``which way are you pushing or pulling?''.
 
-Mag--angle notation
+When we talk about the vector's magnitude, we use the same symbol, but drop the arrow decoration. So the vector $\vec a$ has magnitude $a$.
 
-Trig connection
+There are two common representations for vectors: component representation, and magnitude--angle representation. Component representation asks ``how much of the vector is pointing in each direction?'', while magnitude--angle representation is more directly ``how much in total, and which way?''.
 
-Dot product
+We usually want our vectors to map into physical space. The usual choice of physical coordinates call the three possible directions $x$, $y$, and $z$. Let's think about a 2D plane for now, with only $x$ and $y$ directions. Let $x$ be the horizontal direction, and let $y$ be the vertical direction. To be even more concrete, let ``right'' be ``the direction in which $x$ increases'', or ``the positive-$x$ direction'', and let ``up'' be ``the positive-$y$ direction''. Then for any vector, we can talk about its ``$x$ component'', which is how much of the vector points in the $x$ direction, and its ``$y$ component'', which is how much of the vector points in the $y$ direction.
 
-Cross product
+As a simple example, let's invent a vector:
+\begin{equation*}
+  \vec a = 5\,\hat x + 2\,\hat y\,.
+\end{equation*}
+This vector has an $x$-component of $5$ and a $y$-component of 2. The $\hat x$ and $\hat y$ are shorthands for ``in the $x$ direction'' and ``in the $y$ direction''. We'll indicate components with subscripts, and so ``the $x$ component of $\vec a$ is $5$'' is written in an equation as $a_x = 5$ (note that components don't have hats!). A picture of this vector is shown in Fig.~\ref{fig:vector-a}.
+\begin{figure}
+  \centering
+  %\includegraphics[width=0.75\textwidth]{vector-a}
+  \caption{A simple vector which points 5 units in the $x$ direction and $2$ units in the $y$ direction.}\label{fig:vector-a}
+\end{figure}
+
+Now, we want to go from this component representation to magnitude--angle representation. Recall that the magnitude of a vector is like its length, so, we want a way to calculate the length of the arrow labeled $\vec a$. But! Note that $a_x$ is like the base of a right triangle, and $a_y$ like the height of a right triangle, whose hypotenuse is exactly this length! Trigonometry to the rescue: the magnitude, $a$, is found from the components using the Pythagorean identity:
+\begin{equation*}
+  a = \sqrt{a_x^2 + a_y^2}\,.
+\end{equation*}
+The angle also comes to us from trigonometry: $a_y/a_x$ is ``opposite over adjacent'', and so the angle between the $x$ axis (the traditional reference point) and the vector $\vec a$ is found from $\tan\theta = a_y/a_x$, or inverting this,
+\begin{equation*}
+  \operatorname{arctan}\left(\frac{a_y}{a_x}\right)\,.
+\end{equation*}
+The `arctan', read as ``arc-tangeant'', is the inverse tangeant function; that is, $\operatorname{arctan}(\tan(\theta))=\theta$. Thus we can go from component representation, $(a_x,a_y)$, to magnitude--angle representation, $(a,\theta)$.
+
+Trigonometry also lets us go the other way, from magnitude--angle to component. Now $a$ is like the hypotenuse, so
+\begin{equation*}
+  a_x = a\cos\theta\,,\quad a_y = a\sin\theta\,,
+\end{equation*}
+assuming $\theta$ is measured counter-clockwise from the $+x$ axis.
+
+Note that we can invent vectors with negative components as well. For example,
+\begin{equation*}
+  \vec b = -3\,\hat x+1\,\hat y
+\end{equation*}
+has $b_x = -3$ and $b_y=1$. The negative here just indicates the direction is opposite; if, as before, we picked $+x$ to be ``right'', a negative $x$ component indicates ``left''.
+
+We can also add vectors together---a common and essential operation. When adding vectors, we do so \emph{componentwise}, meaning that we add up the $x$ components of our inputs to make the final $x$ component, and ditto the $y$ components. So,
+\begin{equation*}
+  \vec a + \vec b = (5-3)\,\hat x + (2+1)\,\hat y = 2\,\hat x + 3\,\hat y\,.
+\end{equation*}
+This is shown visually in Fig.~\ref{fig:adding-vectors}.
+\begin{figure}
+  \centering
+  %\includegraphics[width=0.75\textwidth]{adding-vectors}
+  \caption{A visual explanation of what happens when we sum two vectors. This is sometimes called ``head-to-tail'' addition.}\label{fig:adding-vectors}
+\end{figure}
+
+We can also subtract vectors. This also goes componentwise. So,
+\begin{equation*}
+  \vec a - \vec b = (5-(-3))\,\hat x + (2-1)\,\hat y = 8\,\hat x + 1\,\hat y\,.
+\end{equation*}
+Note that subtracting two vectors is the same as adding the negative of the second; i.e., $\vec a-\vec b = \vec a+(-\vec b)$. Putting a minus sign in front of a vector is the same as multiplying each component by $-1$, or \emph{inverting} the vector.
+
+Finally, we can \emph{scale} vectors, which is componentwise multiplication. Scaling makes the vector longer (or shorter) without changing its direction. For example, if we multiply our vector $\vec a$ by a factor $2$,
+\begin{equation*}
+  2\vec a = (2\cdot 5)\,\hat x + (2\cdot 1)\,\hat y = 10\,\hat x+2\,\hat y\,,
+\end{equation*}
+its magnitude increases by a factor of $2$ but its angle stays the same.\footnote{Note that in physics, we prefer to use $\cdot$ to indicate multiplication, rather than $\times$. This is in part because we use $\times$ for other operations, and in part because $\times$ looks a lot like $x$ when you're writing things out, and we don't want to get confused!} Double-check this!
+
+This has been a gentle and brief introduction to vectors. We'll see them a lot more once we talk about motion and forces in later sections of the textbook, and we'll introduce a few new vector tools there as well.
 
 \end{document}
